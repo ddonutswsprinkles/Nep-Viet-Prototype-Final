@@ -1,0 +1,145 @@
+/* rong.css — Giao diện màn hình rộng (laptop, máy tính, từ 900px) theo mockup laptop 05/12.
+   Điện thoại giữ nguyên giao diện cũ; các phần chỉ dành cho màn rộng có lớp .rong-only. */
+
+.nav-rong, .rong-only { display: none; }
+.duoi-trang { display: contents; }
+
+@media (min-width: 900px) {
+  /* Khung: cả màn hình, menu ở trên, không còn thanh tab dưới */
+  .app { max-width: none; height: 100vh; height: 100dvh; margin: 0; border-radius: 0; box-shadow: none; }
+  .tab { display: none; }
+  .man { padding-bottom: 0; }
+
+  .nav-rong { position: relative; z-index: 6; flex: none; display: flex; align-items: center; gap: 28px; height: 70px;
+    padding: 0 clamp(20px, 2.6vw, 44px); background: var(--nen); border-bottom: 1px solid var(--vien); }
+  .nav-rong .logo-o { width: 42px; height: 42px; }
+  .nav-rong .logo-o svg { width: 28px; height: 28px; }
+  .nav-rong .logo-chu { font-size: 36px; }
+  .nav-lien { margin-left: auto; display: flex; gap: clamp(26px, 4.4vw, 70px); }
+  .nav-lien a { position: relative; padding: 20px 2px; font-family: "Lora", Georgia, serif; font-size: clamp(18px, 1.45vw, 22px); font-weight: 500;
+    color: var(--muc); text-decoration: none; }
+  .nav-lien a:hover { color: var(--do-chu); }
+  .nav-lien a[aria-current=page]::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 14px; height: 3px;
+    border-radius: 2px; background: var(--do); }
+  .nav-rong > .nut-icon { margin-left: clamp(8px, 2vw, 30px); }
+  .nav-rong > .nut-icon .bt { width: 28px; height: 28px; }
+  .nav-tim-o[hidden] { display: none; }
+  .nav-tim-o { position: absolute; right: clamp(20px, 2.6vw, 44px); top: 66px; display: flex; gap: 6px; width: 380px; padding: 10px;
+    border-radius: 16px; background: var(--the); border: 1px solid var(--vien); box-shadow: 0 16px 30px -18px var(--bong); }
+  .nav-tim-o input { flex: 1; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--vien);
+    background: var(--giay); color: var(--muc); }
+  .nav-tim-o button { width: 44px; border: 0; border-radius: 10px; background: var(--do); color: var(--tren-do); cursor: pointer; display: grid; place-items: center; }
+
+  /* Trang chủ: ẩn bản đồ dọc của điện thoại, hiện bản đồ ngang */
+  #v-trang-chu > .dau-trang, #v-trang-chu > .tim, #v-trang-chu > .tim-tb, #v-trang-chu > .ban-do, #v-trang-chu > .the-chang { display: none !important; }
+  .rong-only { display: block; }
+
+  .hr-khung { position: relative; container-type: inline-size; }
+  .hr-khung > img { display: block; width: 100%; height: auto; }
+  .hr-chu { position: absolute; left: 2.25cqw; top: 6.6cqw; width: 31cqw; color: #3b2416; }
+  .hr-nhan { display: flex; align-items: center; gap: .9cqw; margin: 0; font-size: 1.15cqw; font-weight: 500; letter-spacing: .14em;
+    text-transform: uppercase; color: #4a2a18; }
+  .hr-ghim { width: 1.6cqw; height: 1.6cqw; flex: none; }
+  .hr-chu h1 { margin: 2.1cqw 0 0; font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 5.15cqw; line-height: 1.1; white-space: nowrap;
+    letter-spacing: -.02em; color: #3d1a06; }
+  .hr-chu h1 span, .hr-chu h1 em { display: block; }
+  .hr-chu h1 em { font-style: italic; color: #a3240a; }
+  .hr-mo { margin: 1.3cqw 0 0; font-size: 1.32cqw; color: #3b2416; }
+  .hr-nut { display: inline-flex; align-items: center; gap: 1.1cqw; margin-top: 2.2cqw; padding: .8cqw 1.9cqw; border-radius: 999px;
+    background: #a3240a; color: #fbf0de; text-decoration: none; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 1.75cqw;
+    box-shadow: 0 .5cqw 1.2cqw -.7cqw rgba(60, 20, 0, .6); }
+  .hr-nut .bt { width: 1.9cqw; height: 1.9cqw; }
+  .hr-nut:hover { background: #8f1f04; }
+  .hr-khung .diem { position: absolute; border-radius: 24px; }
+  .nd-rong { background-image: url(../anh/rong/ban-do-rong.webp); }
+
+  /* Hai thẻ dưới bản đồ */
+  .the-rong.rong-only { display: grid; grid-template-columns: minmax(0, 964fr) minmax(0, 536fr); gap: 14px; padding: 16px 12px 0; }
+  .tr-the { position: relative; display: block; overflow: hidden; border-radius: 18px; container-type: inline-size; text-decoration: none;
+    box-shadow: 0 12px 24px -18px rgba(40, 20, 5, .6); }
+  .tr-the > img { display: block; width: 100%; height: auto; }
+  .tr-chang { color: #f6e7cc; }
+  .tr-chang .tr-nhan { position: absolute; left: 4.7cqw; top: 2.3cqw; display: flex; align-items: center; gap: 2.4cqw;
+    font-size: 1.8cqw; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+  .tr-chang .tr-nhan::after { content: ""; width: 15.5cqw; height: 1px; background: rgba(246, 231, 204, .7); }
+  .tr-chang .tr-ten { position: absolute; left: 4.6cqw; top: 5.6cqw; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 5.1cqw; line-height: 1.1; }
+  .tr-chang .tr-nut { position: absolute; left: 4.5cqw; top: 14.4cqw; display: inline-flex; align-items: center; gap: 2.2cqw;
+    padding: 1.1cqw 3.2cqw; border-radius: 999px; border: 2px solid #f6e7cc; font-family: "Lora", Georgia, serif; font-size: 2.3cqw; }
+  .tr-chang .tr-nut .bt { width: 2.6cqw; height: 2.6cqw; }
+  .tr-chang:hover .tr-nut { background: rgba(246, 231, 204, .14); }
+  .tr-bao { color: #3d1a06; }
+  .tr-bao .tr-ten { position: absolute; left: 6.5cqw; top: 3.6cqw; display: flex; align-items: center; gap: 2.4cqw; margin: 0;
+    font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 7.7cqw; letter-spacing: -.01em; color: #3d1a06; }
+  .tr-logo { width: 6.2cqw; height: 6.2cqw; border-radius: 1.2cqw; background: #a3240a; display: grid; place-items: center; }
+  .tr-logo svg { width: 4.4cqw; height: 4.4cqw; }
+  .tr-bao p { position: absolute; left: 6.6cqw; top: 15.6cqw; margin: 0; font-size: 3.7cqw; color: #3b2416; }
+  .tr-bao a { position: absolute; left: 6.6cqw; top: 29cqw; display: inline-flex; align-items: center; gap: 2cqw; padding-bottom: .6cqw;
+    border-bottom: 2px solid #a3240a; color: #8f1f04; text-decoration: none; font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 3.9cqw; }
+  .tr-bao a .bt { width: 4.2cqw; height: 4.2cqw; }
+
+  /* Post-it và tiện ích xếp hai cột */
+  .duoi-trang { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 40px; align-items: start;
+    max-width: 1180px; margin: 30px auto 0; padding: 0 24px; }
+  .duoi-trang .postit-vung { margin-top: 0; padding: 0; }
+  .duoi-trang .tien-ich { margin-top: 6px; padding: 0; }
+  .duoi-trang .luoi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .khu .chan { margin-bottom: 30px; }
+
+  /* Các trang khác: một cột giữa màn hình */
+  .khu:not(#v-trang-chu) { max-width: 760px; margin: 0 auto; }
+  #v-ke-hoach.khu, #v-lich.khu { max-width: 1180px; }
+  .khu .dau-khu { position: static; border-bottom: 0; padding-top: 18px; }
+
+  /* Game: tranh phủ cả màn, thanh trên nằm đè lên tranh, thẻ thoại nổi ở giữa phía dưới */
+  .choi-tren { position: absolute; left: 0; right: 0; top: 0; z-index: 4; min-height: 64px; padding: 8px clamp(14px, 2vw, 30px) 18px;
+    border-bottom: 0; background: linear-gradient(to bottom, rgba(26, 12, 3, .62), rgba(26, 12, 3, 0)); color: #fbf0de; }
+  .choi-tren .nut-icon { color: #fbf0de; }
+  .choi-tren .choi-ten span { color: rgba(251, 240, 222, .8); }
+  .choi-tren .choi-ten b { font-size: 22px; }
+  .choi-tren .hk i.tat { box-shadow: inset 0 0 0 1.5px rgba(251, 240, 222, .6); }
+  .ten-canh { left: clamp(14px, 2vw, 30px); top: 78px; font-size: 14px; }
+  .the-choi { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(760px, calc(100% - 48px)); max-height: 46%;
+    margin: 0; min-height: 0; padding: 22px 28px 20px; border-radius: 24px; box-shadow: 0 24px 50px -20px rgba(20, 8, 0, .7);
+    background: color-mix(in srgb, var(--the) 94%, transparent); backdrop-filter: blur(6px); }
+  .the-choi .loi { font-size: 19px; }
+  .loai-ke .loi { font-size: 21px; }
+  .loai-dau-go, .loai-hoa-khi, .loai-ket, .loai-nhiem-vu, .loai-mo-dau { max-height: calc(100% - 110px); }
+  .loai-mo-dau { width: min(620px, calc(100% - 48px)); }
+  /* Hồ sơ, avatar, thẻ tên: tranh cảnh đầu mờ phía sau, thẻ ở giữa màn */
+  .kieu-di .the-choi { left: 50%; right: auto; bottom: 26px; }
+  .loi-ke { top: 86px; }
+  .nut-di { bottom: 30px; font-size: 16px; }
+  .bb-chu { font-size: 21px; }
+  .kieu-man .san-khau { display: block; filter: blur(9px) brightness(.55) saturate(.9); }
+  .kieu-man .ten-canh { display: none; }
+  .kieu-man .the-choi { position: absolute; flex: none; left: 50%; right: auto; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: min(620px, calc(100% - 48px));
+    max-height: calc(100% - 120px); margin-top: 28px; border-radius: 24px; background: var(--nen); padding: 26px 32px 30px; }
+  /* Màn chọn avatar trên laptop: avatar bên trái, các mục chọn bên phải, vừa một màn không phải cuộn */
+  .kieu-man .the-choi.loai-avatar { width: min(800px, calc(100% - 48px)); display: grid; grid-template-columns: 220px 1fr; column-gap: 28px; align-content: start; }
+  .loai-avatar > h2 { grid-column: 1 / -1; }
+  .loai-avatar .avatar-lon { grid-column: 1; grid-row: 2 / span 6; align-self: start; margin-top: 8px; }
+  .loai-avatar .muc-chon { grid-column: 2; }
+  .loai-avatar .hang-nut { grid-column: 1 / -1; }
+  /* M3a: thẻ giữa màn, hộp thoại to hơn, trò chơi và màn qua ải nằm dưới thanh trên */
+  .the-choi.giua { top: 50%; bottom: auto; transform: translate(-50%, -46%); width: min(560px, calc(100% - 48px)); max-height: calc(100% - 140px); }
+  .the-choi.hop-thoai { padding: 30px 34px 18px; max-height: none; }
+  .hop-thoai .loi { font-size: 24px; }
+  .ten-nv { left: 26px; font-size: 15px; padding: 6px 18px; }
+  .kieu-di .the-choi.hop-thoai { top: 84px; bottom: auto; }
+  .kieu-di .loi-ke { top: 84px; }
+  .tro-ban-tho, .tro-game { top: 64px; padding: 14px 24px 18px; gap: 12px; }
+  .tg-noi { top: 70px; }
+  .kieu-tro .choi-tren { background: #2a170b; }
+  .the-choi.loai-ket-ai { left: 0; right: 0; top: 64px; bottom: 0; width: auto; transform: none; max-height: none; border-radius: 0; padding: 28px 40px 40px;
+    background: var(--nen); backdrop-filter: none; box-shadow: none; }
+  .bt-goi-y { font-size: 16.5px; }
+  .bt-khay { height: calc(var(--kh) + 36px); }
+  .so-trang { max-width: 560px; margin: 0 auto; }
+  .so-lop { justify-content: center; }
+}
+/* Laptop màn thấp (dưới 720px): thẻ hồ sơ, avatar gọn lại để thấy nút Tiếp tục */
+@media (min-width: 900px) and (max-height: 720px) {
+  .kieu-man .the-choi { margin-top: 18px; padding: 16px 26px 18px; max-height: calc(100% - 60px); }
+  .loai-avatar .muc-chon { padding-top: 3px; padding-bottom: 3px; }
+  .loai-avatar > h2 { margin-bottom: 4px; }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nếp Việt</title>
+  <meta name="description" content="Nếp Việt: cẩm nang tâm linh dân gian Việt Nam, có game, lịch âm và shop. Bản prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="css/giao-dien.css">
+  <link rel="stylesheet" href="css/cac-khu.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/kham-pha.css">
+  <link rel="stylesheet" href="css/rong.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Thanh menu cho màn hình rộng (laptop); điện thoại dùng thanh tab ở dưới -->
+    <header class="nav-rong">
+      <a class="logo" href="#trang-chu"><span class="logo-o" data-logo></span><span class="logo-chu">Nếp Việt</span></a>
+      <nav class="nav-lien" aria-label="Điều hướng chính">
+        <a href="#trang-chu" data-khu="trang-chu">Trang chủ</a>
+        <a href="#kham-pha" data-khu="kham-pha">Khám phá</a>
+        <a href="#thu-vien" data-khu="thu-vien">Thư viện</a>
+        <a href="#shop" data-khu="shop">Cửa hàng</a>
+        <a href="#nha" data-khu="nha">Nhà</a>
+      </nav>
+      <button class="nut-icon" id="nav-tim" type="button" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="nav-tim-o"><span data-bt="tim"></span></button>
+      <form class="nav-tim-o" id="nav-tim-o" role="search" hidden><input id="nav-tim-chu" type="search" aria-label="Tìm kiếm" autocomplete="off"><button type="submit" aria-label="Tìm"><span data-bt="tim"></span></button></form>
+    </header>
+    <main id="man" class="man">
+      <!-- Mỗi khu là một section; app.js điền nội dung từ thư mục noi-dung/ -->
+      <section id="v-trang-chu" class="khu" aria-label="Trang chủ">
+        <p class="ghi dem">Đang mở cổng làng Nếp…</p>
+      </section>
+      <section id="v-kham-pha" class="khu" aria-label="Khám phá" hidden></section>
+      <section id="v-lich" class="khu" aria-label="Lịch" hidden></section>
+      <section id="v-shop" class="khu" aria-label="Shop" hidden></section>
+      <section id="v-thu-vien" class="khu" aria-label="Thư viện" hidden></section>
+      <section id="v-nep-nha" class="khu" aria-label="Nếp Nhà" hidden></section>
+      <section id="v-nha" class="khu" aria-label="Nhà" hidden></section>
+      <section id="v-ke-hoach" class="khu" aria-label="Lập kế hoạch" hidden></section>
+    </main>
+
+    <!-- Khu chơi game: game.js vẽ vào đây khi đường link có #choi -->
+    <section id="v-choi" class="khu-choi" aria-label="Chương 1" hidden></section>
+
+    <nav class="tab" aria-label="Điều hướng chính">
+      <!-- Nền thanh tab: hai bên bo góc, giữa có chỗ lõm ôm nút Khám phá -->
+      <span class="tab-nen" aria-hidden="true">
+        <i class="tn-trai"></i><i class="tn-phai"></i><i class="tn-duoi"></i>
+        <svg class="tn-giua" viewBox="0 0 200 72"><path d="M0 14C28 14 44 13 52 9C56 7 59 5 61 8A40 40 0 1 0 139 8C141 5 144 7 148 9C156 13 172 14 200 14V72H0Z"/></svg>
+      </span>
+      <a href="#trang-chu" data-khu="trang-chu"><span class="tab-bt" data-bt="nha"></span>Trang chủ</a>
+      <a href="#thu-vien" data-khu="thu-vien"><span class="tab-bt" data-bt="sach"></span>Thư viện</a>
+      <a href="#kham-pha" data-khu="kham-pha" class="tab-giua"><span class="tab-tron" data-bt="la-ban"></span><span class="an-chu">Khám phá</span></a>
+      <a href="#tien-ich" data-khu="tien-ich"><span class="tab-bt" data-bt="luoi"></span>Tiện ích</a>
+      <a href="#nha" data-khu="nha"><span class="tab-bt" data-bt="nha-nho"></span>Nhà</a>
+    </nav>
+
+    <!-- Sổ Nếp mở lên từ dưới -->
+    <div id="so-lop-chung" class="so-lop" hidden></div>
+
+    <!-- Màn mở cổng làng, hiện một lần mỗi phiên -->
+    <div id="mo-cong" class="mo-cong" hidden>
+      <div class="canh-cua trai"><span class="vong-dong"></span></div>
+      <div class="canh-cua phai"><span class="vong-dong"></span></div>
+      <div class="bien-cong"><b>Nếp Việt</b><small>Về làng Nếp chơi nhé?</small></div>
+      <button class="bo-qua" type="button">Bỏ qua</button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/am-lich.js"></script>
+  <script src="js/trang-thai.js"></script>
+  <script src="js/am-thanh.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/ban-tho.js"></script>
+  <script src="js/tro-nho.js"></script>
+  <script src="js/le-cung.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/kham-pha.js"></script>
+  <script src="js/gieo-que.js"></script>
+  <script src="js/ke-hoach.js"></script>
+  <script src="js/lich.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

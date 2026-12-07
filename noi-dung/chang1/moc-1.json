@@ -1,0 +1,242 @@
+{
+  "trangThai": "cho-duyet",
+  "so": 1,
+  "ten": "Dọn bàn thờ",
+  "thoiGian": "Chiều 22 tháng Chạp",
+  "ghiChu": "Kịch bản Ải 1 theo file Hướng dẫn cách chơi Chặng 01. Ảnh album là ALB-01..03, trò dọn dùng NEN-06 và VAT-01 (js/ban-tho.js), khớp đáp án: ảnh ở giữa, bát hương trước ảnh, nến hai bên, hoa trái, quả phải, nước phía trước, bút chì cạnh chân khung ảnh. Sao tính theo số lần đặt sai: 0 lần 3 sao, 1–2 lần 2 sao, nhiều hơn 1 sao.",
+  "canh": {
+    "gian-nha-chinh": {
+      "anh": "anh/nen/c1-gian-nha.webp",
+      "ten": "Gian nhà chính",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "hieuUng": [
+        "bui"
+      ],
+      "khoi": [
+        47.5,
+        28
+      ],
+      "amThanh": "nha"
+    },
+    "bua-toi": {
+      "anh": "anh/nen/c1-gian-nha-toi.webp",
+      "ten": "Bữa cơm tối",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "khoi": [
+        47.5,
+        28
+      ],
+      "amThanh": "toi"
+    }
+  },
+  "buoc": [
+    {
+      "loai": "nhiem-vu",
+      "canh": "gian-nha-chinh",
+      "nhan": "Chương 1 · Ải 1",
+      "tieuDe": "Dọn bàn thờ",
+      "chu": "Chiều 22 tháng Chạp. Dọn bàn thờ cho sạch. Xem lại ảnh năm ngoái trước khi lau.",
+      "nut": "Bắt đầu"
+    },
+    {
+      "loai": "ke",
+      "chu": "Mẹ Mai bưng ra một chậu nước ấm, vắt chiếc khăn lên thành chậu.",
+      "nguoi": "me"
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Xem ảnh cô Thu gửi trước đã con. Mẹ không nhớ hết chỗ để đâu, nhưng ảnh thì nhớ.",
+      "cam": "nhac"
+    },
+    {
+      "loai": "nhan",
+      "ai": "me",
+      "nhan": "Mẹ đưa cho bạn",
+      "vat": [
+        {
+          "id": "chau-nuoc",
+          "ten": "Chậu nước ấm"
+        },
+        {
+          "id": "khan",
+          "ten": "Khăn lau"
+        }
+      ],
+      "nut": "Cầm lấy"
+    },
+    {
+      "loai": "album",
+      "nhom": "Nhà họ Lê",
+      "nhomTat": "Lê",
+      "thanhVien": "6 thành viên",
+      "tinTruoc": [
+        {
+          "tu": "Bé Na",
+          "chu": "Anh chị về chưa? Em ra đầu làng đón nha!"
+        }
+      ],
+      "tu": "Cô Thu",
+      "tenAlbum": "Album · Bàn thờ các năm",
+      "anh": [
+        {
+          "id": "nam-ngoai",
+          "ten": "Năm ngoái",
+          "kieu": "nam-ngoai",
+          "moTa": "Tết năm ngoái, chụp thẳng cả bàn thờ."
+        },
+        {
+          "id": "hai-nam",
+          "ten": "Hai năm trước",
+          "kieu": "hai-nam",
+          "moTa": "Hai năm trước. Bày y như năm ngoái."
+        },
+        {
+          "id": "ong-khoi",
+          "ten": "Ảnh cũ có ông Khôi",
+          "kieu": "ong-khoi",
+          "moTa": "Ông Khôi đứng cạnh bàn thờ, bút chì cài ở túi áo. Ông hay ghi chép."
+        }
+      ],
+      "chuThich": "Bàn thờ nhà mình, mọi năm đều như vậy.",
+      "canXem": "nam-ngoai",
+      "nhacXem": "Mở ảnh “Năm ngoái” để xem kỹ từng món đặt ở đâu.",
+      "daXem": "Nhớ chỗ từng món chưa? Lúc dọn vẫn mở lại được ảnh bằng nút Xem ảnh.",
+      "nut": "Đi dọn bàn thờ"
+    },
+    {
+      "loai": "don-ban-tho",
+      "anhMau": {
+        "id": "nam-ngoai",
+        "ten": "Ảnh năm ngoái",
+        "kieu": "nam-ngoai"
+      },
+      "chuThichAnh": "Bàn thờ nhà mình, mọi năm đều như vậy.",
+      "chu": {
+        "nhac": "Chạm từng món trên bàn thờ để nhấc xuống khay.",
+        "lau": "Vuốt qua lại trên món đồ ở khay để lau sạch bụi.",
+        "dat": "Kéo món đã sạch đặt lại lên bàn thờ, đúng chỗ như ảnh năm ngoái. Hoặc chạm món, rồi chạm chỗ muốn đặt.",
+        "dem": "Đã đặt {n}/{tong}",
+        "xemAnh": "Xem ảnh",
+        "khay": "Khay",
+        "tenMe": "Mẹ Mai",
+        "sai": "Hình như chưa giống ảnh, con xem lại thử?",
+        "xong": "Bàn thờ sạch bong, món nào cũng đúng chỗ như ảnh.",
+        "nutXong": "Mời bà xem"
+      }
+    },
+    {
+      "loai": "ke",
+      "canh": "gian-nha-chinh",
+      "chu": "Bà nhìn bàn thờ một lúc lâu, rồi gật đầu.",
+      "nguoi": "ba",
+      "boTui": [
+        "chau-nuoc",
+        "khan"
+      ]
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Đúng rồi. Giống như ông còn đây.",
+      "cam": "cuoi"
+    },
+    {
+      "loai": "dong-dau",
+      "dau": "hoi",
+      "ma": "Q1",
+      "nhan": "Ải 1 · Dọn bàn thờ",
+      "tieuDe": "Bà đóng Dấu Hỏi",
+      "ghi": {
+        "nhan": "nha",
+        "chu": "Bàn thờ nhà họ Lê: ảnh ở giữa, bát hương trước ảnh, nến hai bên, hoa trái, quả phải, nước phía trước. Cây bút chì của ông Khôi luôn để cạnh khung ảnh."
+      },
+      "nut": "Tiếp"
+    },
+    {
+      "loai": "ke",
+      "canh": "bua-toi",
+      "chu": "Tối. Cô Thu về tới, vừa kịp bữa cơm."
+    },
+    {
+      "loai": "noi",
+      "ai": "thu",
+      "chu": "Bàn thờ dọn rồi à? Đúng ảnh cô chụp luôn nhỉ!"
+    },
+    {
+      "loai": "noi",
+      "ai": "thu",
+      "chu": "Năm nào cô cũng chụp lại một tấm. Ở Hà Nội nhớ nhà thì mở ra xem.",
+      "cam": "xuc-dong"
+    },
+    {
+      "loai": "ke",
+      "chu": "Cả nhà ăn cơm. Xong bữa, bà rút trong Sổ chợ ra một tờ giấy gấp, chữ viết tay đã ngả vàng."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Mai ra chợ theo tờ này.",
+      "cam": "nghiem"
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Mẹ đưa vừa đủ theo sổ của bà."
+    },
+    {
+      "loai": "nhan",
+      "nhan": "Bạn nhận được",
+      "vat": [
+        {
+          "id": "so-cho",
+          "ten": "Tờ Sổ chợ của bà",
+          "moTa": "Giấy gấp, chữ viết tay, ngả vàng"
+        },
+        {
+          "id": "phong-bi",
+          "ten": "Phong bì của mẹ",
+          "moTa": "Tiền vừa đủ theo sổ của bà"
+        }
+      ],
+      "nut": "Cất vào túi"
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "Mai em dẫn đi sớm, chợ đông lắm."
+    },
+    {
+      "loai": "ghi-so",
+      "nhan": "nha",
+      "chu": "Thêm trang: Sổ chợ của bà"
+    },
+    {
+      "loai": "ket-ai",
+      "dau": "hoi",
+      "chamSao": true,
+      "xuMoiSao": 20,
+      "kcBaSao": 1,
+      "chuong": "Dấu nếp đầu xuân",
+      "chu": "Bàn thờ nhà họ Lê, đúng như ảnh năm ngoái.",
+      "daNhan": "Đã nhận dấu",
+      "baKhen": [
+        "Bà khen: Khéo tay lắm, giống hệt ảnh!",
+        "Bà khen: Được rồi. Lần sau nhìn ảnh kỹ hơn nhé.",
+        "Bà khen: Cố lên. Xem ảnh nhiều lần cũng được mà."
+      ],
+      "nutSau": "Sang Ải {n}",
+      "nutVe": "Về bản đồ",
+      "daNhanThuong": "Lần này chưa vượt số sao cũ, nên chưa có thêm xu.",
+      "anh": "anh/ui/ai-1.webp"
+    }
+  ]
+}

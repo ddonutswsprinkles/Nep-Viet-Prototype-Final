@@ -1,0 +1,456 @@
+{
+  "trangThai": "cho-duyet",
+  "so": 2,
+  "ten": "Sắm lễ",
+  "thoiGian": "Sáng 23 tháng Chạp",
+  "ghiChu": "Kịch bản Ải 2 theo file Hướng dẫn cách chơi Chặng 01. Chợ làng là cảnh đi lại (NEN-07), Na dẫn đường; ông Khang (NV-07) đứng trước gian mũ, bà Hòe (NV-08) trước gian cá và hoa quả. Ba trò: chọn bộ mũ (NEN-08, VAT-04), chọn cá (NEN-09, VAT-05: 5 con, 2 con yếu), chọn quả (NEN-10, VAT-06). Chọn sai bộ mũ, chọn cá yếu, chọn quả ngoài sổ: mỗi trò tính tối đa một lỗi (motLoiMoiTro), nên sai cả ba trò thì còn 1 sao, sai một hai trò thì 2 sao. Câu \"Hai mũ ông, một mũ bà\" của ông Khang dời ra sau khi chọn đúng, để người chơi phải mở sổ chợ đối chiếu (lệch khỏi file, đã chốt). Hỏi Na: mỗi trò đổi 5 xu lấy một gợi ý, gợi ý không làm giảm sao. Câu nhắc khi chọn sai lấy theo đề xuất trong file. Giá mỗi món là số tạm, chờ duyệt. Các câu có (đề xuất) trong ghiChuCau là câu nối mình viết thêm, chờ duyệt.",
+  "ghiChuCau": "Câu nối viết thêm (đề xuất, chờ duyệt): lời Na ở chợ, câu bà Hòe hỏi về hoa quả, câu người bán nói khi chọn đúng, lời kể lúc về nhà.",
+  "motLoiMoiTro": true,
+  "canh": {
+    "cho-lang": {
+      "kieu": "di",
+      "anh": "anh/nen/c1-cho.webp",
+      "ten": "Chợ làng",
+      "dat": 86,
+      "diTu": 4,
+      "diDen": 95,
+      "tyLe": 1.36,
+      "khung": [
+        20,
+        62,
+        1.2
+      ],
+      "hieuUng": [
+        "nang",
+        "la-roi"
+      ],
+      "dien": {
+        "toi": {
+          "x": 5,
+          "hien": true,
+          "huong": 1
+        },
+        "na": {
+          "x": 12,
+          "hien": true,
+          "huong": 1
+        },
+        "khang": {
+          "x": 25,
+          "hien": true,
+          "huong": 1
+        },
+        "hoe": {
+          "x": 71,
+          "hien": true,
+          "huong": -1
+        }
+      },
+      "amThanh": "cho"
+    },
+    "gian-nha-chinh": {
+      "anh": "anh/nen/c1-gian-nha.webp",
+      "ten": "Gian nhà chính",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "hieuUng": [
+        "bui"
+      ],
+      "khoi": [
+        47.5,
+        28
+      ],
+      "amThanh": "nha"
+    }
+  },
+  "buoc": [
+    {
+      "loai": "nhiem-vu",
+      "canh": "cho-lang",
+      "moCho": true,
+      "nhan": "Chương 1 · Ải 2",
+      "tieuDe": "Sắm lễ",
+      "chu": "Sáng 23 tháng Chạp. Mua đủ 3 món theo sổ chợ của bà. Sổ chợ và phong bì của mẹ ở trong túi đồ.",
+      "nut": "Đi chợ",
+      "boTui": [
+        "chau-nuoc",
+        "khan"
+      ]
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "dien": {
+        "na": {
+          "nhay": true,
+          "nhin": "toi"
+        }
+      },
+      "chu": "Chợ đông lắm, {ten} đi sát em nha! Gian mũ của ông Khang ở ngay đầu chợ kia."
+    },
+    {
+      "loai": "di",
+      "den": "khang",
+      "goiY": "Tới gian ông Khang",
+      "dien": {
+        "na": {
+          "x": 16
+        }
+      }
+    },
+    {
+      "loai": "ke",
+      "chu": "Ông Khang cười hiền, bày hai bộ mũ và vàng mã lên quầy."
+    },
+    {
+      "loai": "noi",
+      "ai": "khang",
+      "chu": "Nhà bà Thìn mọi năm lấy bộ nào, cháu có ghi không?"
+    },
+    {
+      "loai": "chon-do",
+      "ai": "khang",
+      "dong": "mu",
+      "gia": 50000,
+      "can": 1,
+      "nen": "anh/game/quay-khang.webp",
+      "ty": 1.7778,
+      "catDt": [
+        14,
+        86
+      ],
+      "tui": {
+        "id": "mu-vang-ma",
+        "ten": "Bộ mũ và vàng mã",
+        "anh": "anh/vat/mu-dung.webp"
+      },
+      "mon": [
+        {
+          "id": "mu-sai",
+          "anh": "anh/vat/mu-sai.webp",
+          "ten": "Bộ thứ nhất: một mũ có cánh chuồn, hai mũ không cánh, kèm vàng mã",
+          "x": 31,
+          "y": 76,
+          "w": 30,
+          "r": 1.314
+        },
+        {
+          "id": "mu-dung",
+          "anh": "anh/vat/mu-dung.webp",
+          "ten": "Bộ thứ hai: hai mũ có cánh chuồn, một mũ không cánh, kèm vàng mã",
+          "x": 69,
+          "y": 76,
+          "w": 32,
+          "r": 1.458,
+          "dung": true
+        }
+      ],
+      "chu": {
+        "goiY": "Mở sổ chợ đối chiếu, chạm chọn một bộ rồi trả tiền.",
+        "daChon": "Đã chọn {n}/{can} bộ",
+        "du": "Chỉ lấy {can} bộ thôi.",
+        "nut": "Trả tiền",
+        "sai": "Cháu đọc lại sổ giúp ông nhé?",
+        "dung": "Đúng bộ nhà bà Thìn đấy. Hai mũ ông, một mũ bà, đủ ba vị trong bếp.",
+        "nutXong": "Cảm ơn ông"
+      },
+      "hoiNa": "Mũ ông có hai cánh chuồn chĩa ra hai bên đó. Sổ bà ghi hai mũ ông cơ!"
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "cam": "nai-ni",
+      "dien": {
+        "na": {
+          "nhay": true
+        }
+      },
+      "chu": "Xong một món rồi! Cá với hoa quả thì sang gian bà Hòe."
+    },
+    {
+      "loai": "di",
+      "den": "hoe",
+      "goiY": "Tới gian bà Hòe",
+      "dien": {
+        "na": {
+          "x": 57
+        }
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "hoe",
+      "chu": "Cháu nhà bà Thìn! Bà Thìn năm nào cũng lấy đúng 3 con, con nào bơi khỏe là bà ấy lấy."
+    },
+    {
+      "loai": "chon-ca",
+      "ai": "hoe",
+      "dong": "ca",
+      "gia": 60000,
+      "nen": "anh/game/chau-ca.webp",
+      "tui": {
+        "id": "tui-ca",
+        "ten": "Túi 3 con cá chép",
+        "anh": "anh/vat/tui-ca.webp"
+      },
+      "ca": [
+        {
+          "id": "c1",
+          "tam": [
+            47,
+            41
+          ],
+          "rx": 27,
+          "ry": 22,
+          "w": 0.42,
+          "pha": 0
+        },
+        {
+          "id": "c2",
+          "tam": [
+            48,
+            42
+          ],
+          "rx": 20,
+          "ry": 15,
+          "w": 0.36,
+          "pha": 2.2
+        },
+        {
+          "id": "c3",
+          "tam": [
+            46,
+            40
+          ],
+          "rx": 30,
+          "ry": 25,
+          "w": 0.3,
+          "pha": 4.1
+        },
+        {
+          "id": "c4",
+          "yeu": "nghieng",
+          "tam": [
+            33,
+            52
+          ],
+          "rx": 9,
+          "ry": 6,
+          "w": 0.13,
+          "pha": 1
+        },
+        {
+          "id": "c5",
+          "yeu": "day",
+          "tam": [
+            66,
+            58
+          ],
+          "pha": 0
+        }
+      ],
+      "chu": {
+        "goiY": "Chạm từng con để xem kỹ, rồi chọn 3 con bơi khỏe.",
+        "tenCa": "Cá số {n}",
+        "daChon": "Đã chọn {n}/{can} con",
+        "du": "Đủ 3 con rồi. Bỏ bớt một con nếu muốn đổi nhé.",
+        "khoe": "Bơi nhanh, vây và đuôi quẫy đều.",
+        "nghieng": "Bơi nghiêng một bên, lờ đờ, màu nhợt.",
+        "day": "Nằm im sát đáy chậu, thở yếu, màu nhợt.",
+        "chonCon": "Chọn con này",
+        "boChon": "Bỏ chọn",
+        "xemCon": "Xem con khác",
+        "nut": "Mua 3 con",
+        "sai": "Con này yếu rồi cháu. Mang ra ao thả mà nó chết thì tiếc.",
+        "dung": "Ba con này khỏe đấy. Bà cho vào túi nước, buộc chặt cho cháu.",
+        "nutXong": "Cảm ơn bà"
+      },
+      "hoiNa": "Con nào bơi nghiêng hay nằm im dưới đáy là yếu đó. {ten} chọn con bơi nhanh ấy!"
+    },
+    {
+      "loai": "noi",
+      "ai": "hoe",
+      "chu": "Còn hoa quả, sổ bà Thìn ghi những gì, cháu đọc bà nghe nào."
+    },
+    {
+      "loai": "chon-do",
+      "ai": "hoe",
+      "dong": "qua",
+      "gia": 90000,
+      "can": 3,
+      "nen": "anh/game/quay-qua.webp",
+      "ty": 1.7778,
+      "catDt": [
+        14,
+        86
+      ],
+      "tui": {
+        "id": "tui-qua",
+        "ten": "Túi hoa quả",
+        "anh": "anh/vat/tui-qua.webp"
+      },
+      "mon": [
+        {
+          "id": "tao",
+          "anh": "anh/vat/qua-tao.webp",
+          "ten": "Táo",
+          "x": 28,
+          "y": 64,
+          "w": 10,
+          "r": 0.882
+        },
+        {
+          "id": "chuoi",
+          "anh": "anh/vat/qua-chuoi.webp",
+          "ten": "Chuối",
+          "x": 50,
+          "y": 64,
+          "w": 15,
+          "r": 1.393,
+          "dung": true
+        },
+        {
+          "id": "thanh-long",
+          "anh": "anh/vat/qua-thanh-long.webp",
+          "ten": "Thanh long",
+          "x": 72,
+          "y": 64,
+          "w": 14,
+          "r": 1.181
+        },
+        {
+          "id": "hong",
+          "anh": "anh/vat/qua-hong.webp",
+          "ten": "Hồng",
+          "x": 24,
+          "y": 82,
+          "w": 14,
+          "r": 1.19,
+          "dung": true
+        },
+        {
+          "id": "nho",
+          "anh": "anh/vat/qua-nho.webp",
+          "ten": "Nho",
+          "x": 50,
+          "y": 82,
+          "w": 11,
+          "r": 0.897
+        },
+        {
+          "id": "quyt",
+          "anh": "anh/vat/qua-quyt.webp",
+          "ten": "Quýt",
+          "x": 76,
+          "y": 82,
+          "w": 14,
+          "r": 1.2,
+          "dung": true
+        }
+      ],
+      "chu": {
+        "goiY": "Chọn đúng 3 loại quả có trong sổ chợ của bà.",
+        "daChon": "Đã chọn {n}/{can} loại",
+        "du": "Đủ {can} loại rồi. Bỏ bớt một loại nếu muốn đổi nhé.",
+        "nut": "Lấy 3 loại này",
+        "sai": "Cháu xem lại sổ bà ghi nhé.",
+        "dung": "Chuối, quýt, hồng, đúng như mọi năm. Bà chọn quả đẹp cho cháu.",
+        "nutXong": "Cảm ơn bà"
+      },
+      "hoiNa": "Sổ bà ghi chuối, quýt, hồng. Táo với nho là nhà khác hay mua thôi."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "cam": "ngac-nhien",
+      "dien": {
+        "na": {
+          "nhay": true
+        }
+      },
+      "chu": "Đủ ba món rồi! Tiền mẹ đưa cũng vừa khít luôn. Mình về thôi, bà đang chờ."
+    },
+    {
+      "loai": "di",
+      "toi": 47,
+      "an": true,
+      "dan": "na",
+      "danCach": 8,
+      "goiY": "Về nhà"
+    },
+    {
+      "loai": "ke",
+      "canh": "gian-nha-chinh",
+      "nguoi": "ba",
+      "chu": "Về tới nhà, bà đã ngồi chờ ở gian giữa. Bà nhìn một lượt túi đồ của {ten}."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "chu": "Đủ rồi."
+    },
+    {
+      "loai": "dong-dau",
+      "dau": "giu",
+      "ma": "G1",
+      "nhan": "Ải 2 · Sắm lễ",
+      "tieuDe": "Bà đóng Dấu Giữ",
+      "ghi": {
+        "nhan": "nha",
+        "chu": "Nhà họ Lê mua 3 con cá khỏe, chuối, quýt, hồng, 1 bộ mũ (2 ông, 1 bà) và vàng mã. Bà Hòe và ông Khang là người bán quen của nhà."
+      },
+      "nut": "Tiếp"
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "cam": "cuoi",
+      "chu": "Con nghỉ chút, lát vào bếp phụ mẹ."
+    },
+    {
+      "loai": "nhan",
+      "ai": "me",
+      "trao": true,
+      "nhan": "Bạn đưa mẹ túi đồ",
+      "vat": [
+        {
+          "id": "mu-vang-ma",
+          "ten": "Bộ mũ và vàng mã"
+        },
+        {
+          "id": "tui-ca",
+          "ten": "Túi 3 con cá chép"
+        },
+        {
+          "id": "tui-qua",
+          "ten": "Túi hoa quả"
+        }
+      ],
+      "chu": "Từ giờ đồ lễ nằm ở bếp và gian nhà chính.",
+      "nut": "Đưa mẹ"
+    },
+    {
+      "loai": "ket-ai",
+      "dau": "giu",
+      "chamSao": true,
+      "xuMoiSao": 20,
+      "kcBaSao": 1,
+      "chuong": "Dấu nếp đầu xuân",
+      "chu": "Đủ ba món theo sổ chợ của bà, vừa khít tiền mẹ đưa.",
+      "daNhan": "Đã nhận dấu",
+      "baKhen": [
+        "Bà khen: Mua khéo, đúng y như sổ của bà!",
+        "Bà khen: Được rồi. Lần sau mở sổ ra xem trước nhé.",
+        "Bà khen: Không sao. Chọn lại mấy lần cũng được mà."
+      ],
+      "nutSau": "Sang Ải {n}",
+      "nutVe": "Về bản đồ",
+      "daNhanThuong": "Lần này chưa vượt số sao cũ, nên chưa có thêm xu.",
+      "anh": "anh/ui/ai-2.webp"
+    }
+  ]
+}

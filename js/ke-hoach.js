@@ -1,0 +1,230 @@
+/*
+  ke-hoach.js — Lập kế hoạch (thay thẻ Nếp Việt bảo nhỏ). Trang #ke-hoach và thẻ tóm tắt trên trang chủ.
+    Gợi ý việc cho dịp sắp tới theo lịch âm (noi-dung/ke-hoach.json), thêm lịch hẹn riêng, đánh dấu xong, dự chi,
+    tải file .ics để lịch điện thoại tự nhắc. Lưu trên máy (localStorage 'nepviet.kehoach').
+*/
+(function () {
+  'use strict';
+
+  var KHOA = 'nepviet.kehoach';
+  var K = null, dipChon = null;
+  function esc(s) { return NV.esc(s); }
+  function bt(t) { return NV.bt(t); }
+
+  var THU = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  var THANG = ['Một', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười Một', 'Mười Hai'];
+
+  function doc() { try { return JSON.parse(localStorage.getItem(KHOA) || '[]') || []; } catch (e) { return []; } }
+  function ghi(ds) { try { localStorage.setItem(KHOA, JSON.stringify(ds)); } catch (e) { /* trình duyệt chặn lưu */ } }
+  function maMoi() { return 'kh' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function hai(n) { return (n < 10 ? '0' : '') + n; }
+  function chuoi(d) { return d.getFullYear() + '-' + hai(d.getMonth() + 1) + '-' + hai(d.getDate()); }
+  function ngayCua(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function homNay() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function soNgay(a, b) { return Math.round((b - a) / 864e5); }
+  function tien(n) { return (n || 0).toLocaleString('vi-VN') + ' đ'; }
+  function chuAm(d) {
+    var a = AmLich.duongSangAm(d.getDate(), d.getMonth() + 1, d.getFullYear());
+    var n = a.ngay === 15 ? 'rằm' : a.ngay <= 10 ? 'mùng ' + a.ngay : String(a.ngay);
+    return n + ' tháng ' + AmLich.tenThang(a.thang);
+  }
+
+  // Ngày dương của dịp (ngày âm) gần nhất từ hôm nay trở đi
+  function ngayDip(dip) {
+    var h = homNay(), a = AmLich.duongSangAm(h.getDate(), h.getMonth() + 1, h.getFullYear());
+    for (var nam = a.nam - 1; nam <= a.nam + 1; nam++) {
+      var s = AmLich.amSangDuong(dip.ngay, dip.thang, nam, false);
+      if (!s) continue;
+      var d = new Date(s.nam, s.thang - 1, s.ngay);
+      if (d >= h) return d;
+    }
+    return null;
+  }
+  function cacDip() {
+    if (!K) return [];
+    return K.dip.map(function (d) { return { dip: d, ngay: ngayDip(d) }; })
+      .filter(function (o) { return o.ngay; })
+      .sort(function (a, b) { return a.ngay - b.ngay; });
+  }
+
+  function sapXep(ds) { return ds.slice().sort(function (a, b) { return (a.ngay + a.gio).localeCompare(b.ngay + b.gio); }); }
+  function luc(m) { var d = ngayCua(m.ngay), g = (m.gio || '00:00').split(':'); d.setHours(+g[0], +g[1]); return d; }
+  function sapToi() {
+    var bay = new Date();
+    return sapXep(doc()).filter(function (m) { return !m.xong && luc(m) >= bay; })[0] || null;
+  }
+
+  // ---------- Thẻ trên trang chủ ----------
+  function theTrangChu() {
+    if (!K) return '';
+    var T = K.trangChu, m = sapToi(), dong;
+    if (m) {
+      var d = ngayCua(m.ngay);
+      dong = '<b>' + esc(T.sapToi) + '</b> ' + esc(m.gio + ' · ' + d.getDate() + '/' + (d.getMonth() + 1)) + ' · ' + esc(m.ten);
+    } else {
+      var o = cacDip()[0];
+      dong = o ? '<b>' + esc(T.goiY) + '</b> ' + esc(T.goiYChu.replace('{dip}', o.dip.ten).replace('{con}', conChu(o.ngay))) : '';
+    }
+    return { dong: dong, nut: m ? T.xem : T.nut };
+  }
+  function conChu(d) {
+    var n = soNgay(homNay(), d);
+    return n === 0 ? K.goiY.homNay : K.goiY.con.replace('{n}', n);
+  }
+
+  // ---------- Trang Lập kế hoạch ----------
+  function ve(goc, dau) {
+    if (!K) { goc.innerHTML = dau + '<p class="ghi dem">Đang mở…</p>'; return; }
+    var ds = sapXep(doc()), dips = cacDip();
+    if (!dipChon || !dips.some(function (o) { return o.dip.id === dipChon; })) dipChon = dips[0] && dips[0].dip.id;
+    var chon = dips.filter(function (o) { return o.dip.id === dipChon; })[0];
+    var G = K.goiY, F = K.form, L = K.danhSach;
+
+    // Gợi ý: chọn dịp, mỗi việc có nút Thêm
+    var goiY = '';
+    if (chon) {
+      var viec = chon.dip.viec.map(function (v, k) {
+        var d = new Date(chon.ngay); d.setDate(d.getDate() + v.lech);
+        var ma = chon.dip.id + '-' + chon.ngay.getFullYear() + '-' + k, co = ds.some(function (m) { return m.goiY === ma; });
+        return '<li><span class="gy-luc">' + esc(THU[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + ' · ' + v.gio) + '</span>' +
+          '<span class="gy-ten">' + esc(v.ten) + (v.chi ? '<small>' + esc(tien(v.chi)) + '</small>' : '') + '</span>' +
+          '<button type="button" class="gy-them" data-them="' + k + '"' + (co ? ' disabled' : '') + '>' + (co ? bt('dau-tich') + esc(G.daThem) : '+ ' + esc(G.themMot)) + '</button></li>';
+      }).join('');
+      goiY = '<section class="kh-goi-y"><h2>' + esc(G.tieuDe) + '</h2><div class="gy-chip" role="tablist">' +
+        dips.map(function (o) {
+          return '<button type="button" role="tab" aria-selected="' + (o.dip.id === dipChon) + '" data-dip="' + esc(o.dip.id) + '">' +
+            '<b>' + esc(o.dip.ten) + '</b><span>' + esc(chuAm(o.ngay) + ' · ' + conChu(o.ngay)) + '</span></button>';
+        }).join('') + '</div><ul class="gy-ds">' + viec + '</ul>' +
+        '<div class="gy-chan"><button type="button" class="nut-phu" id="gy-het">' + esc(G.themHet.replace('{n}', chon.dip.viec.length)) + '</button>' +
+        '<p>' + esc(G.ghiChu) + '</p></div></section>';
+    }
+
+    // Danh sách: nhóm theo tháng, rồi theo ngày
+    var html = '', thangTruoc = '', ngayTruoc = '', tong = 0, xong = 0;
+    ds.forEach(function (m) {
+      var d = ngayCua(m.ngay), th = d.getFullYear() + '-' + d.getMonth();
+      tong += m.chi || 0;
+      if (m.xong) xong++;
+      if (th !== thangTruoc) {
+        if (thangTruoc) html += '</ul>';
+        html += '<h3 class="kh-thang">Tháng ' + THANG[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : '') + '</h3>';
+        thangTruoc = th; ngayTruoc = '';
+        html += '<ul class="kh-ds">';
+      }
+      if (m.ngay !== ngayTruoc) {
+        html += '<li class="kh-ngay">' + esc(THU[d.getDay()] + ' · ' + hai(d.getDate()) + '.' + hai(d.getMonth() + 1) + '.' + d.getFullYear() + ' · ' + chuAm(d)) + '</li>';
+        ngayTruoc = m.ngay;
+      }
+      html += '<li class="kh-muc' + (m.xong ? ' xong' : '') + (luc(m) < new Date() && !m.xong ? ' qua' : '') + '">' +
+        '<button type="button" class="kh-tich" data-tich="' + esc(m.id) + '" aria-pressed="' + !!m.xong + '" aria-label="' + esc(m.xong ? L.boDanhDau : L.danhDau) + '">' + bt('dau-tich') + '</button>' +
+        '<span class="kh-gio">' + esc(m.gio) + '</span><span class="kh-ten">' + esc(m.ten) + (m.chi ? '<small>' + esc(tien(m.chi)) + '</small>' : '') + '</span>' +
+        '<button type="button" class="kh-xoa" data-xoa="' + esc(m.id) + '" aria-label="' + esc(L.xoa + ': ' + m.ten) + '">' + bt('dong') + '</button></li>';
+    });
+    if (thangTruoc) html += '</ul>';
+    var danhSach = '<section class="kh-the kh-danh-sach">' + (ds.length ? html +
+        '<p class="kh-tong"><span>' + esc(L.duChi) + ': <b>' + esc(tien(tong)) + '</b></span><span>' + esc(L.viecXong.replace('{n}', xong).replace('{tong}', ds.length)) + '</span></p>' +
+        '<div class="kh-tai"><button type="button" class="nut-phu" id="kh-tai">' + bt('lich') + esc(K.taiVe.nut) + '</button><p>' + esc(K.taiVe.goiY) + '</p></div>'
+      : '<p class="kh-trong">' + esc(L.trong) + '</p>') + '</section>';
+
+    var h = homNay();
+    var form = '<section class="kh-the kh-form"><h2>' + esc(F.tieuDe) + '</h2><form id="kh-form">' +
+      '<label>' + esc(F.ten) + '<input name="ten" required maxlength="80" placeholder="' + esc(F.tenGoiY) + '"></label>' +
+      '<div class="kh-hai"><label>' + esc(F.ngay) + '<input name="ngay" type="date" required value="' + chuoi(h) + '"></label>' +
+      '<label>' + esc(F.gio) + '<input name="gio" type="time" required value="08:00"></label></div>' +
+      '<div class="kh-hai"><label>' + esc(F.nhac) + '<select name="nhac">' + F.nhacChon.map(function (o) {
+        return '<option value="' + o.phut + '"' + (o.phut === 30 ? ' selected' : '') + '>' + esc(o.ten) + '</option>';
+      }).join('') + '</select></label>' +
+      '<label>' + esc(F.chi) + '<input name="chi" type="number" min="0" step="1000" inputmode="numeric" placeholder="' + esc(F.chiGoiY) + '"></label></div>' +
+      '<button type="submit" class="nut-do-lon">' + esc(F.nut) + '</button></form></section>';
+
+    goc.innerHTML = dau + '<div class="dem ke-hoach"><p class="kh-nhan">' + esc(K.nhan) + '</p><p class="mo-dau">' + esc(K.moTa) + '</p>' +
+      goiY + '<div class="kh-luoi">' + danhSach + form + '</div></div>';
+
+    // Sự kiện
+    goc.querySelectorAll('[data-dip]').forEach(function (n) {
+      n.addEventListener('click', function () { dipChon = n.getAttribute('data-dip'); ve(goc, dau); goc.querySelector('[data-dip="' + dipChon + '"]').focus(); });
+    });
+    function themGoiY(k) {
+      var v = chon.dip.viec[k], d = new Date(chon.ngay); d.setDate(d.getDate() + v.lech);
+      var ma = chon.dip.id + '-' + chon.ngay.getFullYear() + '-' + k, cu = doc();
+      if (cu.some(function (m) { return m.goiY === ma; })) return false;
+      cu.push({ id: maMoi(), ten: v.ten, ngay: chuoi(d), gio: v.gio, nhac: 60, chi: v.chi || 0, xong: false, goiY: ma });
+      ghi(cu);
+      return true;
+    }
+    goc.querySelectorAll('[data-them]').forEach(function (n) {
+      n.addEventListener('click', function () { themGoiY(+n.getAttribute('data-them')); ve(goc, dau); });
+    });
+    var het = goc.querySelector('#gy-het');
+    if (het) het.addEventListener('click', function () { chon.dip.viec.forEach(function (v, k) { themGoiY(k); }); ve(goc, dau); });
+    goc.querySelectorAll('[data-tich]').forEach(function (n) {
+      n.addEventListener('click', function () {
+        var cu = doc(), id = n.getAttribute('data-tich');
+        cu.forEach(function (m) { if (m.id === id) m.xong = !m.xong; });
+        ghi(cu); ve(goc, dau);
+        var lai = goc.querySelector('[data-tich="' + id + '"]'); if (lai) lai.focus();
+      });
+    });
+    goc.querySelectorAll('[data-xoa]').forEach(function (n) {
+      n.addEventListener('click', function () {
+        var id = n.getAttribute('data-xoa');
+        ghi(doc().filter(function (m) { return m.id !== id; }));
+        ve(goc, dau);
+      });
+    });
+    goc.querySelector('#kh-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, ten = f.ten.value.trim();
+      if (!ten) return;
+      var cu = doc();
+      cu.push({ id: maMoi(), ten: ten, ngay: f.ngay.value, gio: f.gio.value, nhac: +f.nhac.value, chi: Math.max(0, Math.round(+f.chi.value || 0)), xong: false });
+      ghi(cu);
+      NV.toast(F.daLuu.replace('{ten}', ten));
+      ve(goc, dau);
+    });
+    var tai = goc.querySelector('#kh-tai');
+    if (tai) tai.addEventListener('click', taiIcs);
+  }
+
+  // ---------- File lịch .ics cho điện thoại ----------
+  function icsChu(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function taiIcs() {
+    var bay = new Date();
+    var ds = sapXep(doc()).filter(function (m) { return !m.xong && luc(m) >= bay; });
+    if (!ds.length) { NV.toast(K.taiVe.trong); return; }
+    var dau = bay.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    var dong = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nep Viet//Lap ke hoach//VI', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Nếp Việt'];
+    ds.forEach(function (m) {
+      dong.push('BEGIN:VEVENT', 'UID:' + m.id + '@nepviet', 'DTSTAMP:' + dau,
+        'DTSTART:' + m.ngay.replace(/-/g, '') + 'T' + m.gio.replace(':', '') + '00', 'DURATION:PT1H', 'SUMMARY:' + icsChu(m.ten));
+      if (m.chi) dong.push('DESCRIPTION:' + icsChu('Dự chi ' + tien(m.chi)));
+      if (m.nhac) dong.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsChu(m.ten), 'TRIGGER:-PT' + m.nhac + 'M', 'END:VALARM');
+      dong.push('END:VEVENT');
+    });
+    dong.push('END:VCALENDAR');
+    var blob = new Blob([dong.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Ke-hoach-Nep-Viet.ics';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // Thêm một việc từ nơi khác (trang Lịch âm). Trả về false nếu đã có việc cùng tên cùng ngày.
+  function them(viec) {
+    var cu = doc(), ngay = chuoi(viec.ngay);
+    if (cu.some(function (m) { return m.ten === viec.ten && m.ngay === ngay; })) return false;
+    cu.push({ id: maMoi(), ten: viec.ten, ngay: ngay, gio: viec.gio || '08:00', nhac: 60, chi: 0, xong: false });
+    ghi(cu);
+    return true;
+  }
+
+  window.KeHoach = {
+    them: them,
+    datNoiDung: function (d) { K = d; },
+    ve: ve,
+    theTrangChu: theTrangChu
+  };
+})();

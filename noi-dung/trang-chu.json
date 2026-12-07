@@ -1,0 +1,117 @@
+{
+  "_ghiChu": "Nội dung trang chủ. Sửa chữ trong dấu ngoặc kép, giữ nguyên tên trường. trangThai: cho-duyet hoặc da-duyet.",
+  "tieuDe": {
+    "dong1": "Về làng Nếp",
+    "dong2": "chơi nhé?",
+    "trangThai": "cho-duyet"
+  },
+  "dao": {
+    "_ghiChu": "Tên đảo đang vẽ liền trong tranh anh/ban-do-lang-nep.webp. Chữ ở đây chỉ dùng cho trình đọc màn hình.",
+    "thuVien": "Thư viện",
+    "khamPha": "Khám phá",
+    "shop": "Shop",
+    "nepNha": "Nếp Nhà",
+    "moTaTranh": "Bản đồ làng Nếp: cổng làng và cây đa ở giữa, thư viện mái ngói bên phải, chợ quê ven sông, căn nhà nhỏ trên đồi xa."
+  },
+  "chang1": {
+    "nhan": "Chương 1",
+    "ten": "Dấu nếp đầu xuân",
+    "trangThai": "cho-duyet"
+  },
+  "postit": {
+    "laMau": true,
+    "trangThai": "cho-duyet",
+    "lichXua": {
+      "tieuDe": "Lịch xưa nói",
+      "nen": "lau dọn nhà cửa, sắp xếp lại đồ cũ",
+      "kieng": "nói lời nặng với người trong nhà",
+      "ghiChu": "Mẫu. Nội dung thật theo nguồn lịch vạn niên bạn chọn trước mốc M6."
+    },
+    "nutXemThang": "Xem cả tháng",
+    "_ghiChu": "Nửa dưới post-it là thẻ Lập kế hoạch (chữ ở noi-dung/ke-hoach.json, mục trangChu)."
+  },
+  "timKiem": {
+    "goiY": "Tìm phong tục, nghi lễ…",
+    "chuaCo": "Tìm kiếm đang được làm. Trong lúc chờ, bạn chạm thử vào một hòn đảo nhé."
+  },
+  "tienIch": {
+    "tieuDe": "Tiện ích",
+    "trangThai": "cho-duyet",
+    "_ghiChu": "8 tiện ích trên trang chủ (bản 3). toi: mở khu đó; mo: mở hộp riêng (gieo-que); không có toi/mo thì là 'Sắp có', bấm vào hiện thẻ xem trước (moTa, ban). Nếp Nhà mở trang Lập kế hoạch (có dự chi, thay cho Ngân sách); Hỏi Nếp Việt sẽ là nút chat tròn nổi (M5).",
+    "nhanSapCo": "Sắp có",
+    "danhSach": [
+      {
+        "id": "lich-am",
+        "ten": "Lịch âm",
+        "toi": "lich",
+        "bieuTuong": "lich"
+      },
+      {
+        "id": "van-khan",
+        "ten": "Văn khấn",
+        "bieuTuong": "cuon",
+        "ban": "M5",
+        "moTa": "Bài khấn theo từng dịp, có giải nghĩa từng câu và cách đọc cho người mới."
+      },
+      {
+        "id": "kieng-ky",
+        "ten": "Kiêng kỵ",
+        "bieuTuong": "kieng",
+        "ban": "M5",
+        "moTa": "Những điều dân gian hay kiêng trong từng dịp, kèm lý do theo quan niệm xưa."
+      },
+      {
+        "id": "mam-le",
+        "ten": "Mâm lễ",
+        "bieuTuong": "mam",
+        "ban": "M5",
+        "moTa": "Mâm lễ theo dịp và theo vùng Bắc, Trung, Nam: cần những gì, bày ra sao."
+      },
+      {
+        "id": "nep-nha",
+        "ten": "Nếp Nhà",
+        "bieuTuong": "nha",
+        "toi": "ke-hoach",
+        "phu": "Lập kế hoạch"
+      },
+      {
+        "id": "gieo-que",
+        "ten": "Gieo quẻ",
+        "mo": "gieo-que",
+        "bieuTuong": "que"
+      },
+      {
+        "id": "truyen-thuyet",
+        "ten": "Truyền thuyết",
+        "bieuTuong": "sach",
+        "ban": "M5",
+        "moTa": "Chuyện kể ngắn về các vị thần trong nhà: ông Công ông Táo, Thổ Công, Thần Tài."
+      },
+      {
+        "id": "ho-so-huyen-hoc",
+        "ten": "Hồ sơ huyền học",
+        "bieuTuong": "sao",
+        "ban": "M5",
+        "moTa": "Nhập ngày sinh để xem tuổi, mệnh, con giáp theo quan niệm dân gian. Cho vui là chính."
+      }
+    ],
+    "lichAm": "Còn {n} ngày tới ông Táo",
+    "lichAmHomNay": "Hôm nay là ngày ông Táo",
+    "queHomNay": "Hôm nay: quẻ {so}",
+    "queChuaGieo": "Gieo thử",
+    "xemTruoc": {
+      "nhan": "Sắp có ở bản {ban}",
+      "nutDong": "Đã hiểu",
+      "nutGame": "Chơi Chương 1 trong lúc chờ"
+    }
+  },
+  "chanTrang": "Bản prototype cho nhà đầu tư · nội dung đang chờ duyệt",
+  "rong": {
+    "_ghiChu": "Chữ cho màn hình rộng (laptop, máy tính). Tranh nằm trong anh/rong/.",
+    "nhan": "Làng Nếp · Bắc Bộ",
+    "moTa": "Chọn một điểm trên bản đồ để ghé thăm.",
+    "nut": "Vào khám phá",
+    "moTaTranh": "Bản đồ làng Nếp: căn nhà nhỏ trên đồi, cổng làng và cây đa, thư viện mái ngói bên sông, chợ quê có thuyền đậu.",
+    "nutChang": "Mở chương"
+  }
+}

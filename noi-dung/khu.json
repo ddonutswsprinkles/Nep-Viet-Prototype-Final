@@ -1,0 +1,460 @@
+{
+  "_ghiChu": "Nội dung các khu ngoài trang chủ. Phần game và nhiều tính năng sẽ thay bằng bản thật ở các mốc sau.",
+  "khamPha": {
+    "tieuDe": "Khám phá",
+    "moTaTranh": "Bà Thìn, tay trái bó bột, ngồi trước hiên nhà trao quyển Sổ Nếp bìa đỏ cho cháu.",
+    "nhanChang": "Chương 1 · Miền Bắc",
+    "ten": "Dấu nếp đầu xuân",
+    "moTa": "Chiều 22 tháng Chạp, bà đau tay. Năm nay đến lượt bạn phụ bà lo lễ ông Công ông Táo.",
+    "moc": [
+      "Về nhà",
+      "Bàn thờ Na đã dọn",
+      "Phong bì của mẹ",
+      "Hai nếp một bếp",
+      "Thầy cúng đến muộn",
+      "Ao không như mọi năm",
+      "Ba miền một ngày",
+      "Trang của nhà bạn"
+    ],
+    "mocHienTai": 0,
+    "nut": "Bắt đầu câu chuyện",
+    "chang2": {
+      "nhan": "Chương 2",
+      "ten": "Mùng Một, chùa Đa",
+      "moTa": "Mảnh giấy ghi dở của ông Khôi: “Mùng Một. Chùa Đa, gốc đa. Nhớ trả lại cho…”",
+      "trangThai": "Mở sau Chương 1"
+    },
+    "mienKhac": "Miền Trung, Miền Nam: sắp mở",
+    "trangThai": "cho-duyet",
+    "nutTiep": "Chơi tiếp",
+    "nutXemLai": "Xem lại Mốc 0",
+    "moSau": "mở ở bản sau",
+    "moSo": "Mở Sổ Nếp",
+    "lamLai": "Làm lại từ đầu",
+    "hoiLamLai": "Xóa avatar, hồ sơ và tiến độ đã lưu trên máy này để chơi lại từ đầu?",
+    "thoi": "Thôi",
+    "dongY": "Xóa và làm lại",
+    "daXoa": "Đã xóa tiến độ. Bắt đầu lại nhé!"
+  },
+  "lich": {
+    "trangThai": "cho-duyet",
+    "ghiChu": "Trang Lịch âm theo mockup 15-Lich-am-thang-2: lịch xé từng tháng, mỗi ô có ngày dương và ngày âm, chạm một ngày để xem bên phải. Danh sách ngày lễ theo âm lịch chờ duyệt; tranh minh họa lấy từ đồ trang trí CH-04 của nhóm vẽ.",
+    "vet": "Tiện ích",
+    "vetLich": "Lịch âm",
+    "tieuDe": "Lịch làng Nếp",
+    "thu": [
+      "Thứ hai",
+      "Thứ ba",
+      "Thứ tư",
+      "Thứ năm",
+      "Thứ sáu",
+      "Thứ bảy",
+      "Chủ nhật"
+    ],
+    "thang": [
+      "Một",
+      "Hai",
+      "Ba",
+      "Tư",
+      "Năm",
+      "Sáu",
+      "Bảy",
+      "Tám",
+      "Chín",
+      "Mười",
+      "Mười Một",
+      "Mười Hai"
+    ],
+    "xeSau": "Vuốt trái: xé sang tháng sau",
+    "xeTruoc": "Vuốt phải: về tháng vừa xé",
+    "amLich": "âm lịch",
+    "homNay": "Hôm nay",
+    "nutThem": "Thêm vào kế hoạch",
+    "daThem": "Đã thêm “{ten}” vào Lập kế hoạch",
+    "daCo": "“{ten}” đã có trong Lập kế hoạch",
+    "viecNgay": "Việc ngày {am}",
+    "anhThuong": "anh/lich/am-chen.webp",
+    "anhSocVong": "anh/lich/hoa-cuc.webp",
+    "socVong": [
+      "Mùng Một",
+      "Ngày Rằm"
+    ],
+    "le": [
+      {
+        "ngay": 1,
+        "thang": 1,
+        "ten": "Tết Nguyên đán",
+        "anh": "anh/lich/cau-doi.webp"
+      },
+      {
+        "ngay": 15,
+        "thang": 1,
+        "ten": "Rằm tháng Giêng",
+        "anh": "anh/lich/binh-dao.webp"
+      },
+      {
+        "ngay": 3,
+        "thang": 3,
+        "ten": "Tết Hàn thực",
+        "anh": "anh/lich/hoa-cuc.webp"
+      },
+      {
+        "ngay": 15,
+        "thang": 4,
+        "ten": "Lễ Phật đản",
+        "anh": "anh/lich/chau-sen.webp"
+      },
+      {
+        "ngay": 5,
+        "thang": 5,
+        "ten": "Tết Đoan ngọ",
+        "anh": "anh/lich/hoa-cuc.webp"
+      },
+      {
+        "ngay": 15,
+        "thang": 7,
+        "ten": "Rằm tháng Bảy · Vu lan",
+        "anh": "anh/lich/chau-sen.webp"
+      },
+      {
+        "ngay": 15,
+        "thang": 8,
+        "ten": "Tết Trung thu",
+        "anh": "anh/lich/den-ong-sao.webp"
+      },
+      {
+        "ngay": 23,
+        "thang": 12,
+        "ten": "Ông Công ông Táo",
+        "anh": "anh/vat/ca-khoe.webp"
+      }
+    ],
+    "giaoThua": {
+      "ten": "Tất niên · Giao thừa",
+      "anh": "anh/lich/den-lua.webp"
+    },
+    "hoi": "Hỏi Nếp Việt",
+    "hoiMoTa": "Hỏi nhanh về phong tục, ngày giờ, lễ cúng của nhà mình. Tính năng đang làm, có ở bản sau."
+  },
+  "shop": {
+    "tieuDe": "Cửa hàng",
+    "moTa": "Đồ lưu niệm lấy từ chính câu chuyện của làng Nếp.",
+    "sanPham": [
+      {
+        "ten": "Sổ Nếp bản giấy",
+        "moTa": "Quyển sổ bìa đỏ bà Thìn trao cho bạn, có chỗ đóng ba con dấu Hiểu, Hỏi, Giữ.",
+        "anh": "anh/so-nep.webp"
+      },
+      {
+        "ten": "Bookmark thước gỗ",
+        "moTa": "Theo chiếc thước gỗ của ông Khôi, người thợ mộc hay ghi việc.",
+        "anh": null
+      },
+      {
+        "ten": "Bộ postcard làng Nếp",
+        "moTa": "Cổng làng, ao làng, chợ quê và gian nhà chính ngày 23 tháng Chạp.",
+        "anh": "anh/cong-lang.webp"
+      }
+    ],
+    "chuanBi": "Chuẩn bị thật: danh sách lễ vừa đủ theo Sổ Nếp nhà bạn, mở sau Chương 1",
+    "trangThai": "Nút đặt trước có ở mốc M7",
+    "collab": "Hợp tác với địa danh: sắp ra mắt"
+  },
+  "thuVien": {
+    "tieuDe": "Thư viện",
+    "moTa": "Góc vỡ lẽ: 9 điều người chơi tưởng hiển nhiên. Mỗi thẻ mở khi bạn đi qua mốc của nó trong Chương 1.",
+    "nhanTuongLa": "Tưởng là",
+    "the": [
+      {
+        "tuongLa": "Lọ hoa đặt bên tay trái mình",
+        "moc": 1
+      },
+      {
+        "tuongLa": "Tết phải giữ hương cháy liên tục",
+        "moc": 1
+      },
+      {
+        "tuongLa": "“Hai ông một bà” chỉ là câu đùa",
+        "moc": 2
+      },
+      {
+        "tuongLa": "Bà Táo đứng giữa cho cân đối",
+        "moc": 2
+      },
+      {
+        "tuongLa": "Càng nhiều vàng mã càng thành tâm",
+        "moc": 2
+      },
+      {
+        "tuongLa": "Ông Táo là một ông bếp",
+        "moc": 3
+      },
+      {
+        "tuongLa": "Thần bếp thì bày lễ ở bếp",
+        "moc": 3
+      },
+      {
+        "tuongLa": "Lễ cho đúng thì phải mời thầy, đọc sớ",
+        "moc": 4
+      },
+      {
+        "tuongLa": "Thả cá chỉ để ông Táo có “ngựa”",
+        "moc": 5
+      }
+    ],
+    "moO": "Mở ở Mốc {n}",
+    "chuDeKhac": "Các chủ đề khác: sắp ra mắt"
+  },
+  "nepNha": {
+    "tieuDe": "Phòng của bạn",
+    "moTa": "Một góc phòng ở nhà bà để bày Sổ Nếp, ba con dấu gỗ ông khắc và những món trong hộp đồ cũ.",
+    "trangThai": "Mở sau khi xong Chương 1"
+  },
+  "dangLam": "Đang làm ở mốc {m}",
+  "banDo": {
+    "trangThai": "cho-duyet",
+    "tieuDe": "Bản đồ các chương",
+    "keoXem": "Kéo ngang để xem cả năm",
+    "ghiChu": "Bảy đảo theo dịp lễ, đặt lên nền sông KP-01 (anh/ban-do/song.webp). x: giữa đảo, yb: đáy đảo, w: bề ngang đảo, tính theo % dải bản đồ. Ảnh đảo: anh/ban-do/dao-{so}.webp (KP-02..08).",
+    "dao": [
+      {
+        "so": 1,
+        "ten": "Ông Công ông Táo",
+        "ngay": "23 tháng Chạp",
+        "chuong": "Dấu nếp đầu xuân",
+        "x": 19,
+        "yb": 82,
+        "w": 17
+      },
+      {
+        "so": 2,
+        "ten": "Mùng Một Tết",
+        "ngay": "Mùng 1 tháng Giêng",
+        "chuong": "Mùng Một, chùa Đa",
+        "x": 21,
+        "yb": 45,
+        "w": 16
+      },
+      {
+        "so": 3,
+        "ten": "Rằm tháng Giêng",
+        "ngay": "15 tháng Giêng",
+        "x": 35,
+        "yb": 62,
+        "w": 17
+      },
+      {
+        "so": 4,
+        "ten": "Thanh minh",
+        "ngay": "Tháng Ba âm lịch",
+        "x": 48.5,
+        "yb": 35,
+        "w": 16
+      },
+      {
+        "so": 5,
+        "ten": "Tết Đoan ngọ",
+        "ngay": "Mùng 5 tháng Năm",
+        "x": 62,
+        "yb": 66,
+        "w": 15
+      },
+      {
+        "so": 6,
+        "ten": "Vu lan",
+        "ngay": "Rằm tháng Bảy",
+        "x": 80,
+        "yb": 85,
+        "w": 15
+      },
+      {
+        "so": 7,
+        "ten": "Trung thu",
+        "ngay": "Rằm tháng Tám",
+        "x": 81,
+        "yb": 44,
+        "w": 15
+      }
+    ],
+    "dangMo": "Đang mở",
+    "khoa": "Mở sau Chương {n}",
+    "sapCo": "Chương này đang được viết. Xong Chương 1 trước nhé!"
+  },
+  "chuong1": {
+    "trangThai": "cho-duyet",
+    "nhan": "Chương 1",
+    "ten": "Dấu nếp đầu xuân",
+    "veBanDo": "Bản đồ các chương",
+    "ai": [
+      {
+        "ten": "Nhập vai",
+        "moTa": "Về làng, gặp Na, nhận Sổ Nếp"
+      },
+      {
+        "ten": "Dọn bàn thờ",
+        "moTa": "Xem ảnh năm ngoái, dọn 7 món"
+      },
+      {
+        "ten": "Sắm lễ",
+        "moTa": "Đi chợ theo sổ chợ của bà"
+      },
+      {
+        "ten": "Làm mâm",
+        "moTa": "Nấu và bày mâm cùng mẹ"
+      },
+      {
+        "ten": "Làm lễ",
+        "moTa": "Bác Cả đến, thắp hương thay bà"
+      },
+      {
+        "ten": "Tiễn ông Táo",
+        "moTa": "Thả cá, hóa vàng"
+      },
+      {
+        "ten": "Kết chương",
+        "moTa": "Bà đếm dấu, mở hộp đồ cũ"
+      }
+    ],
+    "choiDuoc": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "dangLam": "Ải {n} đang được làm, có ở bản sau.",
+    "chuaToi": "Qua Ải {n} trước đã nhé.",
+    "choiLai": "Chơi lại",
+    "choiTiep": "Chơi tiếp",
+    "batDau": "Bắt đầu",
+    "doNhanh": "Đố nhanh hằng ngày",
+    "doNhanhSapCo": "Đố nhanh kiêng kỵ hằng ngày sắp có.",
+    "moSo": "Sổ Nếp",
+    "lamLai": "Làm lại từ đầu",
+    "hoiLamLai": "Xóa avatar, hồ sơ, xu và tiến độ đã lưu trên máy này để chơi lại từ đầu?",
+    "thoi": "Thôi",
+    "dongY": "Xóa và làm lại",
+    "daXoa": "Đã xóa tiến độ. Bắt đầu lại nhé!",
+    "xu": "xu",
+    "kc": "kim cương",
+    "cauVui": [
+      {
+        "ai": "na",
+        "chu": "Ải này dễ ợt, nhưng đừng có chủ quan nha."
+      },
+      {
+        "ai": "na",
+        "chu": "Bà bảo sai thì làm lại. Nên cứ mạnh dạn mà sai, hihi."
+      },
+      {
+        "ai": "na",
+        "chu": "Cái gì sáng sáng là chạm được. Tin em, chuẩn không cần chỉnh."
+      },
+      {
+        "ai": "na",
+        "chu": "Đi chợ với em là auto biết giá, khỏi lo bị chặt chém."
+      },
+      {
+        "ai": "na",
+        "chu": "Nay dọn bàn thờ, mai lên đồ đi chợ. Lịch kín mít luôn á."
+      },
+      {
+        "ai": "na",
+        "chu": "Ba sao là em khoe cả lớp đó nha. Đừng làm em quê."
+      },
+      {
+        "ai": "na",
+        "chu": "Ủa, chưa mở Sổ Nếp hả? Mở ra coi đi, xịn xò lắm."
+      },
+      {
+        "ai": "na",
+        "chu": "Cá chép bơi khỏe mới là ngựa xịn của ông Táo nha."
+      },
+      {
+        "ai": "thu",
+        "chu": "Ảnh cô chụp không phải để sống ảo đâu, để nhớ nhà đấy."
+      },
+      {
+        "ai": "thu",
+        "chu": "Cô đọc báo thấy bảo… thôi, hỏi bà cho chắc."
+      },
+      {
+        "ai": "thu",
+        "chu": "Album cô xếp theo năm, tìm phát ra ngay. Gọn như thư viện."
+      },
+      {
+        "ai": "ba",
+        "chu": "Cứ từ từ. Lễ cốt ở cái tâm, không phải ở tốc độ."
+      },
+      {
+        "ai": "ba",
+        "chu": "Bà ngồi một chỗ chỉ việc, thế mà vẫn bận nhất nhà."
+      },
+      {
+        "ai": "ba",
+        "chu": "Hỏi thì ngại một lúc. Không hỏi thì sai cả năm."
+      },
+      {
+        "ai": "ba",
+        "chu": "Ông cháu ngày xưa hay quên, nên lúc nào cũng cài cây bút chì ở túi."
+      },
+      {
+        "ai": "bo",
+        "chu": "Bậc thềm bố sửa rồi, chạy thoải mái. Nhưng đừng chạy."
+      },
+      {
+        "ai": "bo",
+        "chu": "Việc khó cứ để bố. Việc dễ thì… cũng để bố nốt."
+      },
+      {
+        "ai": "me",
+        "chu": "Mẹ nấu theo trí nhớ, con bày theo ảnh. Hợp tác vui vẻ nhé."
+      },
+      {
+        "ai": "me",
+        "chu": "Xu kiếm được thì tiêu cho khéo, đừng mua linh tinh như bố con."
+      },
+      {
+        "ai": "me",
+        "chu": "Con về là nhà vui hẳn. Na nói nhiều gấp đôi."
+      }
+    ],
+    "ghiChu": "Đường ải trên nền KP-09 (anh/ban-do/duong-c1.webp). moc: vị trí 7 mốc theo % tranh, đặt trên con đường vẽ sẵn, đi từ cổng làng lên.",
+    "moc": [
+      [
+        27,
+        84
+      ],
+      [
+        53,
+        75
+      ],
+      [
+        40,
+        61
+      ],
+      [
+        60,
+        52
+      ],
+      [
+        40,
+        42
+      ],
+      [
+        66,
+        29
+      ],
+      [
+        85,
+        21
+      ]
+    ]
+  },
+  "nha": {
+    "tieuDe": "Nhà",
+    "moTa": "Căn phòng của bạn ở làng Nếp. Kiếm xu trong game để mua đồ trang trí, đổi trang phục và danh hiệu.",
+    "trangThai": "Trang trí nhà mở ở bản M4",
+    "cuaHang": "Xem Cửa hàng"
+  }
+}

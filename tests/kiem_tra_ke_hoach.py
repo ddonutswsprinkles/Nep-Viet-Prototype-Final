@@ -1,0 +1,51 @@
+# Kiểm tra Lập kế hoạch và Gieo quẻ tính xu: trang chủ (thẻ kế hoạch), trang #ke-hoach (gợi ý, thêm, đánh dấu, xóa, tải .ics), Gieo quẻ lần 2 trừ 5 xu.
+import subprocess, sys, time, json, os
+GOC_WEB = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from playwright.sync_api import sync_playwright
+os.makedirs(GOC_WEB + '/tests/anh-chup/kh', exist_ok=True)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8782', '--directory', GOC_WEB], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+loi = []
+with sync_playwright() as p:
+    tr = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    for may, vp in [('laptop', dict(viewport={'width': 1440, 'height': 900}, accept_downloads=True)), ('dt', dict(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True))]:
+        pg = tr.new_page(**vp)
+        pg.on('pageerror', lambda e: loi.append('JS ' + str(e)))
+        pg.on('response', lambda r: loi.append(f'{r.status} {r.url}') if r.status >= 400 and 'favicon' not in r.url else None)
+        pg.goto('http://localhost:8782/#lich')
+        pg.evaluate("sessionStorage.setItem('nepviet.moCong','1'); localStorage.clear(); localStorage.setItem('nepviet.choi.v1', JSON.stringify({v:2, xu: 7, kc: 0}))")
+        pg.goto('http://localhost:8782/?x=1#trang-chu'); pg.wait_for_timeout(1500)
+        sel = '#tr-ke-hoach' if may == 'laptop' else '#tc-ke-hoach'
+        print(may, 'the trang chu:', pg.locator(sel).inner_text().replace('\n', ' | '))
+        pg.locator(sel).scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+        pg.screenshot(path=GOC_WEB + f'/tests/anh-chup/kh/{may}-trang-chu.png', full_page=False)
+        pg.locator(sel + ' a').click(); pg.wait_for_timeout(700)
+        pg.screenshot(path=GOC_WEB + f'/tests/anh-chup/kh/{may}-trang-dau.png', full_page=True)
+        pg.locator('[data-them="2"]').click(); pg.wait_for_timeout(200)
+        pg.locator('#gy-het').click(); pg.wait_for_timeout(200)
+        pg.fill('#kh-form [name=ten]', 'Đi lễ đền Trần'); pg.fill('#kh-form [name=ngay]', '2027-02-20'); pg.fill('#kh-form [name=gio]', '08:30'); pg.fill('#kh-form [name=chi]', '200000')
+        pg.locator('#kh-form button[type=submit]').click(); pg.wait_for_timeout(400)
+        pg.locator('[data-tich]').first.click(); pg.wait_for_timeout(200)
+        pg.locator('[data-xoa]').nth(1).click(); pg.wait_for_timeout(200)
+        print(may, 'so viec:', pg.locator('.kh-muc').count(), '|', pg.locator('.kh-tong').inner_text().replace('\n', ' '))
+        pg.screenshot(path=GOC_WEB + f'/tests/anh-chup/kh/{may}-trang-sau.png', full_page=True)
+        with pg.expect_download() as tai:
+            pg.click('#kh-tai')
+        f = tai.value.path(); noi = open(f, encoding='utf-8').read()
+        print(may, 'ics:', tai.value.suggested_filename, noi.count('BEGIN:VEVENT'), 'su kien,', noi.count('VALARM') // 2, 'nhac')
+        pg.goto('http://localhost:8782/#trang-chu'); pg.wait_for_timeout(500)
+        print(may, 'the trang chu sau:', pg.locator(sel).inner_text().replace('\n', ' | '))
+        # Gieo quẻ: lần 1 miễn phí, lần 2 trừ 5 xu (còn 2), lần 3 thiếu xu
+        pg.locator('[data-mo="gieo-que"]').click(); pg.wait_for_timeout(400)
+        print(may, 'que nut 1:', pg.locator('#gq-lac').inner_text(), '|', pg.locator('.gq-xu').inner_text())
+        pg.click('#gq-lac'); pg.wait_for_timeout(2200)
+        print(may, 'que nut 2:', pg.locator('#gq-lac').inner_text(), '|', pg.locator('.gq-xu').inner_text())
+        pg.click('#gq-lac'); pg.wait_for_timeout(2200)
+        print(may, 'xu con:', pg.evaluate('TrangThai.lay().xu'), '|', pg.locator('.gq-xu').inner_text())
+        pg.click('#gq-lac'); pg.wait_for_timeout(400)
+        print(may, 'thieu xu hien:', pg.locator('.gq-thieu').is_visible())
+        pg.screenshot(path=GOC_WEB + f'/tests/anh-chup/kh/{may}-que-thieu.png')
+        pg.close()
+    tr.close()
+srv.terminate()
+print('LỖI:' if loi else 'không có lỗi', *loi, sep='\n')

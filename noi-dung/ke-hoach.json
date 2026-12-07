@@ -1,0 +1,188 @@
+{
+ "trangThai": "cho-duyet",
+ "_ghiChu": "Lập kế hoạch (thay thẻ Nếp Việt bảo nhỏ). Gợi ý cho 3 dịp: ngày âm (thang, ngay) và các việc; lech = số ngày trước (-) hoặc sau dịp, gio = giờ gợi ý, chi = dự chi (đồng). Việc là gợi ý theo quan niệm dân gian, mỗi nhà một khác.",
+ "nhan": "Sổ tay cá nhân",
+ "tieuDe": "Lập kế hoạch",
+ "moTa": "Gom lịch hẹn và những việc cần chuẩn bị cho dịp lễ của nhà mình. Lưu ngay trên máy bạn.",
+ "goiY": {
+  "tieuDe": "Gợi ý cho dịp sắp tới",
+  "con": "còn {n} ngày",
+  "homNay": "hôm nay",
+  "themMot": "Thêm",
+  "daThem": "Đã thêm",
+  "themHet": "Thêm cả {n} việc",
+  "ghiChu": "Theo quan niệm dân gian, mỗi nhà một khác. Sửa giờ hoặc xóa việc nào không hợp."
+ },
+ "dip": [
+  {
+   "id": "ong-tao",
+   "ten": "Ông Công ông Táo",
+   "thang": 12,
+   "ngay": 23,
+   "viec": [
+    {
+     "lech": -1,
+     "gio": "09:00",
+     "ten": "Dọn, lau bàn thờ; thay nước, thay hoa",
+     "chi": 0
+    },
+    {
+     "lech": -1,
+     "gio": "16:00",
+     "ten": "Mua mũ ông Công ông Táo và vàng mã",
+     "chi": 50000
+    },
+    {
+     "lech": 0,
+     "gio": "06:30",
+     "ten": "Mua 3 con cá chép còn khỏe",
+     "chi": 60000
+    },
+    {
+     "lech": 0,
+     "gio": "08:00",
+     "ten": "Sắp mâm cỗ hoặc mâm ngũ quả",
+     "chi": 300000
+    },
+    {
+     "lech": 0,
+     "gio": "11:00",
+     "ten": "Thắp hương làm lễ, xong trước trưa",
+     "chi": 0
+    },
+    {
+     "lech": 0,
+     "gio": "13:00",
+     "ten": "Thả cá ở ao sạch, hóa vàng",
+     "chi": 0
+    }
+   ]
+  },
+  {
+   "id": "tet",
+   "ten": "Tết Nguyên đán",
+   "thang": 1,
+   "ngay": 1,
+   "viec": [
+    {
+     "lech": -4,
+     "gio": "09:00",
+     "ten": "Dọn dẹp, trang trí nhà cửa",
+     "chi": 0
+    },
+    {
+     "lech": -3,
+     "gio": "15:00",
+     "ten": "Mua bánh chưng, hoa đào hoặc cây quất",
+     "chi": 800000
+    },
+    {
+     "lech": -1,
+     "gio": "17:00",
+     "ten": "Cúng tất niên, ăn cơm cùng cả nhà",
+     "chi": 500000
+    },
+    {
+     "lech": -1,
+     "gio": "23:30",
+     "ten": "Cúng giao thừa",
+     "chi": 0
+    },
+    {
+     "lech": 0,
+     "gio": "07:00",
+     "ten": "Thắp hương mùng Một",
+     "chi": 0
+    },
+    {
+     "lech": 0,
+     "gio": "09:00",
+     "ten": "Chúc Tết ông bà, mừng tuổi",
+     "chi": 0
+    }
+   ]
+  },
+  {
+   "id": "ram-gieng",
+   "ten": "Rằm tháng Giêng",
+   "thang": 1,
+   "ngay": 15,
+   "viec": [
+    {
+     "lech": -1,
+     "gio": "17:00",
+     "ten": "Mua hoa quả, xôi chè cho mâm rằm",
+     "chi": 250000
+    },
+    {
+     "lech": 0,
+     "gio": "06:30",
+     "ten": "Thắp hương ngày rằm",
+     "chi": 0
+    },
+    {
+     "lech": 0,
+     "gio": "08:00",
+     "ten": "Đi lễ chùa đầu năm cùng gia đình",
+     "chi": 0
+    }
+   ]
+  }
+ ],
+ "danhSach": {
+  "trong": "Chưa có lịch hẹn nào. Thêm từ gợi ý ở trên hoặc tự điền bên cạnh.",
+  "duChi": "Dự chi",
+  "viecXong": "{n}/{tong} việc xong",
+  "xoa": "Xóa",
+  "danhDau": "Đánh dấu xong",
+  "boDanhDau": "Bỏ đánh dấu xong"
+ },
+ "form": {
+  "tieuDe": "Thêm lịch hẹn",
+  "ten": "Tên kế hoạch",
+  "tenGoiY": "Ví dụ: Đi lễ đền Trần",
+  "ngay": "Ngày",
+  "gio": "Giờ",
+  "nhac": "Nhắc trước",
+  "chi": "Dự chi (đồng)",
+  "chiGoiY": "Không bắt buộc",
+  "nut": "Lưu kế hoạch",
+  "daLuu": "Đã lưu: {ten}",
+  "nhacChon": [
+   {
+    "phut": 0,
+    "ten": "Không nhắc"
+   },
+   {
+    "phut": 15,
+    "ten": "15 phút"
+   },
+   {
+    "phut": 30,
+    "ten": "30 phút"
+   },
+   {
+    "phut": 60,
+    "ten": "1 giờ"
+   },
+   {
+    "phut": 1440,
+    "ten": "1 ngày"
+   }
+  ]
+ },
+ "taiVe": {
+  "nut": "Tải về lịch điện thoại",
+  "goiY": "File .ics mở được bằng Lịch của iPhone, Google Lịch, Outlook. Lịch hẹn có nhắc trước sẽ báo trên điện thoại.",
+  "trong": "Chưa có lịch hẹn sắp tới để tải."
+ },
+ "trangChu": {
+  "nhan": "Sổ tay của bạn",
+  "tieuDe": "Lập kế hoạch",
+  "sapToi": "Sắp tới",
+  "goiY": "Gợi ý",
+  "goiYChu": "{dip} {con}. Lên kế hoạch từ bây giờ nhé.",
+  "nut": "Thêm lịch hẹn",
+  "xem": "Xem kế hoạch"
+ }
+}

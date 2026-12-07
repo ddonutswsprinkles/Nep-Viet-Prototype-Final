@@ -1,0 +1,402 @@
+{
+  "trangThai": "cho-duyet",
+  "so": 3,
+  "ten": "Làm mâm",
+  "thoiGian": "Sáng 23 tháng Chạp",
+  "ghiChu": "Kịch bản Ải 3 theo file Hướng dẫn cách chơi Chặng 01. Gian bếp NEN-11, bàn bếp NEN-12 cho bốn trò nấu (VAT-09), mâm đồng NEN-13 cho trò bày mâm (VAT-10), ảnh mâm ALB-04, ALB-05. Bốn trò nấu làm đúng như file đề xuất: không thua, không bấm giờ. Đáp án bày mâm theo ALB-04: xôi và gà ở giữa, giò bên trái, canh bên phải, chén nước phía trước. Chỗ đặt trên mâm phóng to 1,25 lần quanh tâm mâm so với ảnh để dễ chạm trên điện thoại. Sao tính theo số lần bày sai (như Ải 1). Câu nối mình viết thêm ghi trong ghiChuCau, chờ duyệt. Sau khi bà đóng dấu, cô Thu đăng ảnh mâm người chơi bày vào nhóm Zalo của nhà (bước anh-moi, ảnh do web ghép từ mâm đồng và 5 món), cả nhà thả tim. Lời bình luận chờ duyệt.",
+  "ghiChuCau": "Câu nối viết thêm (đề xuất, chờ duyệt): tin nhắn của mẹ trong nhóm, lời mẹ giao từng món, câu bà nhắc luộc gà, lời chữ trong các trò nấu, thẻ báo trước Ải 4.",
+  "canh": {
+    "bep": {
+      "anh": "anh/nen/c1-bep.webp",
+      "ten": "Gian bếp",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "hieuUng": [
+        "bui"
+      ],
+      "khoi": [
+        44,
+        42
+      ],
+      "amThanh": "bep"
+    }
+  },
+  "buoc": [
+    {
+      "loai": "nhiem-vu",
+      "canh": "bep",
+      "nhan": "Chương 1 · Ải 3",
+      "tieuDe": "Làm mâm",
+      "chu": "Sáng 23 tháng Chạp. Phụ mẹ làm mâm đúng như mọi năm của nhà.",
+      "nut": "Vào bếp"
+    },
+    {
+      "loai": "ke",
+      "nguoi": "me",
+      "chu": "Mẹ đang rửa rau bên chum nước. Bà ngồi ghế gần cửa bếp, nhìn vào."
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "cam": "cuoi",
+      "chu": "Vào phụ mẹ. Mẹ nấu theo trí nhớ, con xem ảnh với mẹ nhé."
+    },
+    {
+      "loai": "nhan",
+      "ai": "me",
+      "nhan": "Mẹ đưa cho bạn",
+      "vat": [
+        {
+          "id": "tap-de",
+          "ten": "Tạp dề",
+          "moTa": "Tạp dề vải đỏ của mẹ"
+        }
+      ],
+      "nut": "Đeo vào"
+    },
+    {
+      "loai": "album",
+      "nhom": "Nhà họ Lê",
+      "nhomTat": "Lê",
+      "thanhVien": "6 thành viên",
+      "tinTruoc": [
+        {
+          "tu": "Mẹ Mai",
+          "chu": "Thu ơi, gửi lại ảnh mâm cúng ông Táo cho cháu xem với."
+        }
+      ],
+      "tu": "Cô Thu",
+      "tenAlbum": "Album · Mâm các năm",
+      "anh": [
+        {
+          "id": "mam-nam-ngoai",
+          "ten": "Mâm năm ngoái",
+          "kieu": "mam-nam-ngoai",
+          "moTa": "Chạm các điểm sáng để ghi vào Sổ Nếp.",
+          "diem": [
+            {
+              "id": "xoi",
+              "x": 45,
+              "y": 36,
+              "ten": "Xôi gấc",
+              "ghi": "Xôi gấc đặt giữa mâm, phía trong."
+            },
+            {
+              "id": "ga",
+              "x": 54,
+              "y": 52,
+              "ten": "Gà luộc",
+              "ghi": "Gà luộc đặt giữa mâm, ngay trước đĩa xôi."
+            },
+            {
+              "id": "gio",
+              "x": 26,
+              "y": 50,
+              "ten": "Đĩa giò",
+              "ghi": "Đĩa giò đặt bên trái."
+            },
+            {
+              "id": "canh",
+              "x": 73,
+              "y": 50,
+              "ten": "Bát canh",
+              "ghi": "Bát canh đặt bên phải."
+            },
+            {
+              "id": "chen",
+              "x": 50,
+              "y": 77,
+              "ten": "Chén nước",
+              "ghi": "Chén nước đặt phía trước."
+            }
+          ],
+          "tong": "4 món: xôi, gà, giò, canh. Bày xôi gà ở giữa."
+        },
+        {
+          "id": "mam-hai-nam",
+          "ten": "Mâm hai năm trước",
+          "kieu": "mam-hai-nam",
+          "moTa": "Hai năm trước, bày y hệt năm ngoái."
+        }
+      ],
+      "chuThich": "Mâm nhà mình năm nào cũng vậy đó.",
+      "canXem": "mam-nam-ngoai",
+      "nhacXem": "Mở ảnh “Mâm năm ngoái”, chạm các điểm sáng để ghi vào Sổ Nếp.",
+      "daXem": "Đã có ảnh mâm. Lúc bày vẫn mở lại được bằng nút Xem ảnh.",
+      "nut": "Bắt đầu nấu"
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Bắt đầu từ xôi gấc nhé. Con trộn gấc vào gạo nếp cho đều tay."
+    },
+    {
+      "loai": "nau",
+      "mon": "xoi",
+      "nen": "anh/game/ban-bep.webp",
+      "catDt": [
+        20,
+        64
+      ],
+      "chu": {
+        "ten": "Xôi gấc",
+        "mon": "Món {n}/4",
+        "tron": "Xoay ngón tay trên rá gạo để trộn gấc cho đều.",
+        "nutTron": "Trộn một vòng",
+        "do": "Gạo đã đỏ đều. Chạm chõ để đồ xôi.",
+        "dangDo": "Xôi đang chín, thơm cả bếp…",
+        "xong": "Xôi gấc đỏ au, dẻo thơm.",
+        "nutXong": "Món tiếp theo"
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Giờ đến gà. Con thả gà vào nồi, chín thì vớt ra cho ráo."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Vớt gà ra để ráo thì da mới vàng đẹp, con ạ."
+    },
+    {
+      "loai": "nau",
+      "mon": "ga",
+      "nen": "anh/game/ban-bep.webp",
+      "catDt": [
+        28,
+        90
+      ],
+      "chu": {
+        "ten": "Gà luộc",
+        "mon": "Món {n}/4",
+        "tha": "Chạm con gà để thả vào nồi luộc.",
+        "dangLuoc": "Gà đang luộc, nước sôi lăn tăn…",
+        "vot": "Gà chín rồi. Kéo gà sang rổ cho ráo.",
+        "nutVot": "Vớt gà ra rổ",
+        "ro": "Rổ để ráo",
+        "xong": "Gà vàng ươm, để ráo rồi.",
+        "nutXong": "Món tiếp theo"
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Giò thì cắt khoanh, xếp ra đĩa cho đẹp."
+    },
+    {
+      "loai": "nau",
+      "mon": "gio",
+      "nen": "anh/game/ban-bep.webp",
+      "catDt": [
+        50,
+        92
+      ],
+      "chu": {
+        "ten": "Giò",
+        "mon": "Món {n}/4",
+        "cat": "Vuốt dọc khối giò từ trên xuống để cắt.",
+        "con": "Còn {n} nhát.",
+        "nutCat": "Cắt một nhát",
+        "soNhat": 4,
+        "xong": "Giò cắt khoanh đều, xếp ra đĩa.",
+        "nutXong": "Món tiếp theo"
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "chu": "Nhà mình nêm nhạt, ông thích thế."
+    },
+    {
+      "loai": "nau",
+      "mon": "canh",
+      "nen": "anh/game/ban-bep.webp",
+      "catDt": [
+        18,
+        66
+      ],
+      "chu": {
+        "ten": "Canh",
+        "mon": "Món {n}/4",
+        "nem": "Chạm hũ muối để nêm, một chút thôi.",
+        "daNem": "Nêm vừa rồi. Nếm thử xem.",
+        "nutNem": "Nếm thử",
+        "them": "Thế là đủ rồi con, nhà mình nêm nhạt.",
+        "xong": "Canh nêm nhạt, đúng vị ông thích.",
+        "nutXong": "Đi bày mâm"
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "cam": "cuoi",
+      "chu": "Đủ bốn món rồi. Giờ bày mâm, nhớ nhìn ảnh nhé."
+    },
+    {
+      "loai": "bay-mam",
+      "nen": "anh/game/mam-dong.webp",
+      "anhMau": {
+        "id": "mam-nam-ngoai",
+        "ten": "Mâm năm ngoái",
+        "kieu": "mam-nam-ngoai"
+      },
+      "chuThichAnh": "Mâm nhà mình năm nào cũng vậy đó.",
+      "mon": [
+        {
+          "id": "xoi",
+          "anh": "anh/vat/mam-xoi.webp",
+          "ten": "Đĩa xôi gấc",
+          "w": 20.9,
+          "r": 0.969,
+          "tam": [
+            43,
+            37.5
+          ]
+        },
+        {
+          "id": "ga",
+          "anh": "anh/vat/mam-ga.webp",
+          "ten": "Đĩa gà luộc",
+          "w": 20.9,
+          "r": 0.99,
+          "tam": [
+            53.6,
+            50
+          ]
+        },
+        {
+          "id": "gio",
+          "anh": "anh/vat/mam-gio.webp",
+          "ten": "Đĩa giò",
+          "w": 17.9,
+          "r": 0.988,
+          "tam": [
+            21.4,
+            50
+          ]
+        },
+        {
+          "id": "canh",
+          "anh": "anh/vat/mam-canh.webp",
+          "ten": "Bát canh",
+          "w": 18.5,
+          "r": 1.005,
+          "tam": [
+            77.4,
+            50
+          ]
+        },
+        {
+          "id": "chen",
+          "anh": "anh/vat/mam-chen.webp",
+          "ten": "Chén nước",
+          "w": 9.5,
+          "r": 0.996,
+          "tam": [
+            50,
+            73.3
+          ]
+        }
+      ],
+      "chu": {
+        "dat": "Kéo từng món lên mâm, đúng chỗ như ảnh. Hoặc chạm món, rồi chạm chỗ muốn đặt.",
+        "dem": "Đã bày {n}/{tong}",
+        "xemAnh": "Xem ảnh",
+        "khay": "Bàn bếp",
+        "tenMe": "Mẹ Mai",
+        "sai": "Hình như chưa giống ảnh con ạ.",
+        "xong": "Mâm đã bày xong, giống hệt ảnh năm ngoái.",
+        "nutXong": "Mời bà xem"
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "chu": "Đúng rồi."
+    },
+    {
+      "loai": "dong-dau",
+      "dau": "hieu",
+      "ma": "H1",
+      "nhan": "Ải 3 · Làm mâm",
+      "tieuDe": "Bà đóng Dấu Hiểu",
+      "ghi": {
+        "nhan": "nha",
+        "chu": "Mâm nhà họ Lê có 4 món: xôi gấc, gà luộc, giò, canh nêm nhạt. Cá không nấu, để thả ở ao."
+      },
+      "nut": "Tiếp"
+    },
+    {
+      "loai": "anh-moi",
+      "nhom": "Nhà họ Lê",
+      "nhomTat": "Lê",
+      "thanhVien": "6 thành viên",
+      "tu": "Cô Thu",
+      "chu": "Mâm cúng ông Táo năm nay. {ten} bày đấy cả nhà ơi!",
+      "ngay": "23 tháng Chạp",
+      "tha": [
+        "ba",
+        "me",
+        "bo",
+        "na"
+      ],
+      "binhLuan": [
+        {
+          "ai": "na",
+          "chu": "Đẹp y như năm ngoái luôn! Năm sau em bày cùng nha."
+        },
+        {
+          "ai": "bo",
+          "chu": "Khéo tay giống bà."
+        },
+        {
+          "ai": "thu",
+          "chu": "Bà xem rồi, bà bảo: được đấy."
+        }
+      ],
+      "nutTha": "Thả tim",
+      "daTha": "Bạn đã thả tim",
+      "nut": "Tiếp"
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Con bưng mâm ra bàn thờ để làm lễ đi.",
+      "boTui": [
+        "tap-de"
+      ]
+    },
+    {
+      "loai": "ket-ai",
+      "dau": "hieu",
+      "chamSao": true,
+      "xuMoiSao": 20,
+      "kcBaSao": 1,
+      "chuong": "Dấu nếp đầu xuân",
+      "chu": "Mâm nhà họ Lê, đúng như ảnh năm ngoái.",
+      "daNhan": "Đã nhận dấu",
+      "baKhen": [
+        "Bà khen: Mâm đẹp y như mọi năm!",
+        "Bà khen: Được rồi. Nhìn ảnh kỹ là bày đúng thôi.",
+        "Bà khen: Cố lên. Bày lại mấy lần cũng được mà."
+      ],
+      "nutSau": "Sang Ải {n}",
+      "nutVe": "Về bản đồ",
+      "daNhanThuong": "Lần này chưa vượt số sao cũ, nên chưa có thêm xu.",
+      "anh": "anh/ui/ai-3.webp",
+      "sapToi": {
+        "nen": "anh/nen/c1-san-truoc.webp",
+        "nv": "anh/nv/bac-ca.webp",
+        "nhan": "Sắp tới · Ải 4 Làm lễ",
+        "tieuDe": "Bác Cả sắp đến",
+        "chu": "Trưa 23, bác Cả Cường sang nhắc giờ làm lễ. Bác là trưởng chi họ, nhớ giờ giấc kỹ hơn ai hết."
+      }
+    }
+  ]
+}

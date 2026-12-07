@@ -1,0 +1,502 @@
+{
+  "trangThai": "cho-duyet",
+  "so": 0,
+  "ten": "Nhập vai",
+  "thoiGian": "Chiều 22 tháng Chạp",
+  "ghiChu": "Kịch bản Ải 0 theo file Hướng dẫn cách chơi Chặng 01. Tranh nền và nhân vật của nhóm vẽ (NEN-01..04, NV-01..05). Cảnh 1 ở cổng làng là cảnh đi lại: người chơi không hiện hình, Na đi trước dẫn đường (dan). Cây quất nhà bác Cả ở cảnh 2 (NEN-02), dấu sáng đặt lên tán cây. cam: nét mặt người nói (xem chung.json).",
+  "canh": {
+    "cong-lang": {
+      "kieu": "di",
+      "anh": "anh/nen/c1-cong-lang.webp",
+      "ten": "Cổng làng",
+      "dat": 80,
+      "diTu": 4,
+      "diDen": 94,
+      "khung": [
+        22,
+        58,
+        1.3
+      ],
+      "hieuUng": [
+        "la-roi",
+        "nang",
+        "chim"
+      ],
+      "dien": {
+        "toi": {
+          "x": 8,
+          "hien": true,
+          "huong": 1
+        },
+        "na": {
+          "x": 79,
+          "hien": false
+        }
+      },
+      "amThanh": "lang"
+    },
+    "duong-lang": {
+      "anh": "anh/nen/c1-duong-lang.webp",
+      "ten": "Đường làng",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "hieuUng": [
+        "la-roi",
+        "nang"
+      ],
+      "amThanh": "lang"
+    },
+    "san-nha": {
+      "anh": "anh/nen/c1-san-nha.webp",
+      "ten": "Sân nhà bà",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "hieuUng": [
+        "la-roi"
+      ],
+      "amThanh": "san"
+    },
+    "gian-nha-chinh": {
+      "anh": "anh/nen/c1-gian-nha.webp",
+      "ten": "Gian nhà chính",
+      "khung": [
+        50,
+        50,
+        1
+      ],
+      "hieuUng": [
+        "bui"
+      ],
+      "khoi": [
+        47.5,
+        28
+      ],
+      "amThanh": "nha"
+    }
+  },
+  "buoc": [
+    {
+      "loai": "mo-dau",
+      "nhan": "Chương 1 · Dấu nếp đầu xuân",
+      "tieuDe": "Ải 0 · Nhập vai",
+      "chu": "Sắp Tết rồi. Trước khi về làng, hãy cho mọi người thấy bạn trông thế nào.",
+      "ghi": "Khoảng 4 phút. Tiến độ tự lưu trên máy bạn.",
+      "nut": "Bắt đầu"
+    },
+    {
+      "loai": "avatar",
+      "tieuDe": "Bạn trông thế nào?",
+      "muc": [
+        {
+          "id": "gioi",
+          "ten": "Giới tính",
+          "chon": [
+            "Nam",
+            "Nữ",
+            "Không nêu"
+          ]
+        },
+        {
+          "id": "da",
+          "ten": "Màu da",
+          "chon": [
+            "Sáng",
+            "Vừa",
+            "Nâu"
+          ]
+        },
+        {
+          "id": "mat",
+          "ten": "Khuôn mặt",
+          "chon": [
+            "Tròn",
+            "Trái xoan",
+            "Vuông"
+          ]
+        },
+        {
+          "id": "toc",
+          "ten": "Tóc",
+          "chon": [
+            "Ngắn",
+            "Buộc đuôi",
+            "Mái bằng"
+          ]
+        },
+        {
+          "id": "ao",
+          "ten": "Quần áo",
+          "chon": [
+            "Áo len đỏ",
+            "Áo khoác xanh",
+            "Áo phao kem"
+          ]
+        },
+        {
+          "id": "pk",
+          "ten": "Phụ kiện",
+          "chon": [
+            "Khăn len",
+            "Kính tròn",
+            "Không đeo"
+          ]
+        }
+      ],
+      "nutNgauNhien": "Ngẫu nhiên",
+      "nut": "Tiếp tục"
+    },
+    {
+      "loai": "ho-so",
+      "tieuDe": "Hồ sơ 20 giây",
+      "moTa": "Hai câu, chạm là xong. Câu trả lời đổi vài chi tiết của chương cho hợp với nhà bạn.",
+      "ten": {
+        "cau": "Ở nhà, mọi người gọi bạn là gì?",
+        "goiY": "Tên thật hay tên ở nhà đều được",
+        "toiDa": 12
+      },
+      "que": {
+        "cau": "Quê nội bạn ở miền nào?",
+        "chon": [
+          {
+            "id": "bac",
+            "ten": "Miền Bắc"
+          },
+          {
+            "id": "trung",
+            "ten": "Miền Trung",
+            "nho": "sắp mở"
+          },
+          {
+            "id": "nam",
+            "ten": "Miền Nam",
+            "nho": "sắp mở"
+          }
+        ]
+      },
+      "nut": "Tiếp tục",
+      "thieuTen": "Bạn điền tên gọi ở nhà nhé.",
+      "sapMo": {
+        "tieuDe": "Bản {vung} đang được làm",
+        "moTa": "Khi mở, chương sẽ đổi theo quê nội của bạn:",
+        "dong": [
+          {
+            "k": "Nhà bà Thìn ở",
+            "v": "lang"
+          },
+          {
+            "k": "Lễ vật đặc trưng",
+            "v": "le"
+          },
+          {
+            "k": "Giờ lễ của nhà",
+            "v": "gio"
+          }
+        ],
+        "ghi": "Trong bản demo này, bạn về làng Nếp ở miền Bắc trước nhé.",
+        "nut": "Chơi bản miền Bắc"
+      }
+    },
+    {
+      "loai": "the-ten",
+      "tieuDe": "Đây là bạn",
+      "dong1": "{ten}, con của bố Hải và mẹ Mai. Cháu của bà Thìn.",
+      "dong2": "{lang}. Ở đó có nếp nhà họ Lê.",
+      "nutSua": "Sửa lại",
+      "nut": "Về làng"
+    },
+    {
+      "loai": "ke",
+      "canh": "cong-lang",
+      "chu": "Chiều 22 tháng Chạp. Xe buýt thả bạn ở đầu làng. Trời se lạnh, gió thổi lá đa xào xạc."
+    },
+    {
+      "loai": "ke",
+      "chu": "Bạn đi học xa, định về sát Tết. Nhưng hôm qua bà trượt chân ở bậc thềm, nên bạn về sớm."
+    },
+    {
+      "loai": "tin-nhan",
+      "tin": [
+        {
+          "tu": "Mẹ",
+          "chu": "Con tới đâu rồi? Bà đang chờ. Đi thẳng vào nhà nhé."
+        },
+        {
+          "tu": "Cô Thu",
+          "nhom": "Nhóm “Nhà họ Lê”",
+          "chu": "Tối nay cô mới về tới. Ảnh bàn thờ các năm cô để trong album của nhóm rồi nhé."
+        }
+      ],
+      "nut": "Cất điện thoại"
+    },
+    {
+      "loai": "di",
+      "toi": 34,
+      "goiY": "Chạm vào đường để đi"
+    },
+    {
+      "loai": "ke",
+      "dien": {
+        "na": {
+          "tu": 79,
+          "x": 56,
+          "chay": true,
+          "hien": true,
+          "nhay": true
+        }
+      },
+      "chu": "Một bóng nhỏ chạy ra từ cổng làng, vừa chạy vừa vẫy."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "{ten}! {ten} về rồi! Bà ngã đó, bà ngồi chỉ cả nhà làm việc luôn!"
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "Về nhà thôi, em dẫn đường!"
+    },
+    {
+      "loai": "di",
+      "toi": 70,
+      "dan": "na",
+      "danCach": 9,
+      "goiY": "Đi theo Na"
+    },
+    {
+      "loai": "di",
+      "toi": 79,
+      "an": true,
+      "goiY": "Qua cổng làng",
+      "dien": {
+        "na": {
+          "x": 92,
+          "chay": true,
+          "an": true
+        }
+      }
+    },
+    {
+      "loai": "ke",
+      "canh": "duong-lang",
+      "chu": "Đường làng. Cổng nhà bà ở ngay trước mặt, nhà bác Cả ở bên cạnh."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "Kia là cây quất nhà bác Cả. Năm nào bác cũng chọn cây đẹp nhất làng."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "cam": "nai-ni",
+      "chu": "Chạm thử vào cây quất đi."
+    },
+    {
+      "loai": "cham",
+      "khung": [
+        80,
+        50,
+        1.15
+      ],
+      "goiY": "Chạm vào cây quất có dấu sáng",
+      "vat": {
+        "x": 88,
+        "y": 52,
+        "ten": "Cây quất nhà bác Cả",
+        "moTa": "Quất trồng trong chậu sành, quả vàng óng. Bác Cả chăm cả năm, chờ Tết mới bày ra cổng."
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "Thấy chưa? Cái gì có dấu sáng là chạm được."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "Đến rồi. Em vào trước báo cho bà nhé!"
+    },
+    {
+      "loai": "ke",
+      "canh": "san-nha",
+      "chu": "Sân nhà bà. Bố Hải đang gõ lại bậc thềm, miệng ngậm đinh."
+    },
+    {
+      "loai": "noi",
+      "ai": "bo",
+      "cam": "bua",
+      "chu": "Về rồi đấy à. Bà đợi con từ trưa."
+    },
+    {
+      "loai": "noi",
+      "ai": "bo",
+      "cam": "nhac",
+      "chu": "Bậc này hôm qua bà trượt chân. Bố sửa xong rồi."
+    },
+    {
+      "loai": "ke",
+      "nguoi": "me",
+      "chu": "Mẹ Mai từ bếp ló ra, tay còn ướt."
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Vào chào bà đi con. Bà có chuyện muốn nói với con đấy."
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "cam": "cuoi",
+      "chu": "Đừng lo, không có chuyện gì xấu đâu."
+    },
+    {
+      "loai": "ke",
+      "canh": "gian-nha-chinh",
+      "chu": "Gian nhà chính. Bà ngồi ghế, tay trái bó bột. Sau lưng bà là bàn thờ, bên cạnh là tủ gỗ có một chiếc hộp cũ."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "chu": "{ten} về rồi đấy à. Lại gần để bà nhìn xem nào."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Tay bà thế này, năm nay bà không tự làm lễ được."
+    },
+    {
+      "loai": "chon",
+      "cau": [
+        {
+          "chu": "Con sẽ cố ạ.",
+          "dap": {
+            "ai": "ba",
+            "cam": "cuoi",
+            "chu": "Cố thế thôi là đủ."
+          }
+        },
+        {
+          "chu": "Làm sai thì sao hả bà?",
+          "dap": {
+            "ai": "ba",
+            "chu": "Sai thì làm lại. Bà ở đây mà."
+          }
+        }
+      ]
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "nghiem",
+      "chu": "Nhà mình giữ lễ ông Công ông Táo nhiều đời rồi. Bà học từ mẹ chồng, bà muốn cháu học từ mỗi người trong gia đình mình."
+    },
+    {
+      "loai": "ke",
+      "nguoi": "ba",
+      "chu": "Bà mở ngăn kéo, đưa ra một quyển sổ bìa vải, bên trong trắng trơn."
+    },
+    {
+      "loai": "nhan",
+      "ai": "ba",
+      "nhan": "Bà trao cho bạn",
+      "tui": false,
+      "vat": [
+        {
+          "id": "so-nep",
+          "ten": "Sổ Nếp",
+          "moTa": "Bìa vải đỏ, bên trong trắng trơn"
+        }
+      ],
+      "nut": "Đỡ lấy sổ"
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Mỗi lần cháu hiểu đúng một điều, bà sẽ đóng cho cháu một Dấu Nếp."
+    },
+    {
+      "loai": "dau-go",
+      "tieuDe": "Sổ Nếp và Dấu Nếp",
+      "moTa": "Chạm vật hoặc nói chuyện để thêm bằng chứng vào Sổ Nếp. Chọn cách làm đúng để nhận Dấu Nếp.",
+      "nut": "Con nhớ rồi ạ"
+    },
+    {
+      "loai": "ghi-so",
+      "nhan": "bia",
+      "chu": "Sổ của {ten}, quê nội {queNoi}"
+    },
+    {
+      "loai": "ke",
+      "khung": [
+        84,
+        30,
+        1.5
+      ],
+      "chu": "Bạn nhìn sang chiếc hộp cũ trên tủ. Nắp hộp phủ một lớp bụi mỏng."
+    },
+    {
+      "loai": "cham",
+      "khung": [
+        84,
+        30,
+        1.5
+      ],
+      "goiY": "Chạm vào chiếc hộp",
+      "vat": {
+        "x": 91,
+        "y": 22,
+        "ten": "Chiếc hộp cũ trên tủ",
+        "moTa": "Hộp gỗ, góc nắp đã sờn. Có vẻ lâu lắm rồi chưa ai mở."
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "nghiem",
+      "chu": "Hộp ấy để sau. Khi xong việc, bà sẽ mở."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "nghiem",
+      "chu": "Mai là hăm ba. Việc đầu tiên là dọn bàn thờ cho sạch, chiều nay làm luôn."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Cô Thu có chụp ảnh bàn thờ năm ngoái. Cháu xem ảnh rồi hãy dọn."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "chu": "Khăn lau để ở bàn, hỏi mẹ lấy nước."
+    },
+    {
+      "loai": "nhiem-vu",
+      "nhan": "Việc tiếp theo",
+      "tieuDe": "Ải 1 · Dọn bàn thờ",
+      "chu": "Dọn bàn thờ cho sạch. Xem lại ảnh năm ngoái trước khi lau.",
+      "nut": "Nhận việc"
+    },
+    {
+      "loai": "ket-ai",
+      "xuCoDinh": 50,
+      "chuong": "Dấu nếp đầu xuân",
+      "anh": "anh/ui/ai-0.webp",
+      "chu": "Bìa Sổ Nếp đã mang tên bạn. Chưa có dấu nào, dấu đầu tiên ở Ải 1.",
+      "chuaDau": "Đã nhận Sổ Nếp",
+      "nutSau": "Sang Ải {n}",
+      "nutVe": "Về bản đồ",
+      "daNhanThuong": "Quà của ải này bạn nhận rồi."
+    }
+  ]
+}

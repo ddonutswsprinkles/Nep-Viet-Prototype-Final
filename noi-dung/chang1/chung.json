@@ -1,0 +1,248 @@
+{
+  "trangThai": "cho-duyet",
+  "ghiChu": "Dữ liệu dùng chung cho cả Chương 1: nhân vật, ba loại Dấu, nhãn Sổ Nếp, dữ liệu theo miền. hinh của nhân vật: ảnh tách nền dùng trong cảnh đi lại (dung: ảnh đứng; di: các khung bước chân; huong: 1 nếu nhân vật nhìn sang phải, -1 nếu nhìn sang trái; cao: chiều cao theo % chiều cao tranh nền; ty: rộng chia cao). Ảnh trong anh/nv/ là ảnh tạm; người chơi có thể khai báo hai bản { nam: {...}, nu: {...} }. anhNoi: tranh người nói mặc định (khung 640×960 chung cho mọi nhân vật); cam: các nét mặt khác, chọn bằng \"cam\" ở từng bước; dau: ảnh đầu tròn cho câu vui trên bản đồ; hinh: sprite trong cảnh đi lại (huong 1 = nhìn sang phải, cao = % chiều cao tranh, ty = rộng/cao).",
+  "nhanVat": {
+    "ba": {
+      "ten": "Bà Thìn",
+      "vai": "Bà nội, 78 tuổi",
+      "mau": "#7b3f1d",
+      "anhNoi": "anh/nv/ba-hien.webp",
+      "cam": {
+        "cuoi": "anh/nv/ba-cuoi.webp",
+        "nghiem": "anh/nv/ba-nghiem.webp"
+      },
+      "dau": "anh/nv/dau-ba.webp"
+    },
+    "na": {
+      "ten": "Bé Na",
+      "vai": "Em họ, 9 tuổi",
+      "chu": "Na",
+      "mau": "#c4572a",
+      "anhNoi": "anh/nv/na-vui.webp",
+      "hinh": {
+        "dung": "anh/nv/na-vui.webp",
+        "di": [
+          "anh/nv/na-di-1.webp",
+          "anh/nv/na-di-2.webp"
+        ],
+        "huong": 1,
+        "cao": 22,
+        "ty": 0.6667
+      },
+      "cam": {
+        "ngac-nhien": "anh/nv/na-ngac-nhien.webp",
+        "nai-ni": "anh/nv/na-nai-ni.webp"
+      },
+      "dau": "anh/nv/dau-na.webp"
+    },
+    "bo": {
+      "ten": "Bố Hải",
+      "vai": "Bố, 48 tuổi",
+      "chu": "Bố",
+      "mau": "#0a433a",
+      "anhNoi": "anh/nv/bo-cuoi.webp",
+      "cam": {
+        "bua": "anh/nv/bo-bua.webp",
+        "nhac": "anh/nv/bo-nhac.webp"
+      },
+      "dau": "anh/nv/dau-bo.webp"
+    },
+    "me": {
+      "ten": "Mẹ Mai",
+      "vai": "Mẹ, 45 tuổi",
+      "chu": "Mẹ",
+      "mau": "#aa2605",
+      "anhNoi": "anh/nv/me-thuong.webp",
+      "cam": {
+        "cuoi": "anh/nv/me-cuoi.webp",
+        "nhac": "anh/nv/me-nhac.webp"
+      },
+      "dau": "anh/nv/dau-me.webp"
+    },
+    "thu": {
+      "ten": "Cô Thu",
+      "vai": "Cô út, thủ thư ở Hà Nội",
+      "chu": "Th",
+      "mau": "#2a5d84",
+      "anhNoi": "anh/nv/thu-vui.webp",
+      "cam": {
+        "xuc-dong": "anh/nv/thu-xuc-dong.webp"
+      },
+      "dau": "anh/nv/dau-thu.webp"
+    },
+    "khang": {
+      "ten": "Ông Khang",
+      "vai": "Bán mũ và vàng mã ở chợ làng",
+      "mau": "#6b4a2a",
+      "anhNoi": "anh/nv/ong-khang.webp",
+      "hinh": {
+        "dung": "anh/nv/ong-khang.webp",
+        "huong": 1,
+        "cao": 22,
+        "ty": 0.6667
+      },
+      "dau": "anh/nv/dau-ong-khang.webp"
+    },
+    "hoe": {
+      "ten": "Bà Hòe",
+      "vai": "Bán cá và hoa quả ở chợ làng",
+      "mau": "#8a3b2c",
+      "anhNoi": "anh/nv/ba-hoe.webp",
+      "hinh": {
+        "dung": "anh/nv/ba-hoe.webp",
+        "huong": 1,
+        "cao": 22,
+        "ty": 0.6667
+      },
+      "dau": "anh/nv/dau-ba-hoe.webp"
+    },
+    "bac-ca": {
+      "ten": "Bác Cả",
+      "vai": "Bác Cả Cường, anh cả của bố, 55 tuổi",
+      "mau": "#3d4f2a",
+      "anhNoi": "anh/nv/bac-ca.webp",
+      "dau": "anh/nv/dau-bac-ca.webp",
+      "hinh": {
+        "dung": "anh/nv/bac-ca.webp",
+        "huong": 1,
+        "cao": 22,
+        "ty": 0.6667
+      }
+    },
+    "toi": {
+      "ten": "{ten}",
+      "mau": "#d9a441",
+      "hinh": {
+        "dung": "anh/nv/mit.webp",
+        "di": [
+          "anh/nv/mit-di.webp"
+        ],
+        "huong": 1,
+        "cao": 29,
+        "ty": 0.454
+      }
+    }
+  },
+  "dau": {
+    "hieu": {
+      "ten": "Hiểu",
+      "tong": 2,
+      "mau": "#aa2605",
+      "moTa": "Hiểu vì sao nhà mình làm như vậy: mâm cúng, trình tự thắp hương."
+    },
+    "hoi": {
+      "ten": "Hỏi",
+      "tong": 1,
+      "mau": "#2a5d84",
+      "moTa": "Đối chiếu bằng chứng (ảnh, sổ, lời người nhà) trước khi làm."
+    },
+    "giu": {
+      "ten": "Giữ",
+      "tong": 2,
+      "mau": "#2f7a5f",
+      "moTa": "Làm có trách nhiệm: mua vừa đủ, thả cá không bỏ túi xuống ao, hóa vàng an toàn."
+    }
+  },
+  "nhanSo": {
+    "bia": "Bìa sổ",
+    "ca": "Cả nước",
+    "pho": "Phổ biến",
+    "vung": "Tùy vùng",
+    "nha": "Nhà mình",
+    "ngoai": "Nhà ngoại",
+    "kiem": "Đã kiểm"
+  },
+  "soNep": {
+    "tieuDe": "Sổ Nếp",
+    "cuaBan": "Sổ Nếp của {ten}",
+    "queNoi": "Quê nội: {lang}",
+    "dauDaNhan": "Dấu đã nhận",
+    "chuaCoDau": "Chưa có dấu nào. Dấu đầu tiên ở Ải 1.",
+    "dauNhaChua": "chưa có",
+    "dauNhaCo": "đã có",
+    "trangGhi": "Sổ ghi",
+    "trong": "Sổ còn trắng. Mỗi ải bạn đi qua, sổ ghi thêm vài dòng.",
+    "gocVoLe": "Góc vỡ lẽ",
+    "gocVoLeMoTa": "9 điều tưởng hiển nhiên. Mỗi ô mở khi bạn đi qua ải của nó.",
+    "moO": "Ải {n}",
+    "dong": "Đóng sổ",
+    "tuiDo": "Túi đồ"
+  },
+  "vung": {
+    "bac": {
+      "ten": "Miền Bắc",
+      "lang": "Làng Nếp, ngoại thành Hà Nội",
+      "le": "Cá chép sống làm “ngựa” đưa ông Táo",
+      "gio": "Trước giờ ngọ",
+      "coBan": true
+    },
+    "trung": {
+      "ten": "Miền Trung",
+      "lang": "Làng ven sông, ngoại thành Huế",
+      "le": "Ngựa giấy có yên cương",
+      "gio": "Trước giờ ngọ",
+      "coBan": false
+    },
+    "nam": {
+      "ten": "Miền Nam",
+      "lang": "Làng ven kênh, Cần Thơ",
+      "le": "Mũ, áo, hia giấy",
+      "gio": "Buổi tối, sau khi xong việc bếp núc",
+      "coBan": false
+    }
+  },
+  "thanhTren": {
+    "tamNghi": "Tạm nghỉ",
+    "moSo": "Mở Sổ Nếp",
+    "gio": "Giờ trong truyện",
+    "tatAm": "Tắt âm thanh",
+    "batAm": "Bật âm thanh"
+  },
+  "chamDeTiep": "Chạm để tiếp",
+  "daGhiSo": "Sổ Nếp vừa ghi: {chu}",
+  "nhanChoDuyet": "Nội dung chờ duyệt",
+  "tiepTuc": "Tiếp tục",
+  "chonLoi": "Bạn đáp:",
+  "banNhan": "Bạn nhận được",
+  "camLay": "Cầm lấy",
+  "daCatTui": "Đã cất vào túi đồ: {n}",
+  "soCho": {
+    "tieuDe": "Sổ chợ của bà",
+    "nut": "Sổ chợ",
+    "dong2": "Gấp sổ lại",
+    "phongBi": "Phong bì của mẹ",
+    "phongBiDau": 200000,
+    "muaO": "Mua ở {noi}",
+    "con": "Còn {tien}",
+    "daTra": "Đã trả {tien}",
+    "vuaDu": "Vừa khít tiền mẹ đưa, không thừa không thiếu.",
+    "ghiChu": "Giá tạm, chờ duyệt: mũ và vàng mã 50.000đ, 3 con cá 60.000đ, hoa quả 90.000đ, phong bì 200.000đ.",
+    "dong": [
+      {
+        "id": "mu",
+        "chu": "Mũ và vàng mã: 1 bộ (2 mũ ông, 1 mũ bà)",
+        "noi": "ông Khang"
+      },
+      {
+        "id": "ca",
+        "chu": "Cá chép: 3 con, chọn con còn bơi khỏe",
+        "noi": "bà Hòe"
+      },
+      {
+        "id": "qua",
+        "chu": "Hoa quả: chuối, quýt, hồng",
+        "noi": "bà Hòe"
+      }
+    ]
+  },
+  "daTrao": "Đã đưa: {n}",
+  "diemSang": "Đã ghi {n}/{tong} điểm sáng vào Sổ Nếp",
+  "hoiNa": {
+    "nut": "Hỏi Na",
+    "gia": 5,
+    "thieu": "{ten} còn ít xu quá. Mình tự mở sổ ra xem nha, em tin {ten} làm được!",
+    "daTra": "Đổi {gia} xu lấy gợi ý của Na · còn {con} xu",
+    "hoiLai": "Hỏi lại Na"
+  },
+  "tha": "{ten} đã thả tim"
+}

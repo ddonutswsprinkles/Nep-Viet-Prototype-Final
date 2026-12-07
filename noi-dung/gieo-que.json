@@ -1,0 +1,93 @@
+{
+ "trangThai": "cho-duyet",
+ "_ghiChu": "Gieo quẻ cho vui, theo quan niệm dân gian. Mỗi quẻ: tên, một câu tục ngữ (văn dân gian), lời bàn và một việc nên làm hôm nay. Không có quẻ xấu. Mỗi ngày gieo miễn phí một quẻ; gieo thêm tốn 'gia' xu (xu kiếm trong game). Máy nhớ quẻ gần nhất trong ngày.",
+ "tieuDe": "Gieo quẻ",
+ "moTa": "Lắc ống, xin một quẻ cho hôm nay. Theo quan niệm dân gian, cho vui là chính.",
+ "nutLac": "Lắc ống quẻ",
+ "dangLac": "Đang lắc…",
+ "nutDong": "Đóng",
+ "nhanQue": "Quẻ số {so}",
+ "nhanLoiBan": "Lời bàn",
+ "nhanNen": "Hôm nay nên",
+ "que": [
+  {
+   "ten": "Đồng lòng",
+   "tucNgu": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+   "loiBan": "Việc hôm nay dễ thành nếu có thêm người cùng làm. Bài nhóm hay việc nhà, chia ra là nhẹ.",
+   "nen": "Rủ một người bạn cùng làm việc bạn đang ngại."
+  },
+  {
+   "ten": "Bền chí",
+   "tucNgu": "Có công mài sắt, có ngày nên kim.",
+   "loiBan": "Thứ bạn đang luyện chưa thấy kết quả, nhưng bạn đang đi đúng đường.",
+   "nen": "Dành 25 phút cho việc khó nhất, làm trước mọi việc khác."
+  },
+  {
+   "ten": "Nhớ nguồn",
+   "tucNgu": "Uống nước nhớ nguồn.",
+   "loiBan": "Một lời hỏi thăm nhỏ hôm nay có thể làm ai đó vui cả tuần.",
+   "nen": "Gọi cho ông bà hoặc bố mẹ một cuộc."
+  },
+  {
+   "ten": "Đi xa",
+   "tucNgu": "Đi một ngày đàng, học một sàng khôn.",
+   "loiBan": "Bước ra khỏi chỗ quen một chút, bạn sẽ học được điều không có trong sách.",
+   "nen": "Thử một con đường, một quán hay một môn chưa từng thử."
+  },
+  {
+   "ten": "Chậm chắc",
+   "tucNgu": "Chậm mà chắc.",
+   "loiBan": "Đừng vội chốt việc lớn hôm nay. Đọc kỹ, hỏi thêm một người rồi hãy quyết.",
+   "nen": "Xem lại một việc vừa làm vội."
+  },
+  {
+   "ten": "Lá lành",
+   "tucNgu": "Lá lành đùm lá rách.",
+   "loiBan": "Có người quanh bạn đang cần một tay giúp. Chuyện tốt thường quay về.",
+   "nen": "Chia ghi chép hay tài liệu cho bạn cùng lớp."
+  },
+  {
+   "ten": "Tốt gỗ",
+   "tucNgu": "Tốt gỗ hơn tốt nước sơn.",
+   "loiBan": "Hôm nay cái thật quan trọng hơn cái đẹp. Làm chắc phần lõi, phần trang trí để sau.",
+   "nen": "Xong nội dung trước rồi hãy chỉnh slide."
+  },
+  {
+   "ten": "Gần đèn",
+   "tucNgu": "Gần mực thì đen, gần đèn thì rạng.",
+   "loiBan": "Người ở cạnh bạn hôm nay ảnh hưởng tới bạn nhiều hơn bạn nghĩ.",
+   "nen": "Ngồi học cùng một người bạn chăm."
+  },
+  {
+   "ten": "Học bạn",
+   "tucNgu": "Học thầy không tày học bạn.",
+   "loiBan": "Câu trả lời bạn cần có khi nằm ở người ngồi cạnh. Cứ hỏi, không ai cười đâu.",
+   "nen": "Hỏi bạn một câu bạn còn ngại hỏi thầy."
+  },
+  {
+   "ten": "Làm lại",
+   "tucNgu": "Thua keo này, bày keo khác.",
+   "loiBan": "Việc nào chưa thành thì đổi cách làm, không phải bỏ cuộc.",
+   "nen": "Viết ra một cách khác cho việc vừa trượt."
+  },
+  {
+   "ten": "Cẩn tắc",
+   "tucNgu": "Cẩn tắc vô áy náy.",
+   "loiBan": "Ngày hợp để soát lại: hạn nộp, ví, chìa khóa, pin điện thoại.",
+   "nen": "Xem lại lịch tuần này một lượt."
+  },
+  {
+   "ten": "Nhớ ơn",
+   "tucNgu": "Ăn quả nhớ kẻ trồng cây.",
+   "loiBan": "Thứ bạn có hôm nay có công của nhiều người. Một lời cảm ơn đúng lúc rất đáng giá.",
+   "nen": "Cảm ơn một người vừa giúp bạn."
+  }
+ ],
+ "gia": 5,
+ "mienPhi": "Mỗi ngày được gieo miễn phí một quẻ.",
+ "nutThem": "Gieo thêm · {gia} xu",
+ "coXu": "Bạn đang có {xu} xu",
+ "thieuXu": "Cần {gia} xu để gieo thêm. Chơi game để kiếm xu nhé.",
+ "nutKiemXu": "Đi kiếm xu",
+ "daTru": "Đã dùng {gia} xu"
+}
