@@ -30,17 +30,13 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
   - Ải 2 Sắm lễ: chợ làng đi bộ cùng Na; chọn bộ mũ, chọn 3 cá khỏe, chọn 3 loại quả; sổ chợ gạch món, phong bì trừ tiền; Hỏi Na 5 xu; Dấu Giữ G1.
   - Ải 3 Làm mâm: điểm sáng trên ảnh mâm, 4 trò nấu, bày mâm, ảnh mâm đăng nhóm gia đình; Dấu Hiểu H1.
   - Ải 4 Làm lễ: đón bác Cả, bảng kiểm 7 ô (2 ô bẫy), thắp nến và châm hương, khấn trong đầu, cắm hương theo thứ tự cả nhà, chờ hương tàn và bà kể chuyện ông Khôi (hộp đồ cũ lóe sáng), đồng hồ 10:30→11:00; Dấu Hiểu H2; nhận vàng mã.
+- Ải 4 dùng tranh bàn thờ đủ lễ NEN-15 (bỏ bản ghép); bác Cả có 2 nét mặt. Trò luộc gà có nắp nồi và gà đổi màu khi chín.
 - Âm thanh nền tạo bằng Web Audio (`js/am-thanh.js`), có nút loa tắt/bật.
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
 1. **Trang chủ laptop: chờ tranh sạch.** Phần code đã xong (08/12): bỏ mảnh nhãn nảy Khám phá trên tranh laptop, vòng sáng gợi ý chuyển sang nút "Vào khám phá". Còn lại: nhóm gửi bản `anh/rong/ban-do-rong.webp` không có nhãn Khám phá (giữ đúng bố cục, 1536×697 hoặc lớn hơn cùng tỉ lệ), chỉ cần nén và thay file.
-2. **Thay 8 ảnh bổ sung** (ở `tranh-goc/bo-sung/`):
-   - `NEN-15` (bàn thờ đủ lễ vẽ lại): thay bản ghép tạm trong `js/le-cung.js` (trò bảng kiểm, thắp hương). Đo lại chỗ nến, bát hương, mâm, các điểm chạm (biến `CHO`).
-   - `VAT-09_06b` (gà luộc không đĩa), `VAT-09_05b` (nồi mở nắp) và `VAT-09_05b_nap` (nắp riêng): thay vào trò luộc gà trong `js/tro-nho.js`, hàm `ga()`. Nắp có thể rung khi sôi.
-   - `NV-09_02`, `NV-09_03`: 2 nét mặt của bác Cả, thêm vào `noi-dung/chang1/chung.json` → `nhanVat["bac-ca"].cam` rồi dùng ở Ải 4.
-   - `NEN-20` (sân sau, đã sửa) và `VAT-12_01` (thùng rác, đã sửa): dùng cho Ải 5.
-   - Nén ảnh: theo mẫu `tests/xu_ly_tranh_4.py` (đọc từ `tranh-goc/`, ghi WebP vào `anh/`).
+2. **8 ảnh bổ sung: đã lắp (08/12).** Còn chờ nhóm sửa ảnh thờ trong `NEN-15` thành ông Khôi (giống ảnh album ở Ải 1: tóc ngắn, áo sơ mi, không râu). Có tranh thì lưu đè `tranh-goc/bo-sung/NEN-15.jpg` rồi chạy `python3 tests/xu_ly_tranh_bo_sung.py`; nếu bố cục đổi thì đo lại `NEN_BT`, `VUNG`, `CHO` trong `js/le-cung.js`. Sân sau `anh/nen/c1-san-sau.webp` và thùng rác `anh/vat/thung-rac.webp` đã nén sẵn cho Ải 5.
 3. **Ải 5 Tiễn ông Táo** (đặc tả đã chốt):
    - Bối cảnh: chiều 23, ao làng và sân sau. Nhiệm vụ "Thả cá và hóa vàng đúng chỗ, đúng cách".
    - Bố và Na cùng đi bộ ra ao (cảnh đi lại, dùng lại cách của Ải 0 và Ải 2).
@@ -52,8 +48,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
    - Ý tưởng chưa duyệt: đầu Ải 5 mẹ đưa lại túi cá đã cất trong bếp (túi cá đã rời túi đồ ở cuối Ải 2).
 4. **Ải 6 Kết chương** (chưa hỏi đặc tả): tối 23, bữa cơm (`anh/nen/c1-gian-nha-toi.webp`); bà đếm Dấu Nếp; mở hộp đồ cũ (`VAT-13`) với 3 vật (`VAT-14_01..03`, giấy để trắng, chữ do web viết); câu hỏi treo về chùa Đa ngày mùng Một; màn kết chương. Nội dung xem file "Hướng dẫn cách chơi Chặng 01" của nhóm.
 5. Góc vỡ lẽ 9 ô trong Sổ Nếp (đang là ô khóa giữ chỗ). Đố nhanh hằng ngày (để mốc M5, làm cùng tiện ích Kiêng kỵ).
-6. Tranh còn thiếu: chân nến bản chưa thắp (hiện cắt ngọn lửa của `anh/vat/nen.webp` bằng CSS trong `js/le-cung.js`).
-7. Âm thanh: đang là âm tạm; nếu nhóm thu tiếng thật (chợ quê, bếp củi, chuông) thì thay.
+6. Âm thanh: đang là âm tạm; nếu nhóm thu tiếng thật (chợ quê, bếp củi, chuông) thì thay.
 
 ## 5. Chữ đang chờ duyệt
 
@@ -70,6 +65,9 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Ải 2: câu "Hai mũ ông, một mũ bà" của ông Khang nói sau khi chọn đúng (lệch file, đã chốt).
 - Ải 4: bảng kiểm thêm 2 ô bẫy "Cá chép kho", "Thanh long" (lệch file, đã chốt); giờ ngọ chỉ là mốc truyện.
 - Nhãn Khám phá vẽ trên bản đồ trang chủ: chỉ bỏ ở tranh laptop (có nút "Vào khám phá", vòng sáng gợi ý ở nút); tranh điện thoại giữ nhãn và vòng sáng. Không tự xóa chữ bằng code (bị nhòe), nhóm gửi tranh sạch.
+- Ải 4 bàn thờ: dùng nguyên tranh NEN-15 (mâm vẽ sẵn, không ghép mâm của Ải 3). Web chỉ thêm lửa nến, vùng sáng và điểm chạm. Ảnh thờ phải là ông Khôi (nhóm sửa tranh).
+- Luộc gà: nắp tự đậy, rung khi sôi, tự mở; gà sống nhạt màu, chín thì vàng dần. Không thêm thao tác.
+- Bác Cả: NV-09_02 (xem lịch) lúc hỏi giờ ở sân trước, NV-09_03 (cười) lúc "Xong rồi.". Hộp nhắc ô bẫy chỉ có tên, không có hình.
 - Bàn thờ trong album (Ải 1) và bàn thờ thật: dùng NEN-06 và 8 món VAT-01; NEN-04 nhìn xa giữ nguyên.
 
 ## 7. Kỹ thuật cần biết

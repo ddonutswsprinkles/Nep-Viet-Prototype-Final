@@ -679,6 +679,16 @@ button.tg-vat:disabled { cursor: default; }
 @keyframes khoi-len { 0% { opacity: 0; transform: translateY(0) scale(.6); } 30% { opacity: .85; } 100% { opacity: 0; transform: translateY(-140%) scale(1.5); } }
 .tg-vat.noi.dang-soi > img { animation: soi .22s ease-in-out infinite alternate; }
 @keyframes soi { to { transform: translateY(-1.5%) rotate(.6deg); } }
+/* Nắp nồi luộc gà: đậy, rung khi sôi, mở */
+.tg-vat.noi > img.tg-nap { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; translate: 0 -30%; pointer-events: none;
+  transition: translate .35s ease-in, opacity .25s ease; }
+.tg-vat.noi.day-nap > img.tg-nap { opacity: 1; translate: 0 0; }
+.tg-vat.noi.dang-soi > img.tg-nap { animation: nap-rung .13s ease-in-out infinite alternate; }
+@keyframes nap-rung { from { transform: translateY(0) rotate(-.9deg); } to { transform: translateY(-2.5%) rotate(.9deg); } }
+.tg-vat.noi.mo-nap > img.tg-nap { opacity: 0; translate: -40% -45%; rotate: -14deg; transition: translate .6s ease-out, rotate .6s ease-out, opacity .45s ease .2s; }
+/* Gà sống nhạt màu, chín thì vàng dần */
+.tg-vat.ga > img { transition: filter 1.4s ease; }
+.tg-vat.ga.song > img { filter: saturate(.3) brightness(1.16) hue-rotate(-14deg); }
 .tg-vat.ga.bay { transition: left .65s ease, top .65s ease, opacity .5s ease, scale .5s ease; }
 .tg-vat.ga.chim { opacity: 0; scale: .7; }
 .tg-vat.ga.noi-len { animation: tg-sang 1.3s ease-in-out infinite; }
@@ -785,24 +795,19 @@ button.tg-hoi-na.da-hoi { background: rgba(196, 87, 42, .75); }
 .choi-gio.doi b { animation: gio-doi .6s ease; }
 @keyframes gio-doi { 0% { opacity: 0; transform: translateY(-6px); } }
 @media (min-width: 900px) { .kieu-tro .choi-gio { background: rgba(251, 240, 222, .14); color: #fbf0de; box-shadow: none; } }
-/* Bàn thờ đủ lễ (bản ghép tạm) */
-.le-ban .le-mon { pointer-events: none; transition: filter .3s ease; }
-.le-ban button.le-nen { pointer-events: auto; cursor: pointer; }
-.le-nen > img { clip-path: inset(11.5% 0 0 0); }
-.le-lua { position: absolute; left: 50%; bottom: 87.4%; width: 34%; aspect-ratio: .55; translate: -50% 0; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+/* Bàn thờ đủ lễ: tranh NEN-15, web thêm lửa nến và vùng sáng */
+.le-vung { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 240, 190, .7), rgba(255, 214, 110, .35) 55%, rgba(255, 214, 110, 0)); mix-blend-mode: screen; }
+.le-vung.le-sang { animation: le-vung 1.4s ease; }
+@keyframes le-vung { 30% { opacity: 1; } }
+.le-ban button.le-nen { position: absolute; z-index: 985; width: 4.5%; height: 15%; translate: -50% 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.le-lua { position: absolute; left: 50%; bottom: 99%; width: 19%; aspect-ratio: .55; translate: -50% 0; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
   background: radial-gradient(ellipse at 50% 72%, #fff8d8 0 22%, #ffd36b 40%, #ff9a2e 62%, rgba(255, 120, 30, 0) 72%); filter: drop-shadow(0 0 8px #ffb347);
   opacity: 0; transform-origin: 50% 100%; transition: opacity .4s ease; pointer-events: none; }
 .le-nen.chay .le-lua { opacity: 1; animation: lua-rung .18s ease-in-out infinite alternate; }
 @keyframes lua-rung { to { transform: scaleY(1.08) skewX(2deg); } }
-.le-chua-thap .le-nen:not(.chay)::after { content: ""; position: absolute; left: 50%; top: -6%; width: 70%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+.le-chua-thap .le-nen:not(.chay)::after { content: ""; position: absolute; left: 50%; top: 0; width: 120%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   border: 3px solid #ffe08a; animation: dich-nhip 1.4s ease-in-out infinite; pointer-events: none; }
-.le-mam { position: absolute; z-index: 980; perspective: 900px; transform: translate(-50%, -100%); aspect-ratio: 1 / .48; pointer-events: none; }
-.le-mam-mat { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; transform-origin: 50% 100%; transform: rotateX(64deg);
-  border-radius: 50%; filter: drop-shadow(0 18px 14px rgba(20, 8, 0, .5)); }
-.le-mam-mat > img:first-child { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
-.le-dia { position: absolute; transform: translate(-50%, -50%); }
-.le-sang { animation: le-sang 1.4s ease; }
-@keyframes le-sang { 30% { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px #ffd75e); } }
 .le-diem { position: absolute; z-index: 990; width: 54px; height: 54px; translate: -50% -50%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 .le-diem i { position: absolute; inset: 8px; border-radius: 50%; border: 3px solid #ffe08a; background: rgba(255, 236, 190, .2); animation: dich-nhip 1.5s ease-in-out infinite; }
 .le-diem.da i { animation: none; border-color: #7fc4a4; background: rgba(127, 196, 164, .3); }

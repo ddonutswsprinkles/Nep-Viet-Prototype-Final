@@ -346,12 +346,18 @@
   }
 
   // Áp chỉ dẫn diễn của một bước, có chuyển động
+  // Đổi nét mặt người trong cảnh đi lại: cam là tên trong nhanVat.<id>.cam, "" thì về ảnh đứng thường
+  function doiCamDi(id, nv, cam) {
+    var h = hinhNv(id), ds = (C.nhanVat[id] || {}).cam, img = nv.el.querySelector('.nv-dung');
+    if (img && h) img.src = (cam && ds && ds[cam]) || h.dung;
+  }
   function dien(d) {
     if (!d || !DI) return;
     Object.keys(d).forEach(function (id) {
       var o = d[id], nv = DI.nv[id];
       if (!nv) return;
       if (o.tu != null) { nv.el.style.transition = 'none'; nv.el.style.left = o.tu + '%'; nv.x = o.tu; void nv.el.offsetWidth; }
+      if (o.cam !== undefined) doiCamDi(id, nv, o.cam);
       if (o.hien) hienNv(nv, true);
       function sau() {
         if (o.an) hienNv(nv, false);

@@ -440,12 +440,14 @@
 
     // Gà luộc: chạm thả gà vào nồi, chờ chín, kéo gà ra rổ cho ráo
     function ga() {
-      var noiEl = dat('noi', 'anh/vat/noi.webp', 46, 90, 30, 1.207);
+      var noiEl = dat('noi', 'anh/vat/noi.webp', 46, 90, 28, 1.077);       // nồi mở nắp (VAT-09_05b), nắp riêng (VAT-09_05b_nap) cắt cùng khung
+      noiEl.insertAdjacentHTML('beforeend', anhVat('anh/vat/noi-nap.webp', 'tg-nap'));
+      noiEl.style.pointerEvents = 'none';            // gà nằm sau miệng nồi vẫn chạm, kéo được
       var ro = document.createElement('span');
       ro.className = 'tg-dich';
       ro.style.cssText = 'left:76%;top:57%';
       ro.innerHTML = '<b>' + esc(G.ro) + '</b>';
-      var gaEl = dat('ga', 'anh/vat/ga-luoc.webp', 76, 68, 22, 1.359, 'nut');
+      var gaEl = dat('ga', 'anh/vat/ga-luoc.webp', 76, 68, 19, 1.212, 'nut song');   // 'song': gà nhạt màu như gà sống, chín thì vàng dần
       gaEl.setAttribute('aria-label', G.tha);
       goiY(goc, G.tha);
       var buoc = 'tha';
@@ -462,15 +464,22 @@
         gaEl.style.top = '62%';
         gaEl.style.zIndex = '1';
         sau(650, function () { gaEl.classList.add('chim'); });
-        khoi(noiEl, 4);
-        noiEl.classList.add('dang-soi');
-        am('soi', true);
         goiY(goc, G.dangLuoc);
-        sau(2600, function () {
-          buoc = 'vot';
+        // Nắp tự đậy, rung khi sôi, rồi tự mở; gà nổi lên và vàng dần
+        sau(800, function () { noiEl.classList.add('day-nap'); });
+        sau(1150, function () {
+          khoi(noiEl, 4);
+          noiEl.classList.add('dang-soi');
+          am('soi', true);
+        });
+        sau(3000, function () {
           am('soi', false);
           noiEl.classList.remove('dang-soi');
-          gaEl.classList.remove('chim');
+          noiEl.classList.add('mo-nap');
+        });
+        sau(3450, function () {
+          buoc = 'vot';
+          gaEl.classList.remove('chim', 'song');
           gaEl.classList.add('noi-len');
           gaEl.style.top = '58%';
           dat('ro-tre', 'anh/vat/ro-tre.webp', 76, 72, 25, RO_TY, 'hien-ra');   // rổ tre để ráo (tranh CH-04_23)

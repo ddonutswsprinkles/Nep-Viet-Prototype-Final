@@ -101,6 +101,10 @@
       "vai": "Bác Cả Cường, anh cả của bố, 55 tuổi",
       "mau": "#3d4f2a",
       "anhNoi": "anh/nv/bac-ca.webp",
+      "cam": {
+        "xem-lich": "anh/nv/bac-ca-xem-lich.webp",
+        "cuoi": "anh/nv/bac-ca-cuoi.webp"
+      },
       "dau": "anh/nv/dau-bac-ca.webp",
       "hinh": {
         "dung": "anh/nv/bac-ca.webp",

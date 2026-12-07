@@ -106,6 +106,7 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
   - `"loai": "cham"` với `vat.nhat: true`: người chơi đi tới, cúi nhặt, vật bay vào Sổ Nếp.
   - `"loai": "noi"`, `"ke"`, `"chon"`: lời hiện thành bong bóng trên đầu người nói, lời kể hiện ở trên.
   - `"dien"` ở bất kỳ bước nào: `"na": { "tu": 84, "x": 50, "chay": true, "hien": true, "nhay": true, "nhin": "toi", "an": true }`.
+  - Đổi nét mặt người đang đứng trong cảnh: `"bac-ca": { "cam": "xem-lich" }` (tên trong `nhanVat.<tên>.cam`); `"cam": ""` thì về ảnh đứng thường.
 - Người chơi chạm vào đường để đi. Trên laptop có thể dùng phím mũi tên trái, phải.
 - Khung bước chân hiện là ảnh tạm tạo bằng `tests/khung_di.py` (dạng chân ra). Có khung đi thật của nhóm thì thêm vào `di`.
 
@@ -123,6 +124,7 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 - `"loai": "chon-do"`: chọn đồ ở quầy. `mon` là các món bày trên quầy (`x`, `y` là giữa và đáy món, `w` là bề ngang, theo % tranh). Món đúng có `"dung": true`. `can` là số món phải chọn, `gia` là tiền trả, `dong` là dòng sổ chợ được gạch khi mua xong.
 - `"loai": "chon-ca"`: chậu cá. Mỗi con trong `ca` có đường bơi (`tam`, `rx`, `ry`, tốc độ `w`). Con yếu ghi `"yeu": "nghieng"` (bơi nghiêng) hoặc `"yeu": "day"` (nằm sát đáy).
 - `"loai": "nau"`: một trong bốn món `xoi`, `ga`, `gio`, `canh`. Chữ hướng dẫn nằm trong `chu`.
+  - Luộc gà: thả gà thì nắp tự đậy, rung khi sôi rồi tự mở; gà nhạt màu lúc sống, vàng dần khi nổi lên. Nồi và nắp (`anh/vat/noi.webp`, `noi-nap.webp`) cắt cùng khung nên đặt chồng là khít.
 - `"loai": "bay-mam"`: như dọn bàn thờ, món bắt đầu ở bàn bếp. `tam` của từng món là chỗ đúng trên mâm (% tranh mâm).
 - `catDt: [x0, x1]`: trên điện thoại chỉ hiện dải ngang `x0`–`x1` của tranh trò chơi, để món to hơn.
 - Giá tiền và số tiền trong phong bì sửa ở `chung.json`, mục `soCho` (đang là giá tạm, chờ duyệt).
@@ -138,7 +140,8 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 - `"loai": "kiem-le"`: bảng kiểm. Mỗi ô trong `o` có `nhom`, `chu`; ô đúng có `"dung": true`, ô bẫy có `ai` (người nhắc) và `sai` (lời nhắc). Chạm ô bẫy tính một lỗi, mỗi ô chỉ tính một lần.
 - `"loai": "thap-huong"`, `"khan"`, `"cam-huong"`: thắp hai nến và châm hương, lặng một nhịp để khấn, cắm hương rồi cả nhà thắp theo `thuTu`.
 - `"loai": "huong-tan"`: khung nhỏ góc màn có hương cháy trong `giay` giây; bà kể từng câu trong `loi`; câu có `"hop": [x, y, z]` thì máy quay lia tới hộp đồ cũ (`hopO`) và hộp lóe sáng.
-- Bàn thờ đủ lễ trong các trò này đang là bản ghép tạm trong `js/le-cung.js` (NEN-06, món của Ải 1, mâm của Ải 3, bộ mũ, vàng mã). Có NEN-15 vẽ lại thì thay.
+- Bàn thờ đủ lễ trong bảng kiểm và lúc thắp nến là tranh NEN-15 (`anh/game/ban-tho-du-le.webp`). Trong `js/le-cung.js`: `NEN_BT` là đầu bấc hai nến (chỗ đặt lửa), `VUNG` là vùng sáng của từng nhóm đồ lễ, `CHO` là điểm chạm trong bảng kiểm (đều tính theo % tranh). Thay tranh khác bố cục thì đo lại ba biến này.
+- Nén tranh bổ sung: `python3 tests/xu_ly_tranh_bo_sung.py` (đọc `tranh-goc/bo-sung/`, ghi WebP vào `anh/`).
 
 ### Âm thanh
 

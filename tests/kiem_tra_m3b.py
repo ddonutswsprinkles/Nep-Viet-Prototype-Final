@@ -187,7 +187,7 @@ def choi_nau(pg):
         pg.wait_for_timeout(700); chup(pg, 'nau-xoi-cho')
         pg.locator('.tg-vat.cho').click(); pg.wait_for_timeout(900); chup(pg, 'nau-xoi-do'); pg.wait_for_timeout(1500)
     elif mon == 'ga':
-        pg.locator('.tg-vat.ga').click(); pg.wait_for_timeout(1200); chup(pg, 'nau-ga-luoc'); pg.wait_for_timeout(2300)
+        pg.locator('.tg-vat.ga').click(); pg.wait_for_timeout(500); chup(pg, 'nau-ga-tha'); pg.wait_for_timeout(1300); chup(pg, 'nau-ga-luoc'); pg.wait_for_timeout(1350); chup(pg, 'nau-ga-mo-nap'); pg.wait_for_timeout(1200)
         chup(pg, 'nau-ga-vot')
         keo(pg, tam(pg.locator('.tg-vat.ga')), tam(pg.locator('.tg-dich')))
         pg.wait_for_timeout(1300)

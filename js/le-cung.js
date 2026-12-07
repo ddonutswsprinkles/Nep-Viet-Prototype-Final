@@ -5,8 +5,8 @@
     Le.khan(goc, b, cb)       lặng một nhịp để khấn trong đầu: tiếng chuông, không có ô gõ chữ
     Le.camHuong(goc, b, cb)   cắm nén hương vào bát hương, rồi cả nhà lần lượt thắp theo thứ tự
     Le.pipHuong(n, giay, chu) khung nhỏ góc màn: bát hương với n nén đang cháy dần trong giay giây
-  Bàn thờ đủ lễ hiện là bản GHÉP TẠM: tranh NEN-06 nguyên khung, 8 món của Ải 1 đặt đúng chỗ, mâm của Ải 3 đặt trên khay phía trước,
-  bộ mũ và xấp vàng mã. Khi nhóm vẽ lại NEN-15 cho khớp nhà họ Lê thì thay tranh và bỏ phần ghép.
+  Bàn thờ đủ lễ là tranh NEN-15 (anh/game/ban-tho-du-le.webp) vẽ sẵn mâm, hoa quả, bộ mũ, vàng mã và hai nến chưa thắp.
+  Web chỉ đặt thêm: lửa nến, vùng sáng khi kiểm đồ lễ, điểm chạm. Đổi tranh thì đo lại NEN_BT và CHO.
   cb: { C, thay(chu), nguoi(ai), sai(), xong() } như tro-nho.js.
 */
 (function () {
@@ -17,38 +17,26 @@
   var giam = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function am(ten) { if (window.AmThanh) AmThanh.phat(ten); }
 
-  // Món trên bàn thờ: tọa độ của Ải 1 tính theo khung đã cắt (x 15–85%, y 5–70% của NEN-06), đổi sang tranh nguyên khung
-  function monBanTho() {
-    return BanTho.MON.map(function (m) {
-      return { id: m.id, anh: m.anh, ten: m.ten, x: 15 + m.o[0] * 0.7, y: 5 + m.o[1] * 0.65, w: m.w * 0.7, r: m.r };
-    });
-  }
-  // Mâm của Ải 3 (cùng chỗ đặt với trò bày mâm), nhìn từ trên xuống rồi đặt nghiêng
-  var MAM = [
-    { anh: 'anh/vat/mam-xoi.webp', w: 20.9, tam: [43, 37.5] }, { anh: 'anh/vat/mam-ga.webp', w: 20.9, tam: [53.6, 50] },
-    { anh: 'anh/vat/mam-gio.webp', w: 17.9, tam: [21.4, 50] }, { anh: 'anh/vat/mam-canh.webp', w: 18.5, tam: [77.4, 50] },
-    { anh: 'anh/vat/mam-chen.webp', w: 9.5, tam: [50, 73.3] }
-  ];
-  var CHO = {                     // chỗ của từng nhóm đồ lễ trên bàn thờ ghép (% tranh), để chạm và làm sáng
-    mam: [50, 88], qua: [73.8, 45], mu: [19, 88], nuoc: [50, 52], huong: [50, 40]
+  // Chỗ trên tranh NEN-15 (% tranh). Nến: [x, y] là đầu bấc. Vùng sáng: [x, y, rộng, cao] tính từ tâm.
+  var NEN_BT = [{ id: 'nen-trai', x: 37.1, y: 37.2 }, { id: 'nen-phai', x: 62.5, y: 37.2 }];
+  var VUNG = {
+    mam: [35, 85, 40, 28], qua: [73, 44, 13, 15], mu: [70.5, 83, 28, 26], nuoc: [50, 53.6, 5, 6], huong: [50, 44, 31, 19]
+  };
+  var CHO = {                     // điểm chạm của từng nhóm đồ lễ trong bảng kiểm (% tranh)
+    mam: [35, 84], qua: [73, 44], mu: [70.5, 82], nuoc: [50, 54.5], huong: [37.1, 41]   // hương: chấm ở nến trái, để khỏi chồng chén nước trên điện thoại
   };
 
-  // Bàn thờ đủ lễ (bản ghép). lop: lớp thêm; them: HTML đặt thêm lên trên (điểm chạm…)
+  // Bàn thờ đủ lễ. lop: lớp thêm; them: HTML đặt thêm lên trên (điểm chạm…)
   function banDuLe(b, lop, them) {
-    var mon = monBanTho().map(function (m) {
-      var nhom = m.id === 'dia-qua' ? 'qua' : m.id === 'chen-nuoc' ? 'nuoc' : (m.id === 'bat-huong' || m.id.indexOf('nen') === 0) ? 'huong' : '';
-      var nen = m.id.indexOf('nen') === 0;
-      return '<' + (nen ? 'button type="button"' : 'span') + ' class="tg-vat le-mon le-' + m.id + (nen ? ' le-nen' : '') + '" data-nhom="' + nhom + '"' +
-        (nen ? ' data-nen="' + m.id + '" aria-label="' + esc(b.chu && b.chu.tenNen || 'Ngọn nến') + '"' : '') + ' style="' + H.viTri(m) + '">' +
-        H.anhVat(m.anh) + (nen ? '<i class="le-lua" aria-hidden="true"></i>' : '') + (m.id === 'bat-huong' ? '<span class="le-bat"></span>' : '') +
-        '</' + (nen ? 'button' : 'span') + '>';
+    var vung = Object.keys(VUNG).map(function (k) {
+      var v = VUNG[k];
+      return '<span class="le-vung" data-nhom="' + k + '" style="left:' + v[0] + '%;top:' + v[1] + '%;width:' + v[2] + '%;height:' + v[3] + '%"></span>';
     }).join('');
-    var mam = '<div class="le-mam" data-nhom="mam" style="left:50%;top:99%;width:33%"><div class="le-mam-mat">' + H.anhVat('anh/game/mam-dong.webp') +
-      MAM.map(function (d) { return '<img class="le-dia" src="' + d.anh + '" alt="" style="left:' + d.tam[0] + '%;top:' + d.tam[1] + '%;width:' + d.w + '%">'; }).join('') +
-      '</div></div>';
-    var mu = '<span class="tg-vat le-mon" data-nhom="mu" style="' + H.viTri({ x: 19, y: 98, w: 17, r: 1.458 }) + '">' + H.anhVat('anh/vat/mu-dung.webp') + '</span>' +
-      '<span class="tg-vat le-mon" data-nhom="mu" style="' + H.viTri({ x: 81, y: 98, w: 11, r: 1.224 }) + '">' + H.anhVat('anh/vat/vang-ma.webp') + '</span>';
-    return H.bang({ nen: 'anh/game/ban-tho-ca.webp', ty: 16 / 9, catDt: [18, 82] }, 'le-ban ' + (lop || ''), mon + mam + mu + (them || ''));
+    var nen = NEN_BT.map(function (n) {
+      return '<button type="button" class="le-nen" data-nen="' + n.id + '" aria-label="' + esc(b.chu && b.chu.tenNen || 'Ngọn nến') + '" style="left:' + n.x + '%;top:' + n.y + '%">' +
+        '<i class="le-lua" aria-hidden="true"></i></button>';
+    }).join('');
+    return H.bang({ nen: 'anh/game/ban-tho-du-le.webp', ty: 16 / 9, catDt: [16, 85] }, 'le-ban ' + (lop || ''), vung + nen + (them || ''));
   }
   function sang(goc, nhom) {
     goc.querySelectorAll('[data-nhom="' + nhom + '"]').forEach(function (el) {
