@@ -7,7 +7,8 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Prototype cho nhà đầu tư: cẩm nang tâm linh dân gian Việt Nam có game kể chuyện, ưu tiên điện thoại (mobile-first), có giao diện laptop.
 - Web tĩnh: HTML, CSS, JS thuần, đổi trang bằng `#`. Nội dung chữ nằm trong `noi-dung/*.json`. Tiến độ người chơi lưu trên máy (localStorage).
 - Chạy thử: `python3 -m http.server 8000` trong thư mục gốc repo, mở `http://localhost:8000`.
-- Đăng web: đẩy lên nhánh `main`, GitHub Pages tự cập nhật sau khoảng 1–2 phút. Bản cũ trên Claude artifacts không còn cập nhật.
+- Đăng web: đẩy lên nhánh `main`, GitHub Pages tự cập nhật sau khoảng 1–2 phút.
+- **Mỗi lần đẩy main thì đồng bộ luôn trang artifacts "Nếp Việt"** (slug `0f38e8da-3b28-4a3a-9595-9d788b5651bc`, đang công khai): chỉ gửi các file đã đổi (`index.html`, `favicon.png`, `css/`, `js/`, `noi-dung/`, `anh/`), không gửi `tranh-goc/`, `tests/`, file `.md`. Đã chốt 08/12.
 
 ## 2. Cách làm việc với chủ dự án (bắt buộc)
 
@@ -35,7 +36,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
-1. **Trang chủ laptop: chờ tranh sạch.** Phần code đã xong (08/12): bỏ mảnh nhãn nảy Khám phá trên tranh laptop, vòng sáng gợi ý chuyển sang nút "Vào khám phá". Còn lại: nhóm gửi bản `anh/rong/ban-do-rong.webp` không có nhãn Khám phá (giữ đúng bố cục, 1536×697 hoặc lớn hơn cùng tỉ lệ), chỉ cần nén và thay file.
+1. **Trang chủ laptop: xong (08/12).** Tranh bản đồ laptop mới (vẽ lại, không có chữ) ở `tranh-goc/ban-do/`; vùng chạm 4 đảo đo lại; nhãn Nếp Nhà, Thư viện, Shop do web vẽ (chữ ở `trang-chu.json` → `dao`). Logo mới (mũ đỏ, chữ 1 dòng, có bản cho màu tối) ở thanh trên điện thoại, menu laptop và biểu tượng tab.
 2. **8 ảnh bổ sung: đã lắp (08/12).** Còn chờ nhóm sửa ảnh thờ trong `NEN-15` thành ông Khôi (giống ảnh album ở Ải 1: tóc ngắn, áo sơ mi, không râu). Có tranh thì lưu đè `tranh-goc/bo-sung/NEN-15.jpg` rồi chạy `python3 tests/xu_ly_tranh_bo_sung.py`; nếu bố cục đổi thì đo lại `NEN_BT`, `VUNG`, `CHO` trong `js/le-cung.js`. Sân sau `anh/nen/c1-san-sau.webp` và thùng rác `anh/vat/thung-rac.webp` đã nén sẵn cho Ải 5.
 3. **Ải 5 Tiễn ông Táo** (đặc tả đã chốt):
    - Bối cảnh: chiều 23, ao làng và sân sau. Nhiệm vụ "Thả cá và hóa vàng đúng chỗ, đúng cách".
@@ -65,6 +66,8 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Ải 2: câu "Hai mũ ông, một mũ bà" của ông Khang nói sau khi chọn đúng (lệch file, đã chốt).
 - Ải 4: bảng kiểm thêm 2 ô bẫy "Cá chép kho", "Thanh long" (lệch file, đã chốt); giờ ngọ chỉ là mốc truyện.
 - Nhãn Khám phá vẽ trên bản đồ trang chủ: chỉ bỏ ở tranh laptop (có nút "Vào khám phá", vòng sáng gợi ý ở nút); tranh điện thoại giữ nhãn và vòng sáng. Không tự xóa chữ bằng code (bị nhòe), nhóm gửi tranh sạch.
+- Tranh bản đồ laptop không có chữ: web tự vẽ nhãn Nếp Nhà (nền xám, ổ khóa), Thư viện, Shop; nhãn nảy khi chạm.
+- Logo: mũ đỏ + chữ "Nếp Việt" một dòng cắt từ logo gốc (`tranh-goc/logo/`), bản chữ kem cho màu tối; dùng ở thanh trên điện thoại, menu laptop, biểu tượng tab (hình mũ). Không đặt ở màn mở cổng.
 - Ải 4 bàn thờ: dùng nguyên tranh NEN-15 (mâm vẽ sẵn, không ghép mâm của Ải 3). Web chỉ thêm lửa nến, vùng sáng và điểm chạm. Ảnh thờ phải là ông Khôi (nhóm sửa tranh).
 - Luộc gà: nắp tự đậy, rung khi sôi, tự mở; gà sống nhạt màu, chín thì vàng dần. Không thêm thao tác.
 - Bác Cả: NV-09_02 (xem lịch) lúc hỏi giờ ở sân trước, NV-09_03 (cười) lúc "Xong rồi.". Hộp nhắc ô bẫy chỉ có tên, không có hình.

@@ -74,6 +74,11 @@ img { display: block; max-width: 100%; }
 .dau-trang { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; min-height: 62px; padding: 8px 14px 8px 18px; background: var(--nen); border-bottom: 1px solid var(--vien); }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { display: block; height: 38px; width: auto; }
+.logo .logo-toi { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .logo .logo-sang { display: none; } :root:not([data-theme=light]) .logo .logo-toi { display: block; } }
+:root[data-theme=dark] .logo .logo-sang { display: none; }
+:root[data-theme=dark] .logo .logo-toi { display: block; }
 .logo-o { width: 38px; height: 38px; border-radius: 9px; background: #aa2605; display: grid; place-items: center; flex: none; }
 .logo-o svg { width: 26px; height: 26px; }
 .logo-chu { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 26px; color: var(--muc); letter-spacing: -.01em; }

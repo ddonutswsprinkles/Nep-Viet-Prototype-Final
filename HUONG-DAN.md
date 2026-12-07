@@ -156,7 +156,14 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 
 ## Thay tranh
 
-Muốn thay tranh thì lưu đè file cùng tên trong `anh/`. Bản đồ cần giữ đúng bố cục để các vùng chạm khớp với đảo; nếu đổi bố cục, sửa vị trí `.diem-…` trong `css/cac-khu.css` (tính theo % khung tranh). Tên đảo (Nếp Nhà, Thư viện, Khám phá, Shop) đang vẽ sẵn trong tranh, muốn đổi chữ thì phải sửa tranh.
+Muốn thay tranh thì lưu đè file cùng tên trong `anh/`. Bản đồ cần giữ đúng bố cục để các vùng chạm khớp với đảo; nếu đổi bố cục thì sửa vị trí:
+- Điện thoại (`anh/ban-do-lang-nep.webp`): `.diem-…` trong `css/cac-khu.css` (tính theo % khung tranh). Tên đảo vẽ sẵn trong tranh, muốn đổi chữ thì phải sửa tranh.
+- Laptop (`anh/rong/ban-do-rong.webp`, tranh không có chữ): `DIEM_RONG` (vùng chạm) và `NHAN_DAO_RONG` (tâm nhãn) trong `js/app.js`. Chữ trên nhãn sửa ở `noi-dung/trang-chu.json`, mục `dao`.
+
+## Logo
+
+- `anh/logo/nep-viet.webp` (chữ nâu) và `nep-viet-toi.webp` (chữ kem, màu tối), `favicon.png` (hình mũ), `anh/logo/apple-touch-icon.png`.
+- Tạo lại từ logo gốc `tranh-goc/logo/logo-nep-viet.png` và tranh bản đồ `tranh-goc/ban-do/ban-do-rong.png`: `python3 tests/xu_ly_logo_ban_do.py`.
 
 ## Giao diện laptop
 

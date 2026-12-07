@@ -51,12 +51,9 @@
   };
   function bt(ten) { return '<svg class="bt" viewBox="0 0 24 24" aria-hidden="true">' + (DUONG_NET[ten] || '') + '</svg>'; }
 
-  // Logo: bông lúa trên ô đỏ son
-  var BONG_LUA = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7.5 22.5C10 17.5 13 11.5 17.5 4.5" fill="none" stroke="#fbf0de" stroke-width="1.6" stroke-linecap="round"/>' +
-    '<g fill="#fbf0de"><ellipse cx="9.4" cy="16" rx="1.5" ry="3" transform="rotate(35 9.4 16)"/><ellipse cx="11.6" cy="11.9" rx="1.5" ry="3" transform="rotate(30 11.6 11.9)"/>' +
-    '<ellipse cx="14" cy="8.2" rx="1.4" ry="2.8" transform="rotate(25 14 8.2)"/><ellipse cx="13.6" cy="17.6" rx="1.5" ry="3" transform="rotate(65 13.6 17.6)"/>' +
-    '<ellipse cx="15.6" cy="13.6" rx="1.5" ry="3" transform="rotate(60 15.6 13.6)"/><ellipse cx="17.6" cy="9.8" rx="1.4" ry="2.8" transform="rotate(55 17.6 9.8)"/>' +
-    '<ellipse cx="18.2" cy="5.2" rx="1.3" ry="2.5" transform="rotate(30 18.2 5.2)"/></g></svg>';
+  // Logo: mũ đỏ và chữ "Nếp Việt" một dòng; bản chữ kem cho màu tối (anh/logo/, tạo bằng tests/xu_ly_logo_ban_do.py)
+  var LOGO = '<img class="logo-sang" src="anh/logo/nep-viet.webp" width="610" height="132" alt="Nếp Việt">' +
+    '<img class="logo-toi" src="anh/logo/nep-viet-toi.webp" width="610" height="132" alt="Nếp Việt">';
 
   // Ngày tháng
   function homNay() { var d = new Date(); return { ngay: d.getDate(), thang: d.getMonth() + 1, nam: d.getFullYear() }; }
@@ -116,18 +113,18 @@
     { id: 'kham-pha', x: 33.28, y: 70.17, w: 24.29, h: 5.38 },
     { id: 'shop', x: 69.55, y: 82.97, w: 18.97, h: 5.76 }
   ];
-  // Tranh bản đồ rộng cho laptop (anh/rong/ban-do-rong.webp): nhãn tên đảo và vùng chạm, tính theo % khung tranh
+  // Tranh bản đồ rộng cho laptop (anh/rong/ban-do-rong.webp, tranh không có chữ): vùng chạm và nhãn tên đảo, tính theo % khung tranh.
+  // Nhãn do web vẽ (chữ lấy ở trang-chu.json, mục dao), x, y là tâm nhãn. Không có nhãn Khám phá: đã có nút "Vào khám phá" (.hr-nut).
   var NHAN_DAO_RONG = [
-    { id: 'nep-nha', x: 36.85, y: 19.94, w: 8.01, h: 5.16 },
-    { id: 'thu-vien', x: 84.38, y: 36.87, w: 8.01, h: 5.6 },
-    { id: 'shop', x: 82.1, y: 75.18, w: 6.45, h: 5.74 }
-    // Không có nhãn Khám phá: tranh laptop bỏ nhãn này, đã có nút "Vào khám phá" (.hr-nut)
+    { id: 'nep-nha', ten: 'nepNha', x: 55, y: 31.5 },
+    { id: 'thu-vien', ten: 'thuVien', x: 86, y: 46 },
+    { id: 'shop', ten: 'shop', x: 85.5, y: 79 }
   ];
   var DIEM_RONG = [
-    { id: 'nep-nha', toi: 'nep-nha', x: 28.65, y: 10.04, w: 16.93, h: 25.82 },
-    { id: 'thu-vien', toi: 'thu-vien', x: 70.96, y: 17.22, w: 27.99, h: 30.13 },
-    { id: 'kham-pha', toi: 'kham-pha', x: 38.41, y: 41.61, w: 25.39, h: 50.22 },
-    { id: 'shop', toi: 'shop', x: 71.61, y: 57.39, w: 28.39, h: 41.61 }
+    { id: 'nep-nha', toi: 'nep-nha', x: 46, y: 13, w: 15, h: 20 },
+    { id: 'thu-vien', toi: 'thu-vien', x: 67, y: 17, w: 31, h: 31 },
+    { id: 'kham-pha', toi: 'kham-pha', x: 30, y: 33, w: 36, h: 60 },
+    { id: 'shop', toi: 'shop', x: 72, y: 52, w: 27.5, h: 34 }
   ];
   var KHOA_DA_CHAM = 'nepviet.daChamDao';
   function daChamDao() { try { return localStorage.getItem(KHOA_DA_CHAM) === '1'; } catch (e) { return false; } }
@@ -181,7 +178,7 @@
     var R = TC.rong;
     var ghim = '<svg class="hr-ghim" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="#a3240a"/><circle cx="12" cy="10" r="2.6" fill="#fbf0de"/></svg>';
     return '<section class="hero-rong rong-only" aria-label="Bản đồ làng Nếp"><div class="hr-khung">' +
-        '<img src="anh/rong/ban-do-rong.webp" width="1536" height="697" alt="' + esc(R.moTaTranh) + '">' +
+        '<img src="anh/rong/ban-do-rong.webp" width="1859" height="846" alt="' + esc(R.moTaTranh) + '">' +
         '<div class="hr-chu"><p class="hr-nhan">' + ghim + esc(R.nhan) + '</p>' +
           '<h1><span>' + esc(TC.tieuDe.dong1) + '</span><em>' + esc(TC.tieuDe.dong2) + '</em></h1>' +
           '<p class="hr-mo">' + esc(R.moTa) + '</p>' +
@@ -191,7 +188,8 @@
           return '<a class="diem" href="#' + m.toi + '" data-dao="' + m.id + '" aria-label="' + esc(ten) + '" style="left:' + m.x + '%;top:' + m.y + '%;width:' + m.w + '%;height:' + m.h + '%"></a>';
         }).join('') +
         NHAN_DAO_RONG.map(function (n) {
-          return '<span class="nhan-dao nd-rong nd-' + n.id + '" aria-hidden="true" style="--nx:' + n.x + ';--ny:' + n.y + ';--nw:' + n.w + ';--nh:' + n.h + '"></span>';
+          return '<span class="nhan-dao nhan-the nd-' + n.id + (n.id === 'nep-nha' ? ' khoa' : '') + '" aria-hidden="true" style="--nx:' + n.x + ';--ny:' + n.y + '">' +
+            (n.id === 'nep-nha' ? bt('khoa') : '') + esc(d[n.ten]) + '</span>';
         }).join('') +
       '</div></section>' +
       '<div class="the-rong rong-only">' +
@@ -235,7 +233,7 @@
     }).join('');
 
     $('v-trang-chu').innerHTML =
-      '<header class="dau-trang"><a class="logo" href="#trang-chu"><span class="logo-o">' + BONG_LUA + '</span><span class="logo-chu">Nếp Việt</span></a>' +
+      '<header class="dau-trang"><a class="logo" href="#trang-chu">' + LOGO + '</a>' +
       '<button class="nut-icon" id="mo-tim" type="button" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="tim">' + bt('tim') + '</button></header>' +
       '<form class="tim" id="tim" role="search" hidden><input id="tim-o" type="search" aria-label="Tìm kiếm" placeholder="' + esc(TC.timKiem.goiY) + '" autocomplete="off">' +
       '<button type="submit" aria-label="Tìm">' + bt('tim') + '</button></form><p class="tim-tb" id="tim-tb" hidden></p>' +
@@ -391,9 +389,7 @@
     if (e.target.closest('a[href="#tien-ich"]') && location.hash === '#tien-ich') cuonToi('muc-tien-ich');
   });
 
-  // Thanh menu màn hình rộng: logo và ô tìm kiếm
-  var oLogo = document.querySelector('[data-logo]');
-  if (oLogo) oLogo.innerHTML = BONG_LUA;
+  // Thanh menu màn hình rộng: ô tìm kiếm
   $('nav-tim').addEventListener('click', function () {
     var f = $('nav-tim-o'), mo = f.hidden;
     f.hidden = !mo;
