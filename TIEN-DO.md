@@ -34,7 +34,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
-1. **Trang chủ:** bỏ nhãn "Khám phá" vẽ trên tranh bản đồ (đã có nút "Vào khám phá").
+1. **Trang chủ laptop: chờ tranh sạch.** Phần code đã xong (08/12): bỏ mảnh nhãn nảy Khám phá trên tranh laptop, vòng sáng gợi ý chuyển sang nút "Vào khám phá". Còn lại: nhóm gửi bản `anh/rong/ban-do-rong.webp` không có nhãn Khám phá (giữ đúng bố cục, 1536×697 hoặc lớn hơn cùng tỉ lệ), chỉ cần nén và thay file.
 2. **Thay 8 ảnh bổ sung** (ở `tranh-goc/bo-sung/`):
    - `NEN-15` (bàn thờ đủ lễ vẽ lại): thay bản ghép tạm trong `js/le-cung.js` (trò bảng kiểm, thắp hương). Đo lại chỗ nến, bát hương, mâm, các điểm chạm (biến `CHO`).
    - `VAT-09_06b` (gà luộc không đĩa), `VAT-09_05b` (nồi mở nắp) và `VAT-09_05b_nap` (nắp riêng): thay vào trò luộc gà trong `js/tro-nho.js`, hàm `ga()`. Nắp có thể rung khi sôi.
@@ -69,6 +69,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Chấm sao: 0 lỗi 3 sao, 1–2 lỗi 2 sao, nhiều hơn 1 sao. Ải 2 tính tối đa 1 lỗi mỗi trò. Bốn trò nấu không tính lỗi.
 - Ải 2: câu "Hai mũ ông, một mũ bà" của ông Khang nói sau khi chọn đúng (lệch file, đã chốt).
 - Ải 4: bảng kiểm thêm 2 ô bẫy "Cá chép kho", "Thanh long" (lệch file, đã chốt); giờ ngọ chỉ là mốc truyện.
+- Nhãn Khám phá vẽ trên bản đồ trang chủ: chỉ bỏ ở tranh laptop (có nút "Vào khám phá", vòng sáng gợi ý ở nút); tranh điện thoại giữ nhãn và vòng sáng. Không tự xóa chữ bằng code (bị nhòe), nhóm gửi tranh sạch.
 - Bàn thờ trong album (Ải 1) và bàn thờ thật: dùng NEN-06 và 8 món VAT-01; NEN-04 nhìn xa giữ nguyên.
 
 ## 7. Kỹ thuật cần biết

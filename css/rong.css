@@ -50,6 +50,9 @@
     box-shadow: 0 .5cqw 1.2cqw -.7cqw rgba(60, 20, 0, .6); }
   .hr-nut .bt { width: 1.9cqw; height: 1.9cqw; }
   .hr-nut:hover { background: #8f1f04; }
+  .hr-nut { position: relative; }
+  .hr-nut.goi::after { content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 2px solid #a3240a;
+    animation: goi-cham 2.6s ease-out 1.2s infinite; pointer-events: none; }
   .hr-khung .diem { position: absolute; border-radius: 24px; }
   .nd-rong { background-image: url(../anh/rong/ban-do-rong.webp); }
 

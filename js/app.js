@@ -120,8 +120,8 @@
   var NHAN_DAO_RONG = [
     { id: 'nep-nha', x: 36.85, y: 19.94, w: 8.01, h: 5.16 },
     { id: 'thu-vien', x: 84.38, y: 36.87, w: 8.01, h: 5.6 },
-    { id: 'kham-pha', x: 51.04, y: 70.3, w: 10.94, h: 7.03 },
     { id: 'shop', x: 82.1, y: 75.18, w: 6.45, h: 5.74 }
+    // Không có nhãn Khám phá: tranh laptop bỏ nhãn này, đã có nút "Vào khám phá" (.hr-nut)
   ];
   var DIEM_RONG = [
     { id: 'nep-nha', toi: 'nep-nha', x: 28.65, y: 10.04, w: 16.93, h: 25.82 },
@@ -150,14 +150,16 @@
     for (var i = 0; i < dsBd.length; i++) ganMotBanDo(dsBd[i]);
   }
   function ganMotBanDo(bd) {
-    if (!daChamDao()) { var goi = bd.querySelector('.nd-kham-pha'); if (goi) goi.classList.add('goi'); }
+    // Vòng sáng gợi ý tới lần chạm đầu: điện thoại ở nhãn Khám phá, laptop ở nút "Vào khám phá"
+    if (!daChamDao()) { var goi = bd.querySelector('.nd-kham-pha, .hr-nut'); if (goi) goi.classList.add('goi'); }
     bd.addEventListener('click', function (e) {
       var a = e.target.closest('.diem');
-      if (!a) return;
+      var nut = e.target.closest('.hr-nut');
+      if (!a && !nut) return;
       try { localStorage.setItem(KHOA_DA_CHAM, '1'); } catch (er) { /* bỏ qua */ }
-      var goiDs = document.querySelectorAll('.nhan-dao.goi');
+      var goiDs = document.querySelectorAll('.nhan-dao.goi, .hr-nut.goi');
       for (var k = 0; k < goiDs.length; k++) goiDs[k].classList.remove('goi');
-      if (giamChuyenDong) return;            // để link tự chuyển như bình thường
+      if (!a || giamChuyenDong) return;      // nút và chế độ giảm chuyển động: để link tự chuyển            // để link tự chuyển như bình thường
       e.preventDefault();
       var hop = bd.getBoundingClientRect();
       var x = (e.clientX || hop.left + hop.width / 2) - hop.left, y = (e.clientY || hop.top + hop.height / 2) - hop.top;
