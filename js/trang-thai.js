@@ -14,6 +14,7 @@
     sao     : số sao cao nhất của từng ải {"1": 3}
     loi     : số lần chọn sai trong lượt đang chơi của từng ải
     tui     : túi đồ {id, ten} (chậu nước, sổ chợ, phong bì…)
+    doDo    : mã các món đã mua ở Tiệm làng Nếp (bình đào, áo ngũ thân…)
 */
 (function () {
   'use strict';
@@ -34,7 +35,8 @@
       kc: 0,
       sao: {},
       loi: {},
-      tui: []
+      tui: [],
+      doDo: []
     };
   }
 
@@ -87,6 +89,15 @@
     },
     // Tiêu xu (Gieo quẻ thêm, cửa hàng). Không đủ thì không trừ, trả về false.
     tieuXu: function (n) { var t = lay(); if ((t.xu || 0) < n) return false; t.xu -= n; luu(); return true; },
+    // Tiệm làng Nếp: mua món id giá gia, trả bằng xu hoặc kim cương (tien: 'xu' | 'kc'). Không đủ thì không trừ, trả về false.
+    coDo: function (id) { return (lay().doDo || []).indexOf(id) >= 0; },
+    muaDo: function (id, gia, tien) {
+      var t = lay(), k = tien === 'kc' ? 'kc' : 'xu';
+      if (!t.doDo) t.doDo = [];
+      if (t.doDo.indexOf(id) >= 0) return true;
+      if ((t[k] || 0) < gia) return false;
+      t[k] -= gia; t.doDo.push(id); luu(); return true;
+    },
     themLoi: function (so, n) { var t = lay(); t.loi[so] = (t.loi[so] || 0) + (n || 1); luu(); return t.loi[so]; },
     // Sao theo số lần sai: không sai 3 sao, sai 1–2 lần 2 sao, nhiều hơn 1 sao
     saoTheoLoi: function (so) { var n = lay().loi[so] || 0; return n === 0 ? 3 : n <= 2 ? 2 : 1; },

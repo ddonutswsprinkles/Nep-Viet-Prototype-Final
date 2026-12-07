@@ -9,6 +9,7 @@ nep-viet/
 │   ├── giao-dien.css     Màu sáng/tối, chữ, nút, thanh tab
 │   ├── cac-khu.css       Kiểu riêng: bản đồ, post-it, lịch, shop, màn mở cổng
 │   ├── game.css          Khu chơi game và Sổ Nếp
+│   ├── thu-vien-tiem.css Thư viện (thư phòng, trang đọc) và Cửa hàng (tiệm, quà thật)
 │   └── rong.css          Giao diện laptop (từ 900px): menu trên, bản đồ ngang, hai thẻ
 ├── js/
 │   ├── am-lich.js        Đổi ngày dương ↔ âm (giờ Việt Nam)
@@ -164,6 +165,14 @@ Muốn thay tranh thì lưu đè file cùng tên trong `anh/`. Bản đồ cần
 
 - `anh/logo/nep-viet.webp` (chữ nâu) và `nep-viet-toi.webp` (chữ kem, màu tối), `favicon.png` (hình mũ), `anh/logo/apple-touch-icon.png`.
 - Tạo lại từ logo gốc `tranh-goc/logo/logo-nep-viet.png` và tranh bản đồ `tranh-goc/ban-do/ban-do-rong.png`: `python3 tests/xu_ly_logo_ban_do.py`.
+
+## Thư viện và Cửa hàng
+
+Chữ và danh sách nằm ở `noi-dung/khu.json`, mục `thuVien` và `shop`. Giao diện ở `css/thu-vien-tiem.css`.
+
+- **Thư viện:** `chuong` là các chương và mã bài của từng chương; `bai` là các bài. Mỗi bài có `ten` (tên ở cuộn thư), `tieuDe` (tiêu đề trang đọc), `anh` (tranh lớn), `anhNho` (ô nhỏ, bỏ trống thì dùng `anh`), `doan` (các đoạn, mỗi đoạn có `tieuDe` và `chu`). Bài có `doan` rỗng thì hiện "Đang viết". Trang đọc mở ở `#thu-vien/<mã bài>`.
+- **Cửa hàng:** `do` là các món: `tab` (`trang-tri` hoặc `trang-phuc`), `gia`, `tien` (`xu` hoặc `kc`), `coSan: true` nếu có sẵn. Mua xong thì món lưu trên máy người chơi (`TrangThai.muaDo`). Trang quà thật ở `#shop/qua-that`, chữ ở `quaThat` (`\n` trong tiêu đề là chỗ xuống dòng).
+- Ảnh tạm cắt từ mockup: `python3 tests/cat_tam_mockup.py`. Có ảnh gốc thì lưu đè cùng tên trong `anh/thu-vien/`, `anh/shop/`.
 
 ## Giao diện laptop
 

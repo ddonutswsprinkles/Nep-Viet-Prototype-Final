@@ -99,8 +99,8 @@
   window.NV = { esc: esc, bt: bt, toast: toast, KH: null, moHop: moHop, dongHop: dongHop };
 
   // Đầu trang của các khu: nút quay lại và tên khu
-  function dauKhu(tieuDe) {
-    return '<header class="dau-trang dau-khu"><a class="nut-icon" href="#trang-chu" aria-label="Về trang chủ">' + bt('ve') + '</a>' +
+  function dauKhu(tieuDe, ve) {
+    return '<header class="dau-trang dau-khu"><a class="nut-icon" href="' + (ve || '#trang-chu') + '" aria-label="Quay lại">' + bt('ve') + '</a>' +
       '<h1>' + esc(tieuDe) + '</h1></header>';
   }
   function dangLam(moc) { return '<p class="ghi">' + esc(KH.dangLam.replace('{m}', moc)) + '</p>'; }
@@ -287,32 +287,106 @@
   // ---------- Lịch ----------
   function veLich() { if (window.LichAm) LichAm.ve($('v-lich'), KH.lich); }   // lich.js: lịch xé từng tháng
 
-  // ---------- Shop ----------
-  var THUOC_GO = '<svg viewBox="0 0 76 76" aria-hidden="true"><g transform="rotate(16 38 38)"><rect x="28" y="4" width="20" height="64" rx="3" fill="#b4794e"/>' +
-    '<rect x="28" y="4" width="6" height="64" rx="2" fill="#9a6440"/><path d="M48 12h-7M48 19h-5M48 26h-7M48 33h-5M48 40h-7M48 47h-5M48 54h-7" stroke="#5c3418" stroke-width="1.6"/>' +
-    '<path d="M38 68v6" stroke="#aa2605" stroke-width="2"/><circle cx="38" cy="75" r="2.6" fill="#aa2605"/></g></svg>';
-  function veShop() {
-    var S = KH.shop;
-    var sp = S.sanPham.map(function (s) {
-      var anh = s.anh ? '<img src="' + esc(s.anh) + '" alt="">' : THUOC_GO;
-      return '<article class="sp"><div class="sp-anh">' + anh + '</div><div><h3>' + esc(s.ten) + '</h3><p>' + esc(s.moTa) + '</p></div></article>';
+  // ---------- Cửa hàng: Tiệm làng Nếp (mockup 03) và trang quà thật #shop/qua-that (mockup 04) ----------
+  var tabTiem = null;
+  function laCo(d) { return d.coSan || TrangThai.coDo(d.id); }
+  function chuCo(S, d) { return d.coSan && !TrangThai.coDo(d.id) ? S.coSan : S.daCo; }
+  function veShop(phu) {
+    var S = KH.shop, el = $('v-shop');
+    if (phu === 'qua-that') { veQuaThat(S, el); return; }
+    if (!tabTiem) tabTiem = S.tab[0].id;
+    var B = S.bannerQua;
+    var luoi = S.do.filter(function (d) { return d.tab === tabTiem; }).map(function (d) {
+      var gia = laCo(d) ? '<span class="sp-co">' + esc(chuCo(S, d)) + '</span>' : '<span>' + d.gia + ' ' + esc(S.tenTien[d.tien]) + '</span>';
+      return '<article class="sp-o"><button type="button" class="sp-hinh" data-sp="' + esc(d.id) + '" aria-label="' + esc(S.xemThu + ': ' + d.ten) + '">' +
+        '<img src="' + esc(d.anh) + '" alt="" loading="lazy"></button><h3>' + esc(d.ten) + '</h3>' +
+        '<p class="sp-meta">' + gia + '<span aria-hidden="true">·</span><button type="button" class="sp-xem" data-sp="' + esc(d.id) + '">' + esc(S.xemThu) + '</button></p></article>';
     }).join('');
-    $('v-shop').innerHTML = dauKhu(S.tieuDe) + '<div class="dem"><p class="mo-dau">' + esc(S.moTa) + '</p>' +
-      '<div class="sp-luoi">' + sp + '</div>' +
-      '<div class="dong-khoa">' + bt('khoa') + '<div><b>' + esc(S.chuanBi) + '</b></div></div>' +
-      '<div class="dong-khoa">' + bt('khoa') + '<div><b>' + esc(S.collab) + '</b></div></div>' +
-      '<p class="ghi">' + esc(S.trangThai) + '</p></div>';
+    el.innerHTML = '<div class="chi-dt">' + dauKhu(S.nhan) + '</div>' +
+      '<section class="tiem-bang" aria-label="' + esc(B.nhan) + '"><img class="tiem-anh" src="' + esc(S.anh) + '" alt="">' +
+        '<div class="tiem-qua"><p class="tvt-keo">' + esc(B.nhan) + '</p><h2>' + esc(B.ten) + '</h2><p>' + esc(B.moTa) + '</p>' +
+        '<a class="nut-kem" href="#shop/qua-that">' + esc(B.nut) + '</a></div></section>' +
+      '<div class="tvt-dem"><div class="tiem-dau"><h1 class="tvt-tieu-de">' + esc(S.tieuDe) + '</h1>' +
+        '<div class="tiem-vi" aria-label="Ví của bạn">' + KhamPha.oTien(TrangThai.lay()) + '</div></div>' +
+      '<div class="tiem-tab" role="tablist">' + S.tab.map(function (b) {
+        return '<button type="button" role="tab" class="tiem-tab-nut" data-tab="' + esc(b.id) + '" aria-selected="' + (b.id === tabTiem) + '">' + esc(b.ten) + '</button>';
+      }).join('') + '</div><div class="tiem-luoi" role="tabpanel">' + luoi + '</div></div>';
+  }
+  function veQuaThat(S, el) {
+    var Q = S.quaThat;
+    el.innerHTML = '<div class="chi-dt">' + dauKhu(Q.tieuDe, '#shop') + '</div>' +
+      '<section class="qt"><div class="qt-anh"><img src="' + esc(Q.anh) + '" alt="' + esc(Q.moTaAnh) + '"></div>' +
+      '<div class="qt-chu"><p class="tvt-keo">' + esc(Q.nhan) + ' <span aria-hidden="true">/</span> ' + esc(Q.phu) + '</p>' +
+      '<h1 class="tvt-tieu-de">' + esc(Q.tieuDe).replace(/\n/g, '<br>') + '</h1><p class="qt-mo">' + esc(Q.moTa) + '</p>' +
+      '<ul class="qt-ds">' + Q.sanPham.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+      '<p class="qt-ghi">' + esc(Q.ghi) + '</p>' +
+      '<div class="qt-nut"><button type="button" class="nut-do qt-chon">' + esc(Q.nut) + '</button>' +
+      '<a class="qt-ve" href="#shop">' + esc(Q.ve) + '</a></div></div></section>';
+  }
+  // Xem thử một món: ảnh lớn, giá, nút mua
+  function xemDo(id) {
+    var S = KH.shop, d = S.do.filter(function (o) { return o.id === id; })[0];
+    if (!d) return;
+    var nut = laCo(d) ? '<button type="button" class="nut-phu" disabled>' + esc(chuCo(S, d)) + '</button>' :
+      '<button type="button" class="nut-phu nut-dam sp-mua" data-dau>' + esc(S.mua.replace('{gia}', d.gia).replace('{tien}', S.tenTien[d.tien])) + '</button>';
+    var hop = moHop('<div class="sp-lon"><img src="' + esc(d.anh) + '" alt=""></div><h2>' + esc(d.ten) + '</h2>' +
+      '<p class="sp-tb" aria-live="polite"></p><div class="hang-nut"><button type="button" class="nut-phu" data-dong>' + esc(S.dong) + '</button>' + nut + '</div>', 'hop-sp', d.ten);
+    var mua = hop.querySelector('.sp-mua');
+    if (mua) mua.addEventListener('click', function () {
+      var tb = hop.querySelector('.sp-tb');
+      if (!TrangThai.muaDo(d.id, d.gia, d.tien)) { tb.textContent = S.thieuTien.replace('{tien}', S.tenTien[d.tien]); return; }
+      if (window.AmThanh) AmThanh.phat('dung');
+      tb.textContent = S.muaXong.replace('{ten}', d.ten);
+      mua.disabled = true;
+      mua.textContent = S.daCo;
+      var dong = hop.querySelector('.hang-nut [data-dong]');
+      dong.textContent = S.dongXong;
+      dong.focus();                                  // nút mua vừa tắt: giữ tiêu điểm trong hộp để Esc vẫn đóng được
+      veShop();
+    });
+  }
+  function ganShop() {
+    $('v-shop').addEventListener('click', function (e) {
+      var tab = e.target.closest('[data-tab]'), sp = e.target.closest('[data-sp]');
+      if (tab) { tabTiem = tab.getAttribute('data-tab'); veShop(); var n = $('v-shop').querySelector('[data-tab="' + tabTiem + '"]'); if (n) n.focus(); }
+      else if (sp) xemDo(sp.getAttribute('data-sp'));
+      else if (e.target.closest('.qt-chon')) {
+        var Q = KH.shop.quaThat;
+        moHop('<h2>' + esc(Q.datTruocTieuDe) + '</h2><p class="xt-mo">' + esc(Q.datTruoc) + '</p>' +
+          '<div class="hang-nut"><button type="button" class="nut-phu nut-dam" data-dong data-dau>' + esc(Q.dong) + '</button></div>', 'hop-sp', Q.datTruocTieuDe);
+      }
+    });
   }
 
-  // ---------- Thư viện: Góc vỡ lẽ ----------
-  function veThuVien() {
-    var T = KH.thuVien;
-    var ds = T.the.map(function (t) {
-      return '<div class="dong-khoa">' + bt('khoa') + '<div><span class="tuong-la">' + esc(T.nhanTuongLa) + '</span>' +
-        '<b>' + esc(t.tuongLa) + '</b><span>' + esc(T.moO.replace('{n}', t.moc)) + '</span></div></div>';
-    }).join('');
-    $('v-thu-vien').innerHTML = dauKhu(T.tieuDe) + '<div class="dem"><p class="mo-dau">' + esc(T.moTa) + '</p><div>' + ds + '</div>' +
-      '<p class="ghi">' + esc(T.chuDeKhac) + '</p>' + dangLam('M5') + '</div>';
+  // ---------- Thư viện: thư phòng (mockup 13) và trang đọc #thu-vien/<bài> (mockup 14) ----------
+  function veThuVien(phu) {
+    var T = KH.thuVien, el = $('v-thu-vien'), bai = {}, chuongCua = {};
+    T.bai.forEach(function (b) { bai[b.id] = b; });
+    T.chuong.forEach(function (c) { c.bai.forEach(function (id) { chuongCua[id] = c; }); });
+    if (phu && bai[phu]) { veBaiDoc(T, bai[phu], chuongCua[phu], el); return; }
+    el.innerHTML = '<div class="chi-dt">' + dauKhu(T.nhan) + '</div><div class="tvt-dem">' +
+      '<p class="tvt-keo rong-only">' + esc(T.nhan) + '</p><h1 class="tvt-tieu-de">' + esc(T.tieuDe) + '</h1>' +
+      '<div class="tv-bang"><img src="' + esc(T.anh) + '" alt="' + esc(T.moTaAnh) + '"></div>' +
+      '<p class="tv-goi">' + esc(T.cuonXuong) + '</p>' +
+      T.chuong.map(function (c) {
+        return '<section class="tv-chuong"><h2>' + esc(T.tenChuong.replace('{so}', c.so).replace('{ten}', c.ten)) + '</h2><div class="tv-cuon-ds">' +
+          c.bai.map(function (id) {
+            var b = bai[id], co = b && b.doan && b.doan.length;
+            if (!b) return '';
+            return '<a class="cuon" href="#thu-vien/' + esc(b.id) + '"><img src="' + esc(b.anhNho || b.anh) + '" alt="" loading="lazy">' +
+              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(co ? T.moCuon : T.nhanDangViet) + '</em></span></a>';
+          }).join('') + '</div></section>';
+      }).join('') + '</div>';
+  }
+  function veBaiDoc(T, b, c, el) {
+    var co = b.doan && b.doan.length;
+    var chu = co ? b.doan.map(function (d, i) { return (i ? '<hr>' : '') + '<h2>' + esc(d.tieuDe) + '</h2><p>' + esc(d.chu) + '</p>'; }).join('') :
+      '<p class="doc-cho">' + esc(T.dangViet) + '</p>';
+    el.innerHTML = '<div class="chi-dt">' + dauKhu(T.nhanThuPhong, '#thu-vien') + '</div><div class="tvt-dem">' +
+      '<p class="tvt-keo"><a href="#thu-vien">' + esc(T.nhanThuPhong) + '</a> <span aria-hidden="true">/</span> ' + esc(c ? c.ten : '') + '</p>' +
+      '<h1 class="tvt-tieu-de">' + esc(b.tieuDe || b.ten) + '</h1>' +
+      '<div class="doc"><div class="doc-anh' + (b.anh ? '' : ' nho') + '"><img src="' + esc(b.anh || b.anhNho) + '" alt="' + esc(b.moTaAnh || '') + '"></div>' +
+      '<div class="doc-chu">' + chu + '<a class="nut-xanh" href="#thu-vien">' + esc(T.veThuPhong) + '</a></div></div></div>';
   }
 
   // ---------- Nếp Nhà (lập kế hoạch, nay nằm trong Tiện ích) ----------
@@ -360,6 +434,8 @@
     if (choi) Choi.mo(); else Choi.dong();
     if (k === 'kham-pha' && KH) veKhamPha(duong[1]);
     if (k === 'nha' && KH) veNha();
+    if (k === 'thu-vien' && KH) veThuVien(duong[1]);
+    if (k === 'shop' && KH) veShop(duong[1]);
     if (k === 'ke-hoach' && KH_KE) KeHoach.ve($('v-ke-hoach'), dauKhu(KH_KE.tieuDe));
     if (k === 'trang-chu') capNhatKeHoach();
     if (k === 'ke-hoach') tab = 'tien-ich';
@@ -445,8 +521,7 @@
     window.NV.KH = KH;
     veTrangChu();
     veLich();
-    veShop();
-    veThuVien();
+    ganShop();
     veNepNha();
     chuyenKhu();
     cho.ve = true;

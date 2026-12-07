@@ -137,32 +137,199 @@
     "hoiMoTa": "Hỏi nhanh về phong tục, ngày giờ, lễ cúng của nhà mình. Tính năng đang làm, có ở bản sau."
   },
   "shop": {
-    "tieuDe": "Cửa hàng",
-    "moTa": "Đồ lưu niệm lấy từ chính câu chuyện của làng Nếp.",
-    "sanPham": [
+    "_ghiChu": "Tiệm làng Nếp (mockup 03) và trang quà thật (mockup 04). Tên món, giá và chữ lấy từ mockup của nhóm. Mua bằng xu hoặc kim cương kiếm trong game, lưu trên máy (đã chốt 08/12). tien: xu | kc; coSan: true là có sẵn từ đầu. Ảnh đang cắt tạm từ mockup.",
+    "trangThai": "cho-duyet",
+    "nhan": "Cửa hàng",
+    "tieuDe": "Tiệm làng Nếp",
+    "anh": "anh/shop/tiem.webp",
+    "bannerQua": {
+      "nhan": "Bộ sưu tập vật phẩm thật",
+      "ten": "Cờ hội đền Trần",
+      "moTa": "Phiên bản giới hạn theo sự kiện",
+      "nut": "Ghé quầy merchandise"
+    },
+    "tab": [
       {
-        "ten": "Sổ Nếp bản giấy",
-        "moTa": "Quyển sổ bìa đỏ bà Thìn trao cho bạn, có chỗ đóng ba con dấu Hiểu, Hỏi, Giữ.",
-        "anh": "anh/so-nep.webp"
+        "id": "trang-tri",
+        "ten": "Trang trí nhà"
       },
       {
-        "ten": "Bookmark thước gỗ",
-        "moTa": "Theo chiếc thước gỗ của ông Khôi, người thợ mộc hay ghi việc.",
-        "anh": null
-      },
-      {
-        "ten": "Bộ postcard làng Nếp",
-        "moTa": "Cổng làng, ao làng, chợ quê và gian nhà chính ngày 23 tháng Chạp.",
-        "anh": "anh/cong-lang.webp"
+        "id": "trang-phuc",
+        "ten": "Trang phục & giao diện"
       }
     ],
-    "chuanBi": "Chuẩn bị thật: danh sách lễ vừa đủ theo Sổ Nếp nhà bạn, mở sau Chương 1",
-    "trangThai": "Nút đặt trước có ở mốc M7",
-    "collab": "Hợp tác với địa danh: sắp ra mắt"
+    "do": [
+      {
+        "id": "binh-dao",
+        "tab": "trang-tri",
+        "ten": "Bình đào",
+        "gia": 120,
+        "tien": "xu",
+        "anh": "anh/shop/binh-dao.webp"
+      },
+      {
+        "id": "tranh-ca-doi",
+        "tab": "trang-tri",
+        "ten": "Tranh cá đôi",
+        "gia": 90,
+        "tien": "xu",
+        "anh": "anh/shop/tranh-ca-doi.webp"
+      },
+      {
+        "id": "den-lua",
+        "tab": "trang-tri",
+        "ten": "Đèn lụa",
+        "gia": 80,
+        "tien": "xu",
+        "anh": "anh/shop/den-lua.webp"
+      },
+      {
+        "id": "ao-ngu-than",
+        "tab": "trang-phuc",
+        "ten": "Áo ngũ thân",
+        "gia": 10,
+        "tien": "kc",
+        "anh": "anh/shop/ao-ngu-than.webp"
+      },
+      {
+        "id": "khan-vang",
+        "tab": "trang-phuc",
+        "ten": "Khăn vàng",
+        "coSan": true,
+        "anh": "anh/shop/khan-vang.webp"
+      },
+      {
+        "id": "khung-dai-dien",
+        "tab": "trang-phuc",
+        "ten": "Khung đại diện",
+        "gia": 60,
+        "tien": "xu",
+        "anh": "anh/shop/khung-dai-dien.webp"
+      }
+    ],
+    "tenTien": {
+      "xu": "xu",
+      "kc": "kim cương"
+    },
+    "xemThu": "Xem thử",
+    "daCo": "Đã có",
+    "coSan": "Có sẵn",
+    "mua": "Mua · {gia} {tien}",
+    "dong": "Để sau",
+    "dongXong": "Đóng",
+    "thieuTien": "Chưa đủ {tien}. Qua thêm ải để kiếm nhé!",
+    "muaXong": "{ten} đã vào tủ đồ của bạn. Bày đồ trong Nhà sẽ mở ở bản sau.",
+    "quaThat": {
+      "nhan": "Quà thật",
+      "phu": "Phiên bản giới hạn",
+      "tieuDe": "Bộ sưu tập\nCờ hội",
+      "moTa": "Một nét mái đền trên vải, trên giấy và trên chiếc ghim nhỏ.",
+      "sanPham": [
+        "Túi vải in mái đền",
+        "Bộ đôi bưu thiếp",
+        "Ghim áo men màu"
+      ],
+      "ghi": "Đợt hợp tác theo sự kiện · Mẫu đề xuất",
+      "nut": "Chọn sản phẩm",
+      "ve": "Về Tiệm làng Nếp",
+      "anh": "anh/shop/co-hoi.webp",
+      "moTaAnh": "Túi vải in mái đền màu đỏ, hai bưu thiếp và chiếc ghim mái đền trên nền vải vàng đỏ.",
+      "datTruocTieuDe": "Đặt trước sắp mở",
+      "datTruoc": "Đây là mẫu đề xuất cho đợt hợp tác theo sự kiện, chưa bán thật. Nút đặt trước sẽ có ở bản sau (mốc M7).",
+      "dong": "Đã hiểu",
+      "_ghiChuTieuDe": "\\n trong tieuDe là chỗ xuống dòng."
+    }
   },
   "thuVien": {
-    "tieuDe": "Thư viện",
-    "moTa": "Góc vỡ lẽ: 9 điều người chơi tưởng hiển nhiên. Mỗi thẻ mở khi bạn đi qua mốc của nó trong Chương 1.",
+    "_ghiChu": "Thư phòng làng Nếp (mockup 13, 14). Bài xếp theo chương của game (đã chốt 08/12). Tên bài và chữ bài cá chép lấy từ mockup của nhóm; bài nào doan rỗng thì trang đọc hiện dangViet, chờ nhóm gửi chữ. anh: tranh lớn ở trang đọc, anhNho: ô nhỏ ở danh sách (đang cắt tạm từ mockup). the: 9 thẻ Góc vỡ lẽ, nay chỉ dùng trong Sổ Nếp.",
+    "trangThai": "cho-duyet",
+    "nhan": "Thư viện",
+    "tieuDe": "Thư phòng làng Nếp",
+    "anh": "anh/thu-vien/thu-phong.webp",
+    "moTaAnh": "Thư phòng gỗ với các kệ sách, cuộn thư buộc dây, cửa sổ nhìn ra ao sen và cây cầu.",
+    "cuonXuong": "Cuộn xuống để đọc theo từng chương",
+    "moCuon": "Mở cuộn thư",
+    "nhanThuPhong": "Thư phòng",
+    "veThuPhong": "Về thư phòng",
+    "dangViet": "Bài này nhóm đang viết. Quay lại sau nhé!",
+    "nhanDangViet": "Đang viết",
+    "tenChuong": "Chương {so} · {ten}",
+    "chuong": [
+      {
+        "so": 1,
+        "ten": "Dấu nếp đầu xuân",
+        "bai": [
+          "ca-chep",
+          "ngay-gio"
+        ]
+      },
+      {
+        "so": 2,
+        "ten": "Mùng Một, chùa Đa",
+        "bai": [
+          "banh-chung",
+          "chen-tra"
+        ]
+      },
+      {
+        "so": 3,
+        "ten": "Rằm tháng Giêng",
+        "bai": [
+          "den-ram",
+          "mam-qua"
+        ]
+      }
+    ],
+    "bai": [
+      {
+        "id": "ca-chep",
+        "ten": "Cá chép tiễn Táo Quân",
+        "tieuDe": "Vì sao cá chép tiễn Táo Quân?",
+        "anh": "anh/thu-vien/ca-chep.webp",
+        "anhNho": "anh/thu-vien/ca-chep-nho.webp",
+        "doan": [
+          {
+            "tieuDe": "Chuyện kể bên bếp",
+            "chu": "Trong chuyện dân gian, cá chép là phương tiện đưa Táo Quân về trời. Vì thế, hình ảnh con cá gắn với lễ tiễn ông Công ông Táo cuối năm."
+          },
+          {
+            "tieuDe": "Từ mâm lễ ra dòng nước",
+            "chu": "Có nhà dùng cá sống rồi đem thả sau lễ. Có nhà chuẩn bị cá giấy. Cùng một tích kể, mỗi gia đình lại giữ một nếp thực hành riêng."
+          }
+        ],
+        "moTaAnh": "Tranh cá chép vàng đỏ uốn mình giữa sóng nước xanh thẫm."
+      },
+      {
+        "id": "ngay-gio",
+        "ten": "Ngày giỗ trong mỗi gia đình",
+        "anhNho": "anh/thu-vien/ngay-gio-nho.webp",
+        "doan": []
+      },
+      {
+        "id": "banh-chung",
+        "ten": "Chuyện chiếc bánh chưng",
+        "anhNho": "anh/thu-vien/banh-chung-nho.webp",
+        "doan": []
+      },
+      {
+        "id": "chen-tra",
+        "ten": "Chén trà mời khách",
+        "anhNho": "anh/thu-vien/chen-tra-nho.webp",
+        "doan": []
+      },
+      {
+        "id": "den-ram",
+        "ten": "Đèn sáng đêm rằm",
+        "anhNho": "anh/thu-vien/den-ram-nho.webp",
+        "doan": []
+      },
+      {
+        "id": "mam-qua",
+        "ten": "Mâm quả nhà mình",
+        "anhNho": "anh/thu-vien/mam-qua-nho.webp",
+        "doan": []
+      }
+    ],
     "nhanTuongLa": "Tưởng là",
     "the": [
       {
@@ -202,8 +369,7 @@
         "moc": 5
       }
     ],
-    "moO": "Mở ở Mốc {n}",
-    "chuDeKhac": "Các chủ đề khác: sắp ra mắt"
+    "moO": "Mở ở Mốc {n}"
   },
   "nepNha": {
     "tieuDe": "Phòng của bạn",
