@@ -290,17 +290,21 @@
   // ---------- Cửa hàng: Tiệm làng Nếp (mockup 03) và trang quà thật #shop/qua-that (mockup 04) ----------
   var tabTiem = null;
   function laCo(d) { return d.coSan || TrangThai.coDo(d.id); }
+  function conThieu(S, d, n) { return S.conThieu.replace('{n}', n).replace('{tien}', S.tenTien[d.tien]); }
   function chuCo(S, d) { return d.coSan && !TrangThai.coDo(d.id) ? S.coSan : S.daCo; }
   function veShop(phu) {
     var S = KH.shop, el = $('v-shop');
     if (phu === 'qua-that') { veQuaThat(S, el); return; }
     if (!tabTiem) tabTiem = S.tab[0].id;
     var B = S.bannerQua;
+    var t = TrangThai.lay();
     var luoi = S.do.filter(function (d) { return d.tab === tabTiem; }).map(function (d) {
       var gia = laCo(d) ? '<span class="sp-co">' + esc(chuCo(S, d)) + '</span>' : '<span>' + d.gia + ' ' + esc(S.tenTien[d.tien]) + '</span>';
+      var thieu = laCo(d) ? 0 : d.gia - (t[d.tien] || 0);
       return '<article class="sp-o"><button type="button" class="sp-hinh" data-sp="' + esc(d.id) + '" aria-label="' + esc(S.xemThu + ': ' + d.ten) + '">' +
         '<img src="' + esc(d.anh) + '" alt="" loading="lazy"></button><h3>' + esc(d.ten) + '</h3>' +
-        '<p class="sp-meta">' + gia + '<span aria-hidden="true">·</span><button type="button" class="sp-xem" data-sp="' + esc(d.id) + '">' + esc(S.xemThu) + '</button></p></article>';
+        '<p class="sp-meta">' + gia + '<span aria-hidden="true">·</span><button type="button" class="sp-xem" data-sp="' + esc(d.id) + '">' + esc(S.xemThu) + '</button></p>' +
+        (thieu > 0 ? '<p class="sp-thieu">' + esc(conThieu(S, d, thieu)) + '</p>' : '') + '</article>';
     }).join('');
     el.innerHTML = '<div class="chi-dt">' + dauKhu(S.nhan) + '</div>' +
       '<section class="tiem-bang" aria-label="' + esc(B.nhan) + '"><img class="tiem-anh" src="' + esc(S.anh) + '" alt="">' +
@@ -329,8 +333,9 @@
     if (!d) return;
     var nut = laCo(d) ? '<button type="button" class="nut-phu" disabled>' + esc(chuCo(S, d)) + '</button>' :
       '<button type="button" class="nut-phu nut-dam sp-mua" data-dau>' + esc(S.mua.replace('{gia}', d.gia).replace('{tien}', S.tenTien[d.tien])) + '</button>';
+    var thieu = laCo(d) ? 0 : d.gia - (TrangThai.lay()[d.tien] || 0);
     var hop = moHop('<div class="sp-lon"><img src="' + esc(d.anh) + '" alt=""></div><h2>' + esc(d.ten) + '</h2>' +
-      '<p class="sp-tb" aria-live="polite"></p><div class="hang-nut"><button type="button" class="nut-phu" data-dong>' + esc(S.dong) + '</button>' + nut + '</div>', 'hop-sp', d.ten);
+      '<p class="sp-tb" aria-live="polite">' + (thieu > 0 ? esc(conThieu(S, d, thieu)) : '') + '</p><div class="hang-nut"><button type="button" class="nut-phu" data-dong>' + esc(S.dong) + '</button>' + nut + '</div>', 'hop-sp', d.ten);
     var mua = hop.querySelector('.sp-mua');
     if (mua) mua.addEventListener('click', function () {
       var tb = hop.querySelector('.sp-tb');
@@ -360,7 +365,8 @@
 
   // ---------- Thư viện: thư phòng (mockup 13) và trang đọc #thu-vien/<bài> (mockup 14) ----------
   function veThuVien(phu) {
-    var T = KH.thuVien, el = $('v-thu-vien'), bai = {}, chuongCua = {};
+    var T = KH.thuVien, el = $('v-thu-vien'), bai = {}, chuongCua = {}, t = TrangThai.lay();
+    var xong = (t.moc && t.moc.xong) || [], daDoc = t.daDoc || [];
     T.bai.forEach(function (b) { bai[b.id] = b; });
     T.chuong.forEach(function (c) { c.bai.forEach(function (id) { chuongCua[id] = c; }); });
     if (phu && bai[phu]) { veBaiDoc(T, bai[phu], chuongCua[phu], el); return; }
@@ -373,20 +379,28 @@
           c.bai.map(function (id) {
             var b = bai[id], co = b && b.doan && b.doan.length;
             if (!b) return '';
-            return '<a class="cuon" href="#thu-vien/' + esc(b.id) + '"><img src="' + esc(b.anhNho || b.anh) + '" alt="" loading="lazy">' +
-              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(co ? T.moCuon : T.nhanDangViet) + '</em></span></a>';
+            var moi = c.so === 1 && b.ai != null && xong.indexOf(b.ai) >= 0 && daDoc.indexOf(b.id) < 0;   // qua ải liên quan mà chưa mở bài
+            return '<a class="cuon' + (moi ? ' moi' : '') + '" href="#thu-vien/' + esc(b.id) + '"><img src="' + esc(b.anhNho || b.anh) + '" alt="" loading="lazy">' +
+              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(co ? T.moCuon : T.nhanDangViet) + '</em></span>' +
+              (moi ? '<i class="cuon-moi">' + esc(T.nhanMoi) + '</i>' : '') + '</a>';
           }).join('') + '</div></section>';
       }).join('') + '</div>';
   }
   function veBaiDoc(T, b, c, el) {
-    var co = b.doan && b.doan.length;
+    var co = b.doan && b.doan.length, choi = '';
+    TrangThai.docBai(b.id);
+    if (b.ai != null && KH.chuong1.ai[b.ai]) {
+      choi = '<a class="nut-xanh nut-vien" href="#kham-pha/c1">' + esc(T.choiAi.replace('{so}', b.ai).replace('{ten}', KH.chuong1.ai[b.ai].ten)) + '</a>';
+    } else if (c && c.so > 1) {
+      choi = '<a class="nut-xanh nut-vien" href="#kham-pha">' + esc(T.chuongSapMo.replace('{so}', c.so)) + '</a>';
+    }
     var chu = co ? b.doan.map(function (d, i) { return (i ? '<hr>' : '') + '<h2>' + esc(d.tieuDe) + '</h2><p>' + esc(d.chu) + '</p>'; }).join('') :
       '<p class="doc-cho">' + esc(T.dangViet) + '</p>';
     el.innerHTML = '<div class="chi-dt">' + dauKhu(T.nhanThuPhong, '#thu-vien') + '</div><div class="tvt-dem">' +
       '<p class="tvt-keo"><a href="#thu-vien">' + esc(T.nhanThuPhong) + '</a> <span aria-hidden="true">/</span> ' + esc(c ? c.ten : '') + '</p>' +
       '<h1 class="tvt-tieu-de">' + esc(b.tieuDe || b.ten) + '</h1>' +
       '<div class="doc"><div class="doc-anh' + (b.anh ? '' : ' nho') + '"><img src="' + esc(b.anh || b.anhNho) + '" alt="' + esc(b.moTaAnh || '') + '"></div>' +
-      '<div class="doc-chu">' + chu + '<a class="nut-xanh" href="#thu-vien">' + esc(T.veThuPhong) + '</a></div></div></div>';
+      '<div class="doc-chu">' + chu + '<div class="doc-nut"><a class="nut-xanh" href="#thu-vien">' + esc(T.veThuPhong) + '</a>' + choi + '</div></div></div></div>';
   }
 
   // ---------- Nếp Nhà (lập kế hoạch, nay nằm trong Tiện ích) ----------
@@ -408,15 +422,67 @@
       '<a class="nut-phu nut-dam" href="#kham-pha/c1" data-dong>' + esc(TI.xemTruoc.nutGame) + bt('mui-ten') + '</a></div>', 'hop-xem-truoc', t.ten);
   }
 
-  // ---------- Nhà ----------
-  function veNha() {
-    var N = KH.nha, t = TrangThai.lay();
-    $('v-nha').innerHTML = dauKhu(N.tieuDe) + '<div class="dem">' +
-      '<div class="nha-anh"><img src="anh/nha/phong-1.webp" width="1920" height="1080" alt="Căn phòng nhà tranh vách đất, còn trống">' +
-      '<span class="nha-tien">' + KhamPha.oTien(t) + '</span>' +
-      '<span class="nha-khoa">' + bt('khoa') + esc(N.trangThai) + '</span></div>' +
-      '<p class="mo-dau">' + esc(N.moTa) + '</p>' +
-      '<a class="nut-phu nha-ch" href="#shop">' + esc(N.cuaHang) + bt('mui-ten') + '</a></div>';
+  // ---------- Nhà: tab Phòng (#nha) và Diện mạo (#nha/dien-mao, mockup 21) ----------
+  var macTam = null;                                  // món đang chọn trong Tủ đồ, chưa lưu
+  function veNha(phu, giu) {
+    var N = KH.nha, S = KH.shop, t = TrangThai.lay(), el = $('v-nha'), tab = phu === 'dien-mao' ? 'dien-mao' : 'phong';
+    var tenTab = N.tab.filter(function (b) { return b.id === tab; })[0].ten;
+    var dau = '<div class="chi-dt">' + dauKhu(N.nhan) + '</div><div class="tvt-dem">' +
+      '<p class="tvt-keo rong-only">' + esc(N.nhan) + ' <span aria-hidden="true">/</span> ' + esc(tenTab) + '</p>' +
+      '<h1 class="tvt-tieu-de">' + esc(tab === 'phong' ? N.phong.tieuDe : N.dienMao.tieuDe) + '</h1>' +
+      '<nav class="tiem-tab nha-tab" aria-label="' + esc(N.nhan) + '">' + N.tab.map(function (b) {
+        return '<a class="tiem-tab-nut" href="#nha' + (b.id === 'phong' ? '' : '/' + b.id) + '"' + (b.id === tab ? ' aria-current="page"' : '') + '>' + esc(b.ten) + '</a>';
+      }).join('') + '</nav>';
+    if (tab === 'phong') {
+      var P = N.phong;
+      var trangTri = S.do.filter(function (d) { return d.tab === 'trang-tri' && laCo(d); });
+      el.innerHTML = dau + '<div class="nha-anh"><img src="anh/nha/phong-1.webp" width="1920" height="1080" alt="Căn phòng nhà tranh vách đất, còn trống">' +
+        '<span class="nha-tien">' + KhamPha.oTien(t) + '</span><span class="nha-khoa">' + bt('khoa') + esc(P.khoa) + '</span></div>' +
+        '<p class="nha-mo">' + esc(P.moTa) + '</p><h2 class="nha-h2">' + esc(P.doDaMua) + '</h2>' +
+        (trangTri.length ? '<ul class="nha-do">' + trangTri.map(function (d) {
+          return '<li><span class="td-o"><img src="' + esc(d.anh) + '" alt=""></span>' + esc(d.ten) + '</li>';
+        }).join('') + '</ul>' : '<p class="nha-trong">' + esc(P.chuaCo) + '</p>') +
+        '<a class="nut-xanh" href="#shop">' + esc(P.cuaHang) + '</a></div>';
+      return;
+    }
+    var D = N.dienMao, ds = S.do.filter(function (d) { return d.tab === 'trang-phuc'; });
+    if (!giu || !macTam) macTam = (t.dienMao && t.dienMao.mac ? t.dienMao.mac : D.macSan).filter(function (id) {
+      return ds.some(function (d) { return d.id === id && laCo(d); });
+    });
+    // Tranh nhân vật đã vẽ sẵn món có sẵn (khăn vàng). Chưa có ảnh lớp thì nhân vật chưa đổi theo lựa chọn: ghi rõ cho người chơi.
+    var chuaLop = ds.some(function (d) {
+      if (d.o === 'khung') return false;
+      var mac = macTam.indexOf(d.id) >= 0, san = D.macSan.indexOf(d.id) >= 0;
+      return (mac && !san && !d.lop) || (!mac && san && !D.anhKhongDo);
+    });
+    var lop = ds.filter(function (d) { return macTam.indexOf(d.id) >= 0 && d.lop; }).map(function (d) {
+      return '<img class="td-lop" src="' + esc(d.lop) + '" alt="">';
+    }).join('');
+    var coiSan = D.macSan.some(function (id) { return macTam.indexOf(id) < 0; });   // đã cởi món vẽ sẵn trên tranh
+    var nen = coiSan && D.anhKhongDo ? D.anhKhongDo : D.anh;
+    el.innerHTML = dau + '<div class="td"><div class="td-hinh"><div class="td-nv"><img src="' + esc(nen) + '" alt="' + esc(D.moTaAnh) + '">' + lop + '</div></div>' +
+      '<div class="td-phai"><h2>' + esc(D.tieuDeDs) + '</h2><ul class="td-ds">' + ds.map(function (d) {
+        var co = laCo(d), mac = macTam.indexOf(d.id) >= 0, trang;
+        if (co) trang = '<button type="button" class="td-mac" data-mac="' + esc(d.id) + '" aria-pressed="' + mac + '">' + esc(mac ? D.dangMac : D.mac) + '</button>';
+        else trang = '<a class="td-gia" href="#shop">' + d.gia + ' ' + esc(S.tenTien[d.tien]) + ' · ' + esc(D.muaO) + '</a>';
+        return '<li><span class="td-o"><img src="' + esc(d.anh) + '" alt=""></span><div><b>' + esc(d.ten) + '</b>' + trang + '</div></li>';
+      }).join('') + '</ul>' + (chuaLop ? '<p class="td-ghi">' + esc(D.choLop) + '</p>' : '') +
+      '<button type="button" class="nut-do td-luu">' + esc(D.luu) + '</button></div></div></div>';
+  }
+  function ganNha() {
+    $('v-nha').addEventListener('click', function (e) {
+      var nut = e.target.closest('[data-mac]');
+      if (nut) {
+        var id = nut.getAttribute('data-mac'), d = KH.shop.do.filter(function (o) { return o.id === id; })[0];
+        if (macTam.indexOf(id) >= 0) macTam = macTam.filter(function (x) { return x !== id; });
+        else macTam = macTam.filter(function (x) { var o = KH.shop.do.filter(function (m) { return m.id === x; })[0]; return !o || o.o !== d.o; }).concat(id);
+        veNha('dien-mao', true);
+        var lai = $('v-nha').querySelector('[data-mac="' + id + '"]'); if (lai) lai.focus();
+      } else if (e.target.closest('.td-luu')) {
+        TrangThai.luuDienMao(macTam);
+        toast(KH.nha.dienMao.daLuu);
+      }
+    });
   }
 
   // ---------- Chuyển khu theo # ----------
@@ -433,7 +499,7 @@
     KHU.forEach(function (ten) { if (ten !== 'choi') $('v-' + ten).hidden = ten !== k; });
     if (choi) Choi.mo(); else Choi.dong();
     if (k === 'kham-pha' && KH) veKhamPha(duong[1]);
-    if (k === 'nha' && KH) veNha();
+    if (k === 'nha' && KH) veNha(duong[1]);
     if (k === 'thu-vien' && KH) veThuVien(duong[1]);
     if (k === 'shop' && KH) veShop(duong[1]);
     if (k === 'ke-hoach' && KH_KE) KeHoach.ve($('v-ke-hoach'), dauKhu(KH_KE.tieuDe));
@@ -522,6 +588,7 @@
     veTrangChu();
     veLich();
     ganShop();
+    ganNha();
     veNepNha();
     chuyenKhu();
     cho.ve = true;

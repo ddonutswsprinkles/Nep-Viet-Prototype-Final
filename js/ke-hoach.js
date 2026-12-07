@@ -122,10 +122,11 @@
         '<button type="button" class="kh-xoa" data-xoa="' + esc(m.id) + '" aria-label="' + esc(L.xoa + ': ' + m.ten) + '">' + bt('dong') + '</button></li>';
     });
     if (thangTruoc) html += '</ul>';
-    var danhSach = '<section class="kh-the kh-danh-sach">' + (ds.length ? html +
-        '<p class="kh-tong"><span>' + esc(L.duChi) + ': <b>' + esc(tien(tong)) + '</b></span><span>' + esc(L.viecXong.replace('{n}', xong).replace('{tong}', ds.length)) + '</span></p>' +
-        '<div class="kh-tai"><button type="button" class="nut-phu" id="kh-tai">' + bt('lich') + esc(K.taiVe.nut) + '</button><p>' + esc(K.taiVe.goiY) + '</p></div>'
-      : '<p class="kh-trong">' + esc(L.trong) + '</p>') + '</section>';
+    // Bố cục theo mockup 05: lịch hẹn bên trái, form bên phải; dự chi và tải .ics ở dưới, rồi gợi ý cho dịp sắp tới
+    var danhSach = '<section class="kh-the kh-danh-sach">' + (ds.length ? html : '<p class="kh-trong">' + esc(L.trong) + '</p>') + '</section>';
+    var chan = ds.length ? '<section class="kh-chan"><p class="kh-tong"><span>' + esc(L.duChi) + ': <b>' + esc(tien(tong)) + '</b></span><span>' +
+        esc(L.viecXong.replace('{n}', xong).replace('{tong}', ds.length)) + '</span></p>' +
+        '<div class="kh-tai"><button type="button" class="nut-phu" id="kh-tai">' + bt('lich') + esc(K.taiVe.nut) + '</button><p>' + esc(K.taiVe.goiY) + '</p></div></section>' : '';
 
     var h = homNay();
     var form = '<section class="kh-the kh-form"><h2>' + esc(F.tieuDe) + '</h2><form id="kh-form">' +
@@ -138,8 +139,9 @@
       '<label>' + esc(F.chi) + '<input name="chi" type="number" min="0" step="1000" inputmode="numeric" placeholder="' + esc(F.chiGoiY) + '"></label></div>' +
       '<button type="submit" class="nut-do-lon">' + esc(F.nut) + '</button></form></section>';
 
-    goc.innerHTML = dau + '<div class="dem ke-hoach"><p class="kh-nhan">' + esc(K.nhan) + '</p><p class="mo-dau">' + esc(K.moTa) + '</p>' +
-      goiY + '<div class="kh-luoi">' + danhSach + form + '</div></div>';
+    goc.innerHTML = '<div class="chi-dt">' + dau + '</div><div class="tvt-dem ke-hoach"><p class="tvt-keo rong-only">' + esc(K.nhan) + '</p>' +
+      '<h1 class="tvt-tieu-de">' + esc(K.tieuDe) + '</h1><p class="kh-mo">' + esc(K.moTa) + '</p>' +
+      '<div class="kh-luoi">' + danhSach + form + '</div>' + chan + goiY + '</div>';
 
     // Sự kiện
     goc.querySelectorAll('[data-dip]').forEach(function (n) {

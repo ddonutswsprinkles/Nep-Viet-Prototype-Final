@@ -15,6 +15,8 @@
     loi     : số lần chọn sai trong lượt đang chơi của từng ải
     tui     : túi đồ {id, ten} (chậu nước, sổ chợ, phong bì…)
     doDo    : mã các món đã mua ở Tiệm làng Nếp (bình đào, áo ngũ thân…)
+    dienMao : món đang mặc trong Tủ đồ {mac: ['khan-vang']}; null là chưa lưu lần nào
+    daDoc   : mã các bài đã mở ở Thư viện (để bỏ nhãn "Mới")
 */
 (function () {
   'use strict';
@@ -36,7 +38,9 @@
       sao: {},
       loi: {},
       tui: [],
-      doDo: []
+      doDo: [],
+      dienMao: null,
+      daDoc: []
     };
   }
 
@@ -91,6 +95,8 @@
     tieuXu: function (n) { var t = lay(); if ((t.xu || 0) < n) return false; t.xu -= n; luu(); return true; },
     // Tiệm làng Nếp: mua món id giá gia, trả bằng xu hoặc kim cương (tien: 'xu' | 'kc'). Không đủ thì không trừ, trả về false.
     coDo: function (id) { return (lay().doDo || []).indexOf(id) >= 0; },
+    luuDienMao: function (mac) { var t = lay(); t.dienMao = { mac: mac.slice() }; luu(); },
+    docBai: function (id) { var t = lay(); if (!t.daDoc) t.daDoc = []; if (t.daDoc.indexOf(id) < 0) { t.daDoc.push(id); luu(); } },
     muaDo: function (id, gia, tien) {
       var t = lay(), k = tien === 'kc' ? 'kc' : 'xu';
       if (!t.doDo) t.doDo = [];

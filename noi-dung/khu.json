@@ -137,7 +137,7 @@
     "hoiMoTa": "Hỏi nhanh về phong tục, ngày giờ, lễ cúng của nhà mình. Tính năng đang làm, có ở bản sau."
   },
   "shop": {
-    "_ghiChu": "Tiệm làng Nếp (mockup 03) và trang quà thật (mockup 04). Tên món, giá và chữ lấy từ mockup của nhóm. Mua bằng xu hoặc kim cương kiếm trong game, lưu trên máy (đã chốt 08/12). tien: xu | kc; coSan: true là có sẵn từ đầu. Ảnh đang cắt tạm từ mockup.",
+    "_ghiChu": "Tiệm làng Nếp (mockup 03) và trang quà thật (mockup 04). Tên món, giá và chữ lấy từ mockup của nhóm. Mua bằng xu hoặc kim cương kiếm trong game, lưu trên máy (đã chốt 08/12). tien: xu | kc; coSan: true là có sẵn từ đầu. Ảnh đang cắt tạm từ mockup. o: chỗ mặc trong Tủ đồ (ao, khan, khung), mỗi chỗ một món. lop: ảnh lớp đồ trong suốt khớp khung tranh nhân vật (chờ nhóm vẽ).",
     "trangThai": "cho-duyet",
     "nhan": "Cửa hàng",
     "tieuDe": "Tiệm làng Nếp",
@@ -189,14 +189,16 @@
         "ten": "Áo ngũ thân",
         "gia": 10,
         "tien": "kc",
-        "anh": "anh/shop/ao-ngu-than.webp"
+        "anh": "anh/shop/ao-ngu-than.webp",
+        "o": "ao"
       },
       {
         "id": "khan-vang",
         "tab": "trang-phuc",
         "ten": "Khăn vàng",
         "coSan": true,
-        "anh": "anh/shop/khan-vang.webp"
+        "anh": "anh/shop/khan-vang.webp",
+        "o": "khan"
       },
       {
         "id": "khung-dai-dien",
@@ -204,7 +206,8 @@
         "ten": "Khung đại diện",
         "gia": 60,
         "tien": "xu",
-        "anh": "anh/shop/khung-dai-dien.webp"
+        "anh": "anh/shop/khung-dai-dien.webp",
+        "o": "khung"
       }
     ],
     "tenTien": {
@@ -214,6 +217,7 @@
     "xemThu": "Xem thử",
     "daCo": "Đã có",
     "coSan": "Có sẵn",
+    "conThieu": "Còn thiếu {n} {tien}",
     "mua": "Mua · {gia} {tien}",
     "dong": "Để sau",
     "dongXong": "Đóng",
@@ -241,7 +245,7 @@
     }
   },
   "thuVien": {
-    "_ghiChu": "Thư phòng làng Nếp (mockup 13, 14). Bài xếp theo chương của game (đã chốt 08/12). Tên bài và chữ bài cá chép lấy từ mockup của nhóm; bài nào doan rỗng thì trang đọc hiện dangViet, chờ nhóm gửi chữ. anh: tranh lớn ở trang đọc, anhNho: ô nhỏ ở danh sách (đang cắt tạm từ mockup). the: 9 thẻ Góc vỡ lẽ, nay chỉ dùng trong Sổ Nếp.",
+    "_ghiChu": "Thư phòng làng Nếp (mockup 13, 14). Bài xếp theo chương của game (đã chốt 08/12). Tên bài và chữ bài cá chép lấy từ mockup của nhóm; bài nào doan rỗng thì trang đọc hiện dangViet, chờ nhóm gửi chữ. anh: tranh lớn ở trang đọc, anhNho: ô nhỏ ở danh sách (đang cắt tạm từ mockup). the: 9 thẻ Góc vỡ lẽ, nay chỉ dùng trong Sổ Nếp. ai: số ải liên quan ở Chương 1 (qua ải đó mà chưa mở bài thì cuộn thư hiện \"Mới\"; cuối bài có nút chơi ải).",
     "trangThai": "cho-duyet",
     "nhan": "Thư viện",
     "tieuDe": "Thư phòng làng Nếp",
@@ -254,6 +258,9 @@
     "dangViet": "Bài này nhóm đang viết. Quay lại sau nhé!",
     "nhanDangViet": "Đang viết",
     "tenChuong": "Chương {so} · {ten}",
+    "nhanMoi": "Mới",
+    "choiAi": "Chơi ải liên quan: Ải {so} · {ten}",
+    "chuongSapMo": "Chương {so} sắp mở · Xem bản đồ",
     "chuong": [
       {
         "so": 1,
@@ -297,13 +304,15 @@
             "chu": "Có nhà dùng cá sống rồi đem thả sau lễ. Có nhà chuẩn bị cá giấy. Cùng một tích kể, mỗi gia đình lại giữ một nếp thực hành riêng."
           }
         ],
-        "moTaAnh": "Tranh cá chép vàng đỏ uốn mình giữa sóng nước xanh thẫm."
+        "moTaAnh": "Tranh cá chép vàng đỏ uốn mình giữa sóng nước xanh thẫm.",
+        "ai": 2
       },
       {
         "id": "ngay-gio",
         "ten": "Ngày giỗ trong mỗi gia đình",
         "anhNho": "anh/thu-vien/ngay-gio-nho.webp",
-        "doan": []
+        "doan": [],
+        "ai": 1
       },
       {
         "id": "banh-chung",
@@ -618,9 +627,41 @@
     ]
   },
   "nha": {
-    "tieuDe": "Nhà",
-    "moTa": "Căn phòng của bạn ở làng Nếp. Kiếm xu trong game để mua đồ trang trí, đổi trang phục và danh hiệu.",
-    "trangThai": "Trang trí nhà mở ở bản M4",
-    "cuaHang": "Xem Cửa hàng"
+    "_ghiChu": "Trang Nhà (mockup 21): tab Phòng và Diện mạo (đã chốt 08/12). Tủ đồ dùng tranh nhân vật người chơi (anh/nv/mit.webp); món mặc lấy từ Cửa hàng, tab trang-phuc. Món có lop thì vẽ chồng lên nhân vật. anhKhongDo: tranh nhân vật chưa mặc món có sẵn (chờ nhóm vẽ), để cởi khăn thì hình đổi theo.",
+    "trangThai": "cho-duyet",
+    "nhan": "Nhà",
+    "tab": [
+      {
+        "id": "phong",
+        "ten": "Phòng"
+      },
+      {
+        "id": "dien-mao",
+        "ten": "Diện mạo"
+      }
+    ],
+    "phong": {
+      "tieuDe": "Căn phòng của mình",
+      "moTa": "Căn phòng của bạn ở làng Nếp. Kiếm xu trong game để mua đồ trang trí, đổi trang phục và khung đại diện.",
+      "khoa": "Bày đồ trong phòng sẽ mở ở bản sau",
+      "doDaMua": "Đồ trang trí đã mua",
+      "chuaCo": "Chưa có món nào. Ghé Tiệm làng Nếp xem nhé.",
+      "cuaHang": "Ghé Tiệm làng Nếp"
+    },
+    "dienMao": {
+      "tieuDe": "Tủ đồ của mình",
+      "anh": "anh/nv/mit.webp",
+      "moTaAnh": "Nhân vật của bạn: áo nâu đỏ, khăn vàng, quần sẫm, đeo túi vải.",
+      "tieuDeDs": "Trang phục & giao diện",
+      "macSan": [
+        "khan-vang"
+      ],
+      "dangMac": "Đang mặc",
+      "mac": "Mặc thử",
+      "muaO": "Mua ở Tiệm",
+      "choLop": "Ảnh lớp đồ đang chờ nhóm vẽ, nên nhân vật chưa đổi trang phục. Lựa chọn của bạn vẫn được lưu.",
+      "luu": "Lưu diện mạo",
+      "daLuu": "Đã lưu diện mạo."
+    }
   }
 }
