@@ -137,11 +137,11 @@
     "hoiMoTa": "Hỏi nhanh về phong tục, ngày giờ, lễ cúng của nhà mình. Tính năng đang làm, có ở bản sau."
   },
   "shop": {
-    "_ghiChu": "Tiệm làng Nếp (mockup 03) và trang quà thật (mockup 04). Tên món, giá và chữ lấy từ mockup của nhóm. Mua bằng xu hoặc kim cương kiếm trong game, lưu trên máy (đã chốt 08/12). tien: xu | kc; coSan: true là có sẵn từ đầu. Ảnh đang cắt tạm từ mockup. o: chỗ mặc trong Tủ đồ (ao, khan, khung), mỗi chỗ một món. lop: ảnh lớp đồ trong suốt khớp khung tranh nhân vật (chờ nhóm vẽ).",
+    "_ghiChu": "Tiệm làng Nếp (mockup 03, 04) với 30 món nhóm gửi 08/12 (tranh-goc/cua-hang/Danh-muc.csv): tên, giá demo và nhãn lấy từ file; mô tả món trang trí và bộ sưu tập lấy từ tin nhắn của chủ dự án (câu ke của bộ Hẹn nhau hội làng, Theo ông đi hội đền Trần, Một sớm ra chợ do Claude rút gọn từ ghi chú thiết kế, chờ duyệt). Giữ khăn vàng, khung đại diện ở mục Giao diện. tien: xu | kc; coSan: có sẵn từ đầu; o: chỗ mặc trong Tủ đồ; bo: bộ sưu tập.",
     "trangThai": "cho-duyet",
     "nhan": "Cửa hàng",
     "tieuDe": "Tiệm làng Nếp",
-    "anh": "anh/shop/tiem.webp",
+    "anh": "anh/shop/banner-quat.webp",
     "bannerQua": {
       "nhan": "Bộ sưu tập vật phẩm thật",
       "ten": "Cờ hội đền Trần",
@@ -160,54 +160,369 @@
     ],
     "do": [
       {
-        "id": "binh-dao",
+        "id": "binh-voi-men-ran",
+        "ma": "SHOP-01",
         "tab": "trang-tri",
-        "ten": "Bình đào",
+        "ten": "Bình vôi men rạn",
+        "tenDu": "Bình vôi men rạn",
+        "nhan": "Thường",
+        "moTa": "Bình nhỏ màu ngà, quai cong, miệng tròn bên hông. Đặt lên bàn nước là góc nhà có ngay nét xưa.",
         "gia": 120,
         "tien": "xu",
-        "anh": "anh/shop/binh-dao.webp"
+        "anh": "anh/shop/binh-voi-men-ran.webp"
       },
       {
-        "id": "tranh-ca-doi",
+        "id": "goi-tua-may",
+        "ma": "SHOP-02",
         "tab": "trang-tri",
-        "ten": "Tranh cá đôi",
-        "gia": 90,
+        "ten": "Gối tựa mây",
+        "tenDu": "Gối tựa mây của bà",
+        "nhan": "Thường",
+        "moTa": "Gối mây đan dáng thấp, hai đầu sẫm màu. Có thể đặt trên sập gỗ hoặc chiếu cói.",
+        "gia": 140,
         "tien": "xu",
-        "anh": "anh/shop/tranh-ca-doi.webp"
+        "anh": "anh/shop/goi-tua-may.webp"
       },
       {
-        "id": "den-lua",
+        "id": "khuon-ca-chep",
+        "ma": "SHOP-03",
         "tab": "trang-tri",
-        "ten": "Đèn lụa",
+        "ten": "Khuôn cá chép",
+        "tenDu": "Khuôn bánh Trung thu cá chép",
+        "nhan": "Trung thu",
+        "moTa": "Miếng gỗ nâu có lòng khuôn khắc hình cá. Bấm vào, chiếc bánh hiện ra cạnh khuôn một lát.",
+        "gia": 240,
+        "tien": "xu",
+        "anh": "anh/shop/khuon-ca-chep.webp"
+      },
+      {
+        "id": "hop-trau-kham-oc",
+        "ma": "SHOP-04",
+        "tab": "trang-tri",
+        "ten": "Hộp trầu khảm ốc",
+        "tenDu": "Hộp trầu khảm ốc",
+        "nhan": "Hiếm",
+        "moTa": "Hộp gỗ sẫm cỡ lòng bàn tay. Mở nắp thì phần khảm ánh lên và lộ những miếng trầu têm bên trong.",
+        "gia": 380,
+        "tien": "xu",
+        "anh": "anh/shop/hop-trau-kham-oc.webp"
+      },
+      {
+        "id": "manh-hat-go",
+        "ma": "SHOP-05",
+        "tab": "trang-tri",
+        "ten": "Mành hạt gỗ",
+        "tenDu": "Mành hạt gỗ đầu hiên",
+        "nhan": "Thường",
+        "moTa": "Treo vào khung cửa. Các chuỗi hạt đung đưa khi nhân vật bước qua, nên mỗi lần về nhà đều nhìn thấy.",
+        "gia": 180,
+        "tien": "xu",
+        "anh": "anh/shop/manh-hat-go.webp"
+      },
+      {
+        "id": "con-roi-chu-teu",
+        "ma": "SHOP-06",
+        "tab": "trang-tri",
+        "ten": "Con rối chú Tễu",
+        "tenDu": "Con rối nước chú Tễu",
+        "nhan": "Hiếm",
+        "moTa": "Con rối gỗ sơn màu, bụng tròn, miệng cười, đặt trên đế nhỏ. Chạm vào thì chú cúi chào.",
+        "gia": 320,
+        "tien": "xu",
+        "anh": "anh/shop/con-roi-chu-teu.webp"
+      },
+      {
+        "id": "khay-mut-son-son",
+        "ma": "SHOP-07",
+        "tab": "trang-tri",
+        "ten": "Khay mứt sơn son",
+        "tenDu": "Khay mứt sơn son",
+        "nhan": "Tết",
+        "moTa": "Khay tròn chia múi, giữa đặt mứt sen, xung quanh là mứt gừng và dừa. Hợp đặt lên bàn trà dịp đầu xuân.",
+        "gia": 260,
+        "tien": "xu",
+        "anh": "anh/shop/khay-mut-son-son.webp"
+      },
+      {
+        "id": "den-keo-quan",
+        "ma": "SHOP-08",
+        "tab": "trang-tri",
+        "ten": "Đèn kéo quân",
+        "tenDu": "Đèn kéo quân “Đám rước”",
+        "nhan": "Trung thu",
+        "moTa": "Ban ngày thấy khung tre và giấy màu. Khi Nhà chuyển sang buổi tối, bóng người ngựa chạy quanh chụp đèn.",
+        "gia": 420,
+        "tien": "xu",
+        "anh": "anh/shop/den-keo-quan.webp"
+      },
+      {
+        "id": "van-khac-dong-ho",
+        "ma": "SHOP-09",
+        "tab": "trang-tri",
+        "ten": "Ván khắc Đông Hồ",
+        "tenDu": "Ván khắc Đông Hồ và bản in đầu tiên",
+        "nhan": "Bản hợp tác",
+        "moTa": "Treo thành một cặp để nhìn thấy nét khắc ngược trên gỗ và hình xuôi trên giấy. Nghề in tranh Đông Hồ thực sự dùng các ván gỗ khắc.",
+        "nguon": {
+          "ten": "UNESCO: Craft of making Đông Hồ folk woodblock printings",
+          "url": "https://ich.unesco.org/en/USL/art-of-dong-ho-folk-woodblock-printing-01737"
+        },
+        "gia": 560,
+        "tien": "xu",
+        "anh": "anh/shop/van-khac-dong-ho.webp"
+      },
+      {
+        "id": "dieu-sao-gac-mai",
+        "ma": "SHOP-10",
+        "tab": "trang-tri",
+        "ten": "Diều sáo gác mái",
+        "tenDu": "Diều sáo gác mái",
+        "nhan": "Hội làng",
+        "moTa": "Chiếc diều tre gắn bộ sáo, treo ngang dưới xà nhà. Bấm nghe một đoạn sáo ngắn, rồi căn nhà trở lại yên tĩnh.",
+        "gia": 360,
+        "tien": "xu",
+        "anh": "anh/shop/dieu-sao-gac-mai.webp"
+      },
+      {
+        "id": "ao-tay-dai-mau-nga",
+        "ma": "SHOP-11",
+        "tab": "trang-phuc",
+        "bo": "dang-la-thang-long",
+        "ten": "Áo tay dài màu ngà",
+        "o": "ao",
+        "gia": 260,
+        "tien": "xu",
+        "anh": "anh/shop/ao-tay-dai-mau-nga.webp"
+      },
+      {
+        "id": "quan-lua-nau-non",
+        "ma": "SHOP-12",
+        "tab": "trang-phuc",
+        "bo": "dang-la-thang-long",
+        "ten": "Quần lụa nâu non",
+        "o": "quan",
+        "gia": 120,
+        "tien": "xu",
+        "anh": "anh/shop/quan-lua-nau-non.webp"
+      },
+      {
+        "id": "dai-det-la-de",
+        "ma": "SHOP-13",
+        "tab": "trang-phuc",
+        "bo": "dang-la-thang-long",
+        "ten": "Đai dệt lá đề",
+        "o": "dai",
+        "gia": 150,
+        "tien": "xu",
+        "anh": "anh/shop/dai-det-la-de.webp"
+      },
+      {
+        "id": "tram-dong-la-de",
+        "ma": "SHOP-14",
+        "tab": "trang-phuc",
+        "bo": "dang-la-thang-long",
+        "ten": "Trâm đồng lá đề",
+        "o": "dau",
+        "gia": 400,
+        "tien": "xu",
+        "anh": "anh/shop/tram-dong-la-de.webp"
+      },
+      {
+        "id": "ao-giao-linh-do-tram",
+        "ma": "SHOP-15",
+        "tab": "trang-phuc",
+        "bo": "gam-xua-kinh-ky",
+        "ten": "Áo giao lĩnh đỏ trầm",
+        "o": "ao",
+        "gia": 300,
+        "tien": "xu",
+        "anh": "anh/shop/ao-giao-linh-do-tram.webp"
+      },
+      {
+        "id": "vay-quay-mau-muc",
+        "ma": "SHOP-16",
+        "tab": "trang-phuc",
+        "bo": "gam-xua-kinh-ky",
+        "ten": "Váy quây màu mực",
+        "o": "quan",
+        "gia": 150,
+        "tien": "xu",
+        "anh": "anh/shop/vay-quay-mau-muc.webp"
+      },
+      {
+        "id": "ao-khoac-ho-phach",
+        "ma": "SHOP-17",
+        "tab": "trang-phuc",
+        "bo": "gam-xua-kinh-ky",
+        "ten": "Áo khoác hổ phách",
+        "o": "khoac",
+        "gia": 280,
+        "tien": "xu",
+        "anh": "anh/shop/ao-khoac-ho-phach.webp"
+      },
+      {
+        "id": "van-kien-theu-may",
+        "ma": "SHOP-18",
+        "tab": "trang-phuc",
+        "bo": "gam-xua-kinh-ky",
+        "ten": "Vân kiên thêu mây",
+        "o": "vai",
+        "gia": 480,
+        "tien": "xu",
+        "anh": "anh/shop/van-kien-theu-may.webp"
+      },
+      {
+        "id": "ao-ba-ba-tim-sim",
+        "ma": "SHOP-19",
+        "tab": "trang-phuc",
+        "bo": "mot-som-ra-cho",
+        "ten": "Áo bà ba tím sim",
+        "o": "ao",
+        "gia": 180,
+        "tien": "xu",
+        "anh": "anh/shop/ao-ba-ba-tim-sim.webp"
+      },
+      {
+        "id": "quan-den-ong-rong",
+        "ma": "SHOP-20",
+        "tab": "trang-phuc",
+        "bo": "mot-som-ra-cho",
+        "ten": "Quần đen ống rộng",
+        "o": "quan",
+        "gia": 100,
+        "tien": "xu",
+        "anh": "anh/shop/quan-den-ong-rong.webp"
+      },
+      {
+        "id": "khan-ran-o-nho",
+        "ma": "SHOP-21",
+        "tab": "trang-phuc",
+        "bo": "mot-som-ra-cho",
+        "ten": "Khăn rằn ô nhỏ",
+        "o": "khan",
         "gia": 80,
         "tien": "xu",
-        "anh": "anh/shop/den-lua.webp"
+        "anh": "anh/shop/khan-ran-o-nho.webp"
       },
       {
-        "id": "ao-ngu-than",
+        "id": "gio-dem-bang",
+        "ma": "SHOP-22",
         "tab": "trang-phuc",
-        "ten": "Áo ngũ thân",
-        "gia": 10,
-        "tien": "kc",
-        "anh": "anh/shop/ao-ngu-than.webp",
-        "o": "ao"
+        "bo": "mot-som-ra-cho",
+        "ten": "Giỏ đệm bàng",
+        "o": "cam",
+        "gia": 120,
+        "tien": "xu",
+        "anh": "anh/shop/gio-dem-bang.webp"
+      },
+      {
+        "id": "ao-tu-than-nau",
+        "ma": "SHOP-23",
+        "tab": "trang-phuc",
+        "bo": "hen-nhau-hoi-lang",
+        "ten": "Áo tứ thân nâu",
+        "o": "ao",
+        "gia": 240,
+        "tien": "xu",
+        "anh": "anh/shop/ao-tu-than-nau.webp"
+      },
+      {
+        "id": "vay-linh-den",
+        "ma": "SHOP-24",
+        "tab": "trang-phuc",
+        "bo": "hen-nhau-hoi-lang",
+        "ten": "Váy lĩnh đen",
+        "o": "quan",
+        "gia": 150,
+        "tien": "xu",
+        "anh": "anh/shop/vay-linh-den.webp"
+      },
+      {
+        "id": "dai-lung-xanh-ma",
+        "ma": "SHOP-25",
+        "tab": "trang-phuc",
+        "bo": "hen-nhau-hoi-lang",
+        "ten": "Dải lưng xanh mạ",
+        "o": "dai",
+        "gia": 100,
+        "tien": "xu",
+        "anh": "anh/shop/dai-lung-xanh-ma.webp"
+      },
+      {
+        "id": "non-quai-thao",
+        "ma": "SHOP-26",
+        "tab": "trang-phuc",
+        "bo": "hen-nhau-hoi-lang",
+        "ten": "Nón quai thao",
+        "o": "dau",
+        "gia": 280,
+        "tien": "xu",
+        "anh": "anh/shop/non-quai-thao.webp"
+      },
+      {
+        "id": "ao-dai-nam-mau-cham",
+        "ma": "SHOP-27",
+        "tab": "trang-phuc",
+        "bo": "theo-ong-di-hoi-den-tran",
+        "ten": "Áo dài nam màu chàm",
+        "o": "ao",
+        "gia": 260,
+        "tien": "xu",
+        "anh": "anh/shop/ao-dai-nam-mau-cham.webp"
+      },
+      {
+        "id": "quan-trang-nga",
+        "ma": "SHOP-28",
+        "tab": "trang-phuc",
+        "bo": "theo-ong-di-hoi-den-tran",
+        "ten": "Quần trắng ngà",
+        "o": "quan",
+        "gia": 100,
+        "tien": "xu",
+        "anh": "anh/shop/quan-trang-nga.webp"
+      },
+      {
+        "id": "khan-xep-mau-muc",
+        "ma": "SHOP-29",
+        "tab": "trang-phuc",
+        "bo": "theo-ong-di-hoi-den-tran",
+        "ten": "Khăn xếp màu mực",
+        "o": "dau",
+        "gia": 140,
+        "tien": "xu",
+        "anh": "anh/shop/khan-xep-mau-muc.webp"
+      },
+      {
+        "id": "quat-giay-do-mai-den",
+        "ma": "SHOP-30",
+        "tab": "trang-phuc",
+        "bo": "theo-ong-di-hoi-den-tran",
+        "ten": "Quạt giấy dó mái đền",
+        "o": "cam",
+        "gia": 320,
+        "tien": "xu",
+        "anh": "anh/shop/quat-giay-do-mai-den.webp"
       },
       {
         "id": "khan-vang",
         "tab": "trang-phuc",
+        "bo": "giao-dien",
         "ten": "Khăn vàng",
+        "o": "khan",
         "coSan": true,
         "anh": "anh/shop/khan-vang.webp",
-        "o": "khan"
+        "moTa": "Chiếc khăn vàng Mít quàng từ ngày về làng."
       },
       {
         "id": "khung-dai-dien",
         "tab": "trang-phuc",
+        "bo": "giao-dien",
         "ten": "Khung đại diện",
+        "o": "khung",
         "gia": 60,
         "tien": "xu",
         "anh": "anh/shop/khung-dai-dien.webp",
-        "o": "khung"
+        "moTa": "Khung gỗ tròn có bông lúa, bọc quanh ảnh đại diện của bạn ở bìa Sổ Nếp."
       }
     ],
     "tenTien": {
@@ -242,7 +557,71 @@
       "datTruoc": "Đây là mẫu đề xuất cho đợt hợp tác theo sự kiện, chưa bán thật. Nút đặt trước sẽ có ở bản sau (mốc M7).",
       "dong": "Đã hiểu",
       "_ghiChuTieuDe": "\\n trong tieuDe là chỗ xuống dòng."
-    }
+    },
+    "ke": "anh/shop/ke-go.webp",
+    "boSuuTap": [
+      {
+        "id": "dang-la-thang-long",
+        "ten": "Dáng lá Thăng Long",
+        "phu": "Lấy cảm hứng mỹ thuật thời Lý",
+        "look": "anh/shop/bo/dang-la-thang-long.webp",
+        "noiBat": "tram-dong-la-de",
+        "ke": "Trâm lá đề: nhìn gần mới thấy con phượng nằm gọn trong hình lá. Vật mẫu cho họa tiết là lá đề trang trí kiến trúc thời Lý ở Hoàng thành Thăng Long. Dáng trâm và bộ áo là thiết kế cách điệu cho game.",
+        "nguon": {
+          "ten": "Di sản văn hóa: Lá đề trang trí chim Phượng đất nung thời Lý",
+          "url": "https://dsvh.gov.vn/la-de-trang-tri-chim-phuong-dat-nung-thoi-ly-hoang-thanh-thang-long-22206"
+        }
+      },
+      {
+        "id": "gam-xua-kinh-ky",
+        "ten": "Gấm xưa Kinh Kỳ",
+        "phu": "Hậu Lê, giai đoạn Lê Trung hưng",
+        "look": "anh/shop/bo/gam-xua-kinh-ky.webp",
+        "noiBat": "van-kien-theu-may",
+        "ke": "Vân kiên: chỉ cần thay lớp choàng vai là chiếc áo trơn đã thành bộ lễ. Chi tiết này có tư liệu đối chiếu từ tượng Hoàng hậu Trịnh Thị Ngọc Trúc. Màu và cách phối các món là phương án của Nếp Việt.",
+        "nguon": {
+          "ten": "Tạp chí Di sản văn hóa: Trang phục hoàng hậu, phi tần trên nhóm tượng cổ chùa Mật Sơn",
+          "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2047/4708_Trang%20phuc%20hoang%20hau%20phi%20tan%20tren%20nhom%20tuong%20co%20chua%20Mat%20Son.pdf#page=5"
+        }
+      },
+      {
+        "id": "mot-som-ra-cho",
+        "ten": "Một sớm ra chợ",
+        "phu": "Miền Tây sau 1975",
+        "look": "anh/shop/bo/mot-som-ra-cho.webp",
+        "noiBat": "gio-dem-bang",
+        "ke": "Giỏ đi chợ: đi với áo bà ba hay bộ đồ thường ngày của Mít đều hợp. Áo bà ba và khăn rằn là điểm tựa văn hóa Nam Bộ cho bộ sưu tập này.",
+        "nguon": {
+          "ten": "Áo bà ba, khăn rằn, nón lá: Bộ ba bất ly thân của người phụ nữ Nam Bộ",
+          "url": "https://scov.gov.vn/ban-sac-van-hoa/ao-ba-ba-khan-ran-non-la-bo-ba-bat-ly-than-cua-nguoi-phu-nu-nam-bo.html"
+        }
+      },
+      {
+        "id": "hen-nhau-hoi-lang",
+        "ten": "Hẹn nhau hội làng",
+        "phu": "Kinh Bắc",
+        "look": "anh/shop/bo/hen-nhau-hoi-lang.webp",
+        "noiBat": "non-quai-thao",
+        "ke": "Nón quai thao: dải quai dài rủ hai bên, đội lên là thành bộ đi hội Kinh Bắc."
+      },
+      {
+        "id": "theo-ong-di-hoi-den-tran",
+        "ten": "Theo ông đi hội đền Trần",
+        "phu": "Bộ sự kiện của Nếp Việt",
+        "look": "anh/shop/bo/theo-ong-di-hoi-den-tran.webp",
+        "noiBat": "quat-giay-do-mai-den",
+        "ke": "Quạt mái đền: mở ra mới thấy hết bức tranh. Bộ này kể chuyện một người đi hội hôm nay, nên dùng được ngay cho sự kiện Đi lễ đền Trần."
+      }
+    ],
+    "giaoDien": {
+      "id": "giao-dien",
+      "ten": "Giao diện",
+      "phu": "Đồ có sẵn và khung ảnh đại diện"
+    },
+    "nhanNoiBat": "Đáng sưu tầm",
+    "matTronBo": "Ảnh mặc trọn bộ",
+    "nguonTk": "Nguồn tham khảo",
+    "khiDatVaoNha": "Khi đặt vào Nhà"
   },
   "thuVien": {
     "_ghiChu": "Thư phòng làng Nếp (mockup 13, 14). Bài xếp theo chương của game (đã chốt 08/12). Tên bài và chữ bài cá chép lấy từ mockup của nhóm; bài nào doan rỗng thì trang đọc hiện dangViet, chờ nhóm gửi chữ. anh: tranh lớn ở trang đọc, anhNho: ô nhỏ ở danh sách (đang cắt tạm từ mockup). the: 9 thẻ Góc vỡ lẽ, nay chỉ dùng trong Sổ Nếp. ai: số ải liên quan ở Chương 1 (qua ải đó mà chưa mở bài thì cuộn thư hiện \"Mới\"; cuối bài có nút chơi ải).",
@@ -659,9 +1038,13 @@
       "dangMac": "Đang mặc",
       "mac": "Mặc thử",
       "muaO": "Mua ở Tiệm",
-      "choLop": "Ảnh lớp đồ đang chờ nhóm vẽ, nên nhân vật chưa đổi trang phục. Lựa chọn của bạn vẫn được lưu.",
+      "choLop": "Mặc đủ 4 món của một bộ thì nhân vật hiện ảnh mặc trọn bộ. Ảnh từng món riêng lẻ đang chờ nhóm vẽ.",
       "luu": "Lưu diện mạo",
-      "daLuu": "Đã lưu diện mạo."
+      "daLuu": "Đã lưu diện mạo.",
+      "chuaCoDo": "Bạn chưa có món nào để mặc. Ghé Tiệm làng Nếp sưu tầm 5 bộ trang phục nhé.",
+      "bo": "{ten}: {co}/4 món",
+      "macCaBo": "Mặc cả bộ",
+      "_ghiChuMac": "Tủ đồ chỉ hiện món đã có. Mặc đủ 4 món của một bộ (shop.boSuuTap) thì hình nhân vật đổi sang ảnh look của bộ đó."
     }
   }
 }

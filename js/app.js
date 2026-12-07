@@ -273,12 +273,15 @@
   function capNhatKeHoach() {
     if (!window.KeHoach || !KH_KE) return;
     var T = KH_KE.trangChu, k = KeHoach.theTrangChu();
+    var nutThem = k.them ? '<button type="button" class="kh-them-nhanh" data-them-nhanh="' + esc(k.them.dip) + '"' + (k.them.con > 0 ? '' : ' disabled') + '>' +
+      (k.them.con > 0 ? '+ ' : '') + esc(k.them.chu) + '</button>' : '';
     var o = $('tc-ke-hoach');
-    if (o) o.innerHTML = '<h3>' + esc(T.tieuDe) + '</h3><p>' + k.dong + '</p>' +
-      '<div class="pi-chan"><span></span><a href="#ke-hoach">' + esc(k.nut) + bt('mui-ten') + '</a></div>';
+    if (o) o.innerHTML = '<h3>' + esc(T.tieuDe) + '</h3>' + (k.dem ? '<p class="kh-dem">' + k.dem + '</p>' : '') + (k.dong ? '<p>' + k.dong + '</p>' : '') +
+      nutThem + '<div class="pi-chan"><span></span><a href="#ke-hoach">' + esc(k.nut) + bt('mui-ten') + '</a></div>';
     var r = $('tr-ke-hoach');
     if (r) r.innerHTML = '<p class="trk-nhan">' + esc(T.nhan) + '</p><h2 class="trk-ten">' + esc(T.tieuDe) + '</h2>' +
-      '<p class="trk-dong">' + k.dong + '</p><a class="trk-nut" href="#ke-hoach">' + esc(k.nut) + '</a>';
+      (k.dem ? '<p class="trk-dong kh-dem">' + k.dem + '</p>' : '') + (k.dong ? '<p class="trk-dong">' + k.dong + '</p>' : '') +
+      '<div class="trk-hang">' + nutThem + '<a class="trk-nut" href="#ke-hoach">' + esc(k.nut) + '</a></div>';
   }
 
   // ---------- Khám phá: bản đồ vòng năm và đường ải (kham-pha.js) ----------
@@ -287,34 +290,63 @@
   // ---------- Lịch ----------
   function veLich() { if (window.LichAm) LichAm.ve($('v-lich'), KH.lich); }   // lich.js: lịch xé từng tháng
 
-  // ---------- Cửa hàng: Tiệm làng Nếp (mockup 03) và trang quà thật #shop/qua-that (mockup 04) ----------
+  // ---------- Cửa hàng: Tiệm làng Nếp (mockup 03, 30 món nhóm gửi 08/12) và trang quà thật #shop/qua-that (mockup 04) ----------
+  // Tab Trang trí nhà: món bày trên kệ gỗ. Tab Trang phục: 5 bộ sưu tập (ảnh mặc trọn bộ + 4 món) và mục Giao diện.
   var tabTiem = null;
+  var rongMQ = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
+  if (rongMQ && rongMQ.addEventListener) rongMQ.addEventListener('change', function () { if (KH && !$('v-shop').hidden && !/qua-that/.test(location.hash)) veShop(); });
   function laCo(d) { return d.coSan || TrangThai.coDo(d.id); }
   function conThieu(S, d, n) { return S.conThieu.replace('{n}', n).replace('{tien}', S.tenTien[d.tien]); }
   function chuCo(S, d) { return d.coSan && !TrangThai.coDo(d.id) ? S.coSan : S.daCo; }
+  function giaMon(S, d, t) {
+    var co = laCo(d), thieu = co ? 0 : d.gia - (t[d.tien] || 0);
+    return '<p class="sp-meta">' + (co ? '<span class="sp-co">' + esc(chuCo(S, d)) + '</span>' : '<span>' + d.gia + ' ' + esc(S.tenTien[d.tien]) + '</span>') +
+      '<span aria-hidden="true">·</span><button type="button" class="sp-xem" data-sp="' + esc(d.id) + '">' + esc(S.xemThu) + '</button></p>' +
+      (thieu > 0 ? '<p class="sp-thieu">' + esc(conThieu(S, d, thieu)) + '</p>' : '');
+  }
+  function theMon(S, d, t, noiBat) {
+    return '<article class="sp-o"><button type="button" class="sp-hinh" data-sp="' + esc(d.id) + '" aria-label="' + esc(S.xemThu + ': ' + d.ten) + '">' +
+      '<img src="' + esc(d.anh) + '" alt="" loading="lazy">' + (noiBat ? '<span class="sp-noi-bat">★ ' + esc(S.nhanNoiBat) + '</span>' : '') + '</button>' +
+      '<h3>' + esc(d.ten) + '</h3>' + giaMon(S, d, t) + '</article>';
+  }
+  function veKe(S, t) {
+    var ds = S.do.filter(function (d) { return d.tab === 'trang-tri'; }), moiKe = rongMQ && rongMQ.matches ? 5 : 2, html = '';
+    for (var i = 0; i < ds.length; i += moiKe) {
+      var hang = ds.slice(i, i + moiKe);
+      html += '<div class="ke"><div class="ke-tang" style="background-image:url(' + esc(S.ke) + ');--so:' + moiKe + '">' + hang.map(function (d) {
+        return '<button type="button" class="ke-mon" data-sp="' + esc(d.id) + '" aria-label="' + esc(S.xemThu + ': ' + d.ten) + '"><img src="' + esc(d.anh) + '" alt="" loading="lazy">' +
+          (d.nhan && d.nhan !== 'Thường' ? '<span class="ke-nhan">' + esc(d.nhan) + '</span>' : '') + '</button>';
+      }).join('') + '</div><div class="ke-chu" style="--so:' + moiKe + '">' + hang.map(function (d) {
+        return '<div><h3>' + esc(d.ten) + '</h3>' + giaMon(S, d, t) + '</div>';
+      }).join('') + '</div></div>';
+    }
+    return '<div class="ke-ds">' + html + '</div>';
+  }
+  function veBoSuuTap(S, t) {
+    var mon = function (bo) { return S.do.filter(function (d) { return d.bo === bo; }); };
+    return S.boSuuTap.map(function (b) {
+      return '<section class="bst" aria-label="' + esc(b.ten) + '"><div class="bst-dau"><h2>' + esc(b.ten) + '</h2><p>' + esc(b.phu) + '</p></div>' +
+        '<div class="bst-than"><figure class="bst-look"><img src="' + esc(b.look) + '" alt="' + esc(S.matTronBo + ': ' + b.ten) + '" loading="lazy"><figcaption>' + esc(S.matTronBo) + '</figcaption></figure>' +
+        '<div class="bst-mon">' + mon(b.id).map(function (d) { return theMon(S, d, t, d.id === b.noiBat); }).join('') + '</div></div>' +
+        '<p class="bst-ke">' + esc(b.ke) + (b.nguon ? ' <a href="' + esc(b.nguon.url) + '" target="_blank" rel="noopener">' + esc(S.nguonTk) + '</a>' : '') + '</p></section>';
+    }).join('') +
+    '<section class="bst bst-gd"><div class="bst-dau"><h2>' + esc(S.giaoDien.ten) + '</h2><p>' + esc(S.giaoDien.phu) + '</p></div>' +
+      '<div class="bst-mon">' + mon('giao-dien').map(function (d) { return theMon(S, d, t); }).join('') + '</div></section>';
+  }
   function veShop(phu) {
     var S = KH.shop, el = $('v-shop');
     if (phu === 'qua-that') { veQuaThat(S, el); return; }
     if (!tabTiem) tabTiem = S.tab[0].id;
-    var B = S.bannerQua;
-    var t = TrangThai.lay();
-    var luoi = S.do.filter(function (d) { return d.tab === tabTiem; }).map(function (d) {
-      var gia = laCo(d) ? '<span class="sp-co">' + esc(chuCo(S, d)) + '</span>' : '<span>' + d.gia + ' ' + esc(S.tenTien[d.tien]) + '</span>';
-      var thieu = laCo(d) ? 0 : d.gia - (t[d.tien] || 0);
-      return '<article class="sp-o"><button type="button" class="sp-hinh" data-sp="' + esc(d.id) + '" aria-label="' + esc(S.xemThu + ': ' + d.ten) + '">' +
-        '<img src="' + esc(d.anh) + '" alt="" loading="lazy"></button><h3>' + esc(d.ten) + '</h3>' +
-        '<p class="sp-meta">' + gia + '<span aria-hidden="true">·</span><button type="button" class="sp-xem" data-sp="' + esc(d.id) + '">' + esc(S.xemThu) + '</button></p>' +
-        (thieu > 0 ? '<p class="sp-thieu">' + esc(conThieu(S, d, thieu)) + '</p>' : '') + '</article>';
-    }).join('');
+    var B = S.bannerQua, t = TrangThai.lay();
     el.innerHTML = '<div class="chi-dt">' + dauKhu(S.nhan) + '</div>' +
       '<section class="tiem-bang" aria-label="' + esc(B.nhan) + '"><img class="tiem-anh" src="' + esc(S.anh) + '" alt="">' +
         '<div class="tiem-qua"><p class="tvt-keo">' + esc(B.nhan) + '</p><h2>' + esc(B.ten) + '</h2><p>' + esc(B.moTa) + '</p>' +
         '<a class="nut-kem" href="#shop/qua-that">' + esc(B.nut) + '</a></div></section>' +
       '<div class="tvt-dem"><div class="tiem-dau"><h1 class="tvt-tieu-de">' + esc(S.tieuDe) + '</h1>' +
-        '<div class="tiem-vi" aria-label="Ví của bạn">' + KhamPha.oTien(TrangThai.lay()) + '</div></div>' +
+        '<div class="tiem-vi" aria-label="Ví của bạn">' + KhamPha.oTien(t) + '</div></div>' +
       '<div class="tiem-tab" role="tablist">' + S.tab.map(function (b) {
         return '<button type="button" role="tab" class="tiem-tab-nut" data-tab="' + esc(b.id) + '" aria-selected="' + (b.id === tabTiem) + '">' + esc(b.ten) + '</button>';
-      }).join('') + '</div><div class="tiem-luoi" role="tabpanel">' + luoi + '</div></div>';
+      }).join('') + '</div><div class="tiem-noi" role="tabpanel">' + (tabTiem === 'trang-tri' ? veKe(S, t) : veBoSuuTap(S, t)) + '</div></div>';
   }
   function veQuaThat(S, el) {
     var Q = S.quaThat;
@@ -334,7 +366,12 @@
     var nut = laCo(d) ? '<button type="button" class="nut-phu" disabled>' + esc(chuCo(S, d)) + '</button>' :
       '<button type="button" class="nut-phu nut-dam sp-mua" data-dau>' + esc(S.mua.replace('{gia}', d.gia).replace('{tien}', S.tenTien[d.tien])) + '</button>';
     var thieu = laCo(d) ? 0 : d.gia - (TrangThai.lay()[d.tien] || 0);
-    var hop = moHop('<div class="sp-lon"><img src="' + esc(d.anh) + '" alt=""></div><h2>' + esc(d.ten) + '</h2>' +
+    var bo = d.bo && S.boSuuTap.filter(function (b) { return b.id === d.bo; })[0];
+    var moTa = d.moTa ? (d.tab === 'trang-tri' ? '<b>' + esc(S.khiDatVaoNha) + ':</b> ' : '') + esc(d.moTa) : bo ? esc(bo.ten + ' · ' + bo.phu) + (bo.noiBat === d.id ? '. ' + esc(bo.ke) : '') : '';
+    var nguon = d.nguon || (bo && bo.noiBat === d.id && bo.nguon);
+    var hop = moHop('<div class="sp-lon"><img src="' + esc(d.anh) + '" alt=""></div><h2>' + esc(d.tenDu || d.ten) + '</h2>' +
+      (d.nhan && d.nhan !== 'Thường' ? '<p class="sp-nhan-lon">' + esc(d.nhan) + '</p>' : '') +
+      (moTa ? '<p class="sp-mo">' + moTa + (nguon ? ' <a href="' + esc(nguon.url) + '" target="_blank" rel="noopener">' + esc(S.nguonTk) + '</a>' : '') + '</p>' : '') +
       '<p class="sp-tb" aria-live="polite">' + (thieu > 0 ? esc(conThieu(S, d, thieu)) : '') + '</p><div class="hang-nut"><button type="button" class="nut-phu" data-dong>' + esc(S.dong) + '</button>' + nut + '</div>', 'hop-sp', d.ten);
     var mua = hop.querySelector('.sp-mua');
     if (mua) mua.addEventListener('click', function () {
@@ -445,28 +482,38 @@
         '<a class="nut-xanh" href="#shop">' + esc(P.cuaHang) + '</a></div>';
       return;
     }
-    var D = N.dienMao, ds = S.do.filter(function (d) { return d.tab === 'trang-phuc'; });
+    // Tủ đồ: chỉ hiện món đã có, gom theo bộ. Mặc đủ 4 món của một bộ thì nhân vật hiện ảnh mặc trọn bộ của bộ đó.
+    var D = N.dienMao, ds = S.do.filter(function (d) { return d.tab === 'trang-phuc' && laCo(d); });
     if (!giu || !macTam) macTam = (t.dienMao && t.dienMao.mac ? t.dienMao.mac : D.macSan).filter(function (id) {
-      return ds.some(function (d) { return d.id === id && laCo(d); });
+      return ds.some(function (d) { return d.id === id; });
     });
-    // Tranh nhân vật đã vẽ sẵn món có sẵn (khăn vàng). Chưa có ảnh lớp thì nhân vật chưa đổi theo lựa chọn: ghi rõ cho người chơi.
-    var chuaLop = ds.some(function (d) {
+    var mac = function (id) { return macTam.indexOf(id) >= 0; };
+    var monBo = function (bo) { return S.do.filter(function (d) { return d.bo === bo; }); };
+    var boDu = S.boSuuTap.filter(function (b) { return monBo(b.id).every(function (d) { return mac(d.id); }); })[0];
+    var coiSan = D.macSan.some(function (id) { return !mac(id); });
+    var nen = boDu ? boDu.look : coiSan && D.anhKhongDo ? D.anhKhongDo : D.anh;
+    var chuaHien = !boDu && ds.some(function (d) {
       if (d.o === 'khung') return false;
-      var mac = macTam.indexOf(d.id) >= 0, san = D.macSan.indexOf(d.id) >= 0;
-      return (mac && !san && !d.lop) || (!mac && san && !D.anhKhongDo);
+      var san = D.macSan.indexOf(d.id) >= 0;
+      return (mac(d.id) && !san && !d.lop) || (!mac(d.id) && san && !D.anhKhongDo);
     });
-    var lop = ds.filter(function (d) { return macTam.indexOf(d.id) >= 0 && d.lop; }).map(function (d) {
-      return '<img class="td-lop" src="' + esc(d.lop) + '" alt="">';
+    var lop = boDu ? '' : ds.filter(function (d) { return mac(d.id) && d.lop; }).map(function (d) { return '<img class="td-lop" src="' + esc(d.lop) + '" alt="">'; }).join('');
+    var dong = function (d) {
+      return '<li><span class="td-o"><img src="' + esc(d.anh) + '" alt=""></span><div><b>' + esc(d.ten) + '</b>' +
+        '<button type="button" class="td-mac" data-mac="' + esc(d.id) + '" aria-pressed="' + mac(d.id) + '">' + esc(mac(d.id) ? D.dangMac : D.mac) + '</button></div></li>';
+    };
+    var nhom = S.boSuuTap.concat([S.giaoDien]).map(function (b) {
+      var co = ds.filter(function (d) { return d.bo === b.id; });
+      if (!co.length) return '';
+      var tong = monBo(b.id).length, du = b.id !== 'giao-dien' && co.length === tong;
+      return '<li class="td-bo"><span>' + esc(b.id === 'giao-dien' ? b.ten : D.bo.replace('{ten}', b.ten).replace('{co}', co.length)) + '</span>' +
+        (du ? '<button type="button" class="td-ca-bo" data-ca-bo="' + esc(b.id) + '">' + esc(D.macCaBo) + '</button>' : '') + '</li>' + co.map(dong).join('');
     }).join('');
-    var coiSan = D.macSan.some(function (id) { return macTam.indexOf(id) < 0; });   // đã cởi món vẽ sẵn trên tranh
-    var nen = coiSan && D.anhKhongDo ? D.anhKhongDo : D.anh;
-    el.innerHTML = dau + '<div class="td"><div class="td-hinh"><div class="td-nv"><img src="' + esc(nen) + '" alt="' + esc(D.moTaAnh) + '">' + lop + '</div></div>' +
-      '<div class="td-phai"><h2>' + esc(D.tieuDeDs) + '</h2><ul class="td-ds">' + ds.map(function (d) {
-        var co = laCo(d), mac = macTam.indexOf(d.id) >= 0, trang;
-        if (co) trang = '<button type="button" class="td-mac" data-mac="' + esc(d.id) + '" aria-pressed="' + mac + '">' + esc(mac ? D.dangMac : D.mac) + '</button>';
-        else trang = '<a class="td-gia" href="#shop">' + d.gia + ' ' + esc(S.tenTien[d.tien]) + ' · ' + esc(D.muaO) + '</a>';
-        return '<li><span class="td-o"><img src="' + esc(d.anh) + '" alt=""></span><div><b>' + esc(d.ten) + '</b>' + trang + '</div></li>';
-      }).join('') + '</ul>' + (chuaLop ? '<p class="td-ghi">' + esc(D.choLop) + '</p>' : '') +
+    var chiCoSan = ds.every(function (d) { return d.coSan; });
+    el.innerHTML = dau + '<div class="td"><div class="td-hinh"><div class="td-nv' + (boDu ? ' td-look' : '') + '"><img src="' + esc(nen) + '" alt="' + esc(boDu ? S.matTronBo + ': ' + boDu.ten : D.moTaAnh) + '">' + lop + '</div></div>' +
+      '<div class="td-phai"><h2>' + esc(D.tieuDeDs) + '</h2><ul class="td-ds">' + nhom + '</ul>' +
+      (chiCoSan ? '<p class="td-ghi">' + esc(D.chuaCoDo) + ' <a href="#shop">' + esc(D.muaO) + '</a></p>' : '') +
+      (chuaHien ? '<p class="td-ghi">' + esc(D.choLop) + '</p>' : '') +
       '<button type="button" class="nut-do td-luu">' + esc(D.luu) + '</button></div></div></div>';
   }
   function ganNha() {
@@ -478,6 +525,13 @@
         else macTam = macTam.filter(function (x) { var o = KH.shop.do.filter(function (m) { return m.id === x; })[0]; return !o || o.o !== d.o; }).concat(id);
         veNha('dien-mao', true);
         var lai = $('v-nha').querySelector('[data-mac="' + id + '"]'); if (lai) lai.focus();
+      } else if (e.target.closest('[data-ca-bo]')) {
+        var bo = e.target.closest('[data-ca-bo]').getAttribute('data-ca-bo');
+        var mon = KH.shop.do.filter(function (d) { return d.bo === bo; });
+        var cho = mon.map(function (d) { return d.o; });
+        macTam = macTam.filter(function (x) { var o = KH.shop.do.filter(function (m) { return m.id === x; })[0]; return !o || cho.indexOf(o.o) < 0; })
+          .concat(mon.map(function (d) { return d.id; }));
+        veNha('dien-mao', true);
       } else if (e.target.closest('.td-luu')) {
         TrangThai.luuDienMao(macTam);
         toast(KH.nha.dienMao.daLuu);
@@ -527,6 +581,12 @@
     var xem = e.target.closest('[data-xem]'), mo = e.target.closest('[data-mo]');
     if (xem) xemTruoc(xem.getAttribute('data-xem'));
     if (mo && mo.getAttribute('data-mo') === 'gieo-que' && window.GieoQue) GieoQue.mo();
+    var nhanh = e.target.closest('[data-them-nhanh]');
+    if (nhanh && window.KeHoach) {
+      var n = KeHoach.themNhanh(nhanh.getAttribute('data-them-nhanh'));
+      if (n) toast(KH_KE.trangChu.daThem.replace('{n}', n));
+      capNhatKeHoach();
+    }
     // Chạm lại tab Tiện ích khi đang ở #tien-ich: cuộn lại tới mục
     if (e.target.closest('a[href="#tien-ich"]') && location.hash === '#tien-ich') cuonToi('muc-tien-ich');
   });

@@ -1364,7 +1364,8 @@
       html += '<p class="mo-ta">Bạn chưa nhận Sổ Nếp. Bắt đầu Chương 1 để nhận sổ từ bà.</p></div>';
     } else {
       var vQue = C.vung[p.region] || C.vung.bac;
-      html += '<div class="so-bia"><span class="sb-anh">' + Avatar.ve(p.avatar, p.ten) + '</span><div><b>' + esc(thay(S.cuaBan)) + '</b>' +
+      var dm = T().dienMao, coKhung = dm && dm.mac && dm.mac.indexOf('khung-dai-dien') >= 0 && window.TrangThai && (TrangThai.coDo('khung-dai-dien'));
+      html += '<div class="so-bia"><span class="sb-anh' + (coKhung ? ' co-khung' : '') + '">' + Avatar.ve(p.avatar, p.ten) + '</span><div><b>' + esc(thay(S.cuaBan)) + '</b>' +
         '<span>' + esc(S.queNoi.replace('{lang}', vQue.ten)) + (p.region !== t.ban ? ' · đang chơi bản ' + esc(thuongDau(C.vung[t.ban].ten)) : '') + '</span></div></div>';
       html += '<h3>' + esc(S.dauDaNhan) + '</h3><div class="dau-hang">' +
         ['hieu', 'hoi', 'giu'].map(function (k) {

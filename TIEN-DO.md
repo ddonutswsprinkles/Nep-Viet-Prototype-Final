@@ -30,10 +30,10 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 | Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới | Thẻ "Mở chương" thành banner sự kiện (ý tưởng, chưa chốt) |
 | Tiện ích | Chạy 3/8: Lịch âm, Gieo quẻ, Lập kế hoạch | 5 ô "Sắp có" (M5): Văn khấn, Kiêng kỵ, Mâm lễ, Truyền thuyết, Hồ sơ huyền học |
 | Thư viện | Xong theo mockup 13, 14 (08/12): thư phòng, 3 chương, 6 cuộn thư, trang đọc; nhãn "Mới" khi qua ải liên quan, nút chơi ải liên quan | Chữ 5 bài (nhóm gửi), ảnh gốc (mục 5) |
-| Cửa hàng | Xong theo mockup 03, 04 (08/12): Tiệm làng Nếp 2 tab, mua bằng xu và kim cương, ghi "Còn thiếu N xu", trang quà thật | Ảnh gốc (mục 5); đặt trước quà thật (M7) |
+| Cửa hàng | Xong (08/12): 30 món nhóm gửi (`tranh-goc/cua-hang/`): 10 món trang trí bày trên kệ gỗ, 5 bộ trang phục có ảnh mặc trọn bộ, mục Giao diện (khăn vàng, khung đại diện); banner quạt đền Trần; mua bằng xu, "Còn thiếu N xu"; trang quà thật | Ảnh gốc quà thật; đặt trước quà thật (M7) |
 | Ảnh xem trước link | `thumb.jpg` 1200×630 (bản đồ, logo, câu mời) cho trang artifacts và Zalo, Messenger | |
-| Nhà | Xong theo mockup 21 (08/12): tab Phòng (đồ đã mua) và Diện mạo (Tủ đồ, mặc thử, lưu diện mạo) | Ảnh lớp đồ để nhân vật đổi trang phục (mục 5); bày đồ trong phòng |
-| Lập kế hoạch | Xong theo mockup 05 (08/12), giữ dự chi, gợi ý theo dịp và tải .ics (có nhắc trước) | |
+| Nhà | Xong theo mockup 21 (08/12): tab Phòng (đồ đã mua) và Diện mạo (Tủ đồ: món đã có gom theo bộ, mặc đủ 4 món thì hiện ảnh mặc trọn bộ, nút Mặc cả bộ); khung đại diện bọc avatar ở bìa Sổ Nếp | Ảnh từng món riêng lẻ (mục 5); bày đồ trong phòng |
+| Lập kế hoạch | Xong theo mockup 05 (08/12), giữ dự chi, gợi ý theo dịp và tải .ics (có nhắc trước). Thẻ trên trang chủ đếm "Còn N ngày tới…" và có nút thêm nhanh việc gợi ý | |
 | Hỏi Nếp Việt (chat AI) | Chưa làm | Mốc M5 |
 | Âm thanh | Âm tạm tạo bằng Web Audio | Bản thu thật nếu nhóm có |
 
@@ -86,15 +86,9 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 
 Mỗi bài chỉ cần một tranh, giữ vật chính ở giữa: web tự lấy ô nhỏ ở danh sách từ tranh này (khi có tranh thì sửa `anhNho` trong `khu.json` trỏ về cùng file).
 
-**Cửa hàng**
+**Cửa hàng:** nhóm đã gửi đủ 30 món, ảnh mặc trọn bộ, banner và kệ gỗ (08/12). Còn: ảnh gốc bộ quà Cờ hội (QT-01, 1650×1666, đang cắt tạm từ mockup 04), ảnh khăn vàng và khung đại diện nền trong suốt 800×800 (đang cắt tạm từ mockup 21).
 
-| Mã | Ảnh | Khổ | Mô tả | File |
-|---|---|---|---|---|
-| CH-01 | Banner Tiệm làng Nếp | 2880×620 | Gian hàng gỗ: kệ bình gốm men lam vẽ sen, chồng khăn vải thêu, áo treo. Gần nửa trái để đơn giản và tối màu vì thẻ xanh đè lên; vật đẹp dồn sang nửa phải. Không có chữ. | `anh/shop/tiem.webp` |
-| CH-02_01..06 | 6 món trong tiệm | mỗi món 800×800, PNG nền trong suốt | Vật nằm giữa, bóng đổ nhẹ. Dùng chung cho tiệm, hộp xem thử và sau này bày trong Nhà. Bình đào (bình men lam cắm cành đào); Tranh cá đôi (2 khung tranh cá chép treo dây); Đèn lụa (đèn lồng lụa vàng hoa cúc, tua đỏ); Áo ngũ thân (xanh cổ vịt, hoa sen); Khăn vàng (khăn vuông vàng thêu sen); Khung đại diện (khung tròn gỗ có bông lúa). | `anh/shop/<tên món>.webp` |
-| QT-01 | Bộ quà Cờ hội | 1650×1666 | Túi vải in mái đền, 2 bưu thiếp, ghim mái đền men màu, trên nền vải vàng đỏ (như mockup, cần bản gốc). | `anh/shop/co-hoi.webp` |
-
-**Nhà · Tủ đồ** (lớp đồ mặc chồng lên tranh nhân vật người chơi `anh/nv/mit.webp`)
+**Nhà · Tủ đồ** (không bắt buộc: mặc đủ bộ đã có ảnh trọn bộ; các lớp dưới đây chỉ cần nếu muốn mặc lẻ từng món)
 
 | Mã | Ảnh | Khổ | Mô tả | File |
 |---|---|---|---|---|
@@ -126,7 +120,7 @@ Khung đại diện là đồ giao diện, không mặc lên người, nên khô
 - Luộc gà: nắp tự đậy, rung khi sôi, tự mở; gà sống nhạt màu, chín thì vàng dần. Không thêm thao tác.
 - Bác Cả: NV-09_02 (xem lịch) lúc hỏi giờ ở sân trước, NV-09_03 (cười) lúc "Xong rồi.". Hộp nhắc ô bẫy chỉ có tên, không có hình.
 - Thư viện: chia theo chương của game (Chương 1 Dấu nếp đầu xuân, Chương 2 Mùng Một chùa Đa, Chương 3 Rằm tháng Giêng), mỗi chương 2 bài lấy từ mockup; mở hết, không khóa. Chữ bài do nhóm gửi; bài chưa có chữ hiện "Đang viết". Góc vỡ lẽ 9 thẻ chỉ còn trong Sổ Nếp.
-- Cửa hàng: mua thật bằng xu, kim cương kiếm trong game, lưu trên máy (`TrangThai.muaDo`); khăn vàng có sẵn. Quà thật là mẫu đề xuất: nút "Chọn sản phẩm" mở thẻ "Đặt trước sắp mở".
+- Cửa hàng: 30 món của nhóm (tên, giá demo, nhãn theo `tranh-goc/cua-hang/Danh-muc.csv`); bỏ bình đào, tranh cá đôi, đèn lụa, áo ngũ thân; giữ khăn vàng (có sẵn) và khung đại diện ở mục Giao diện. Mua thật bằng xu, lưu trên máy (`TrangThai.muaDo`). Tủ đồ: mỗi chỗ mặc (áo, quần, đai, đầu, khoác, vai, khăn, cầm tay, khung) một món; mặc đủ 4 món của một bộ thì hiện ảnh mặc trọn bộ. Quà thật là mẫu đề xuất: nút "Chọn sản phẩm" mở thẻ "Đặt trước sắp mở".
 - **Cốt truyện Chương 1 giữ như cũ** (đã chốt 08/12): không làm theo file "NẾP VIỆT Chặng 1. Giữ lửa tiễn táo.xlsx" của nhóm.
 - Lập kế hoạch (mockup 05): lịch hẹn bên trái, form bên phải, dự chi và tải .ics ở dưới, gợi ý theo dịp ở cuối; "Nhắc trước" thành lời nhắc trong file .ics.
 - Nhà: 2 tab Phòng (`#nha`) và Diện mạo (`#nha/dien-mao`). Tủ đồ dùng tranh nhân vật người chơi; mỗi món đồ nhóm vẽ thành lớp trong suốt khớp khung tranh nhân vật. Món mặc lấy từ Cửa hàng (tab Trang phục), mỗi chỗ (áo, khăn, khung) một món.

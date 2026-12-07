@@ -56,17 +56,41 @@
   }
 
   // ---------- Thẻ trên trang chủ ----------
+  // Thêm việc thứ k của dịp o ({dip, ngay}) vào danh sách. Trả về false nếu đã có.
+  function themViecDip(o, k) {
+    var v = o.dip.viec[k], d = new Date(o.ngay); d.setDate(d.getDate() + v.lech);
+    var ma = o.dip.id + '-' + o.ngay.getFullYear() + '-' + k, cu = doc();
+    if (cu.some(function (m) { return m.goiY === ma; })) return false;
+    cu.push({ id: maMoi(), ten: v.ten, ngay: chuoi(d), gio: v.gio, nhac: 60, chi: v.chi || 0, xong: false, goiY: ma });
+    ghi(cu);
+    return true;
+  }
+  function soDaThem(o) {
+    var ds = doc();
+    return o.dip.viec.filter(function (v, k) { var ma = o.dip.id + '-' + o.ngay.getFullYear() + '-' + k; return ds.some(function (m) { return m.goiY === ma; }); }).length;
+  }
+  // Thẻ trên trang chủ: đếm ngày tới dịp gần nhất, lịch hẹn sắp tới, nút thêm nhanh các việc gợi ý của dịp đó
   function theTrangChu() {
     if (!K) return '';
-    var T = K.trangChu, m = sapToi(), dong;
+    var T = K.trangChu, m = sapToi(), o = cacDip()[0], dong = '', dem = '', them = null;
+    if (o) {
+      var n = soNgay(homNay(), o.ngay);
+      var tenDip = o.dip.tenTrongCau || o.dip.ten;      // tên đặt giữa câu (viết thường chữ đầu nếu cần)
+      dem = n === 0 ? esc(T.homNay.replace('{dip}', tenDip)) : '<b>' + esc(T.conNgay.replace('{n}', n)) + '</b> ' + esc(T.toiDip.replace('{dip}', tenDip));
+      var con = o.dip.viec.length - soDaThem(o);
+      them = { dip: o.dip.id, con: con, chu: con > 0 ? T.themNhanh.replace('{n}', con) : T.daDu };
+    }
     if (m) {
       var d = ngayCua(m.ngay);
       dong = '<b>' + esc(T.sapToi) + '</b> ' + esc(m.gio + ' · ' + d.getDate() + '/' + (d.getMonth() + 1)) + ' · ' + esc(m.ten);
-    } else {
-      var o = cacDip()[0];
-      dong = o ? '<b>' + esc(T.goiY) + '</b> ' + esc(T.goiYChu.replace('{dip}', o.dip.ten).replace('{con}', conChu(o.ngay))) : '';
     }
-    return { dong: dong, nut: m ? T.xem : T.nut };
+    return { dem: dem, dong: dong, them: them, nut: m ? T.xem : T.nut };
+  }
+  function themNhanh(dipId) {
+    var o = cacDip().filter(function (x) { return x.dip.id === dipId; })[0], n = 0;
+    if (!o) return 0;
+    o.dip.viec.forEach(function (v, k) { if (themViecDip(o, k)) n++; });
+    return n;
   }
   function conChu(d) {
     var n = soNgay(homNay(), d);
@@ -147,14 +171,7 @@
     goc.querySelectorAll('[data-dip]').forEach(function (n) {
       n.addEventListener('click', function () { dipChon = n.getAttribute('data-dip'); ve(goc, dau); goc.querySelector('[data-dip="' + dipChon + '"]').focus(); });
     });
-    function themGoiY(k) {
-      var v = chon.dip.viec[k], d = new Date(chon.ngay); d.setDate(d.getDate() + v.lech);
-      var ma = chon.dip.id + '-' + chon.ngay.getFullYear() + '-' + k, cu = doc();
-      if (cu.some(function (m) { return m.goiY === ma; })) return false;
-      cu.push({ id: maMoi(), ten: v.ten, ngay: chuoi(d), gio: v.gio, nhac: 60, chi: v.chi || 0, xong: false, goiY: ma });
-      ghi(cu);
-      return true;
-    }
+    function themGoiY(k) { return themViecDip(chon, k); }
     goc.querySelectorAll('[data-them]').forEach(function (n) {
       n.addEventListener('click', function () { themGoiY(+n.getAttribute('data-them')); ve(goc, dau); });
     });
@@ -227,6 +244,7 @@
     them: them,
     datNoiDung: function (d) { K = d; },
     ve: ve,
-    theTrangChu: theTrangChu
+    theTrangChu: theTrangChu,
+    themNhanh: themNhanh
   };
 })();

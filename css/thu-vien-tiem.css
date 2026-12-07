@@ -55,8 +55,8 @@
   background: var(--xanh-dam); color: var(--tren-xanh-dam); font-weight: 700; text-decoration: none; }
 
 /* ---------- Tiệm làng Nếp ---------- */
-.tiem-bang { position: relative; background: #3a2414; }
-.tiem-anh { display: block; width: 100%; height: 170px; object-fit: cover; object-position: 20% 50%; }
+.tiem-bang { position: relative; background: #6e1712; }
+.tiem-anh { display: block; width: 100%; height: 180px; object-fit: cover; object-position: 50% 45%; }
 .tiem-qua { position: relative; margin: -28px 16px 0; padding: 18px 20px 20px; border-radius: 4px; background: #1f4d42; color: #fbf3e3;
   box-shadow: 0 14px 30px -18px rgba(20, 8, 0, .7); }
 .tiem-qua .tvt-keo { margin: 0; color: #e2b25a; }
@@ -80,12 +80,45 @@
 .sp-xem { min-height: 40px; padding: 0; border: 0; background: none; color: var(--muc2); font: inherit; cursor: pointer;
   text-decoration: underline; text-underline-offset: 3px; }
 .sp-co { color: var(--xanh-chu); font-weight: 700; }
+/* Kệ gỗ: món trang trí đứng trên tấm ván, tên và giá ở dưới kệ */
+.ke-ds { display: grid; gap: 22px; margin-top: 18px; }
+.ke-tang { position: relative; aspect-ratio: 3 / 1; background-size: 100% 100%; background-repeat: no-repeat; }
+.ke-tang { display: grid; grid-template-columns: repeat(var(--so), minmax(0, 1fr)); padding: 0 5%; }
+.ke-tang::before { content: none; }
+.ke-mon { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 78%; margin-top: 3.3%; padding: 0 6%; border: 0; background: none; cursor: pointer; }
+.ke-mon img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 5px rgba(60, 30, 5, .35)); transition: transform .2s ease; }
+.ke-mon:hover img, .ke-mon:focus-visible img { transform: translateY(-4px); }
+.ke-mon:focus-visible { outline: 3px solid var(--xanh-dam); outline-offset: 2px; border-radius: 6px; }
+.ke-nhan, .sp-noi-bat { position: absolute; top: 2%; left: 50%; translate: -50% 0; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  background: #a3240a; color: #fbf3e3; font-size: 11.5px; font-weight: 700; }
+.ke-chu { display: grid; grid-template-columns: repeat(var(--so), minmax(0, 1fr)); gap: 10px; padding: 8px 5% 0; text-align: center; }
+.ke-chu h3 { margin: 0; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 17px; line-height: 1.25; color: var(--muc); }
+.ke-chu .sp-meta { justify-content: center; }
+/* Bộ sưu tập trang phục */
+.bst { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--vien-cuon); }
+.bst:first-child { margin-top: 18px; }
+.bst-dau h2 { margin: 0; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 24px; color: var(--muc); }
+.bst-dau p { margin: 2px 0 0; font-size: 14px; color: var(--muc2); }
+.bst-than { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 12px; }
+.bst-look { margin: 0; padding: 6px 6px 4px; border-radius: 8px; background: var(--the-sp); text-align: center; }
+.bst-look img { display: block; width: 100%; height: auto; }
+.bst-look figcaption { font-size: 11.5px; color: var(--muc2); }
+.bst-mon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.bst-gd .bst-mon { margin-top: 12px; }
+.bst .sp-hinh { position: relative; aspect-ratio: 1; border-radius: 6px; }
+.bst .sp-o h3 { font-size: 17px; }
+.sp-noi-bat { top: 6px; left: 6px; translate: none; background: #b8861b; }
+.bst-ke { max-width: 62em; margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--muc2); }
+.bst-ke a, .sp-mo a { color: var(--xanh-chu); }
 /* Hộp xem thử */
 .hop-sp .sp-lon { display: grid; place-items: center; aspect-ratio: 309 / 184; margin-top: 8px; overflow: hidden; border-radius: 12px; background: #fcefd9; }
 .hop-sp .sp-lon img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .hop-sp h2 { margin: 14px 0 0; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 26px; }
 .sp-tb { min-height: 1.4em; margin: 8px 0 0; font-size: 15px; color: var(--muc2); }
 .hop-sp .nut-phu[disabled] { opacity: .65; cursor: default; }
+.hop-sp .sp-lon { aspect-ratio: 4 / 3; }
+.sp-nhan-lon { display: inline-block; margin: 8px 0 0; padding: 2px 10px; border-radius: 999px; background: #a3240a; color: #fbf3e3; font-size: 12.5px; font-weight: 700; }
+.sp-mo { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--muc); }
 
 /* ---------- Quà thật ---------- */
 .qt-anh img { display: block; width: 100%; height: auto; aspect-ratio: 825 / 833; object-fit: cover; }
@@ -119,8 +152,8 @@
   .doc-chu p { max-width: 22em; font-size: 21px; }
   .doc-chu hr { margin: 36px 0 34px; }
 
-  .tiem-bang { height: 310px; overflow: hidden; background: linear-gradient(90deg, #2b190c, #5b3a22 46%, #3a2414); }
-  .tiem-anh { position: absolute; top: 0; right: 0; width: 56.2%; height: 100%; object-position: 50% 50%; }
+  .tiem-bang { height: 310px; overflow: hidden; background: linear-gradient(90deg, #4a0f0c, #7a1a14 46%, #6e1712); }
+  .tiem-anh { position: absolute; top: 0; right: 0; width: 56.2%; height: 100%; object-position: 50% 42%; }
   .tiem-qua { position: absolute; left: 45px; top: 31px; width: min(586px, 46%); margin: 0; padding: 30px 24px 24px; }
   .tiem-qua .tvt-keo { font-size: 14px; }
   .tiem-qua h2 { font-size: 48px; margin-top: 10px; }
@@ -131,6 +164,17 @@
   .tiem-luoi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin-top: 28px; }
   .sp-o h3 { font-size: 28px; }
   .sp-meta { font-size: 15px; }
+  .ke-ds { gap: 34px; margin-top: 28px; }
+  .ke-chu { gap: 20px; padding-top: 12px; }
+  .ke-chu h3 { font-size: 21px; }
+  .ke-nhan { font-size: 13px; }
+  .bst { margin-top: 40px; padding-top: 30px; }
+  .bst-dau h2 { font-size: 34px; }
+  .bst-dau p { font-size: 16px; }
+  .bst-than { grid-template-columns: 240px minmax(0, 1fr); gap: 34px; margin-top: 20px; }
+  .bst-mon { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+  .bst .sp-o h3 { font-size: 22px; }
+  .bst-ke { font-size: 16px; margin-top: 20px; }
 
   .qt { display: grid; grid-template-columns: minmax(0, 825fr) minmax(0, 615fr); min-height: calc(100dvh - 70px); }
   .qt-anh img { height: 100%; aspect-ratio: auto; }
