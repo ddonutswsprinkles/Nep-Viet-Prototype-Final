@@ -511,6 +511,7 @@
         "o": "khan",
         "coSan": true,
         "anh": "anh/shop/khan-vang.webp",
+        "lop": "anh/nv/lop-khan-vang.webp",
         "moTa": "Chiếc khăn vàng Mít quàng từ ngày về làng."
       },
       {
@@ -689,6 +690,7 @@
       {
         "id": "ngay-gio",
         "ten": "Ngày giỗ trong mỗi gia đình",
+        "anh": "anh/thu-vien/ngay-gio.webp",
         "anhNho": "anh/thu-vien/ngay-gio-nho.webp",
         "doan": [],
         "ai": 1
@@ -696,24 +698,28 @@
       {
         "id": "banh-chung",
         "ten": "Chuyện chiếc bánh chưng",
+        "anh": "anh/thu-vien/banh-chung.webp",
         "anhNho": "anh/thu-vien/banh-chung-nho.webp",
         "doan": []
       },
       {
         "id": "chen-tra",
         "ten": "Chén trà mời khách",
+        "anh": "anh/thu-vien/chen-tra.webp",
         "anhNho": "anh/thu-vien/chen-tra-nho.webp",
         "doan": []
       },
       {
         "id": "den-ram",
         "ten": "Đèn sáng đêm rằm",
+        "anh": "anh/thu-vien/den-ram.webp",
         "anhNho": "anh/thu-vien/den-ram-nho.webp",
         "doan": []
       },
       {
         "id": "mam-qua",
         "ten": "Mâm quả nhà mình",
+        "anh": "anh/thu-vien/mam-qua.webp",
         "anhNho": "anh/thu-vien/mam-qua-nho.webp",
         "doan": []
       }
@@ -1031,6 +1037,7 @@
     "dienMao": {
       "tieuDe": "Tủ đồ của mình",
       "anh": "anh/nv/mit.webp",
+      "anhKhongDo": "anh/nv/mit-khong-khan.webp",
       "moTaAnh": "Nhân vật của bạn: áo nâu đỏ, khăn vàng, quần sẫm, đeo túi vải.",
       "tieuDeDs": "Trang phục & giao diện",
       "macSan": [

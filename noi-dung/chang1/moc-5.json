@@ -3,7 +3,7 @@
   "so": 5,
   "ten": "Tiễn ông Táo",
   "thoiGian": "Chiều 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 5 theo đặc tả đã chốt (TIEN-DO): mẹ đưa lại túi cá ở bếp (ý tưởng đã duyệt 08/12); bố và Na cùng đi ra ao. Tranh NEN-17 nhìn ngang mặt ao, không có lối đi ngang nên cảnh đi lại làm ở sân trước, tới ao thì chọn trên tranh NEN-17 (3 điểm sáng, xem cận cảnh NEN-18_01..03). Thả cá trên NEN-19: kéo túi sát mặt nước, vuốt xuống chậm để nghiêng, cá tự bơi ra, bỏ túi vào thùng rác; buông túi xuống ao hoặc vuốt quá nhanh làm túi tuột tay thì tính một lỗi. Sân sau NEN-20: chọn chỗ hóa. Hóa vàng trên NEN-21: bộ mũ rồi 3 xấp vàng mã, lửa do web vẽ, dội xô nước cho tắt hẳn. Mỗi trò tính tối đa một lỗi.",
+  "ghiChu": "Kịch bản Ải 5 theo đặc tả đã chốt (TIEN-DO): mẹ đưa lại túi cá ở bếp (ý tưởng đã duyệt 08/12); bố và Na cùng đi ra ao. Tranh NEN-17 nhìn ngang mặt ao, không có lối đi ngang nên cảnh đi lại làm trên tranh bờ ao NEN-17b (c1-bo-ao), tới ao thì chọn trên tranh NEN-17 (3 điểm sáng, xem cận cảnh NEN-18_01..03). Thả cá trên NEN-19: kéo túi sát mặt nước, vuốt xuống chậm để nghiêng, cá tự bơi ra, bỏ túi vào thùng rác; buông túi xuống ao hoặc vuốt quá nhanh làm túi tuột tay thì tính một lỗi. Sân sau NEN-20: chọn chỗ hóa. Hóa vàng trên NEN-21: bộ mũ rồi 3 xấp vàng mã, lửa do web vẽ, dội xô nước cho tắt hẳn. Mỗi trò tính tối đa một lỗi.",
   "ghiChuCau": "Câu nối viết thêm (đề xuất, chờ duyệt): lời mẹ ở bếp, lời bố lúc ra ao và sau khi thả cá, lời kể, mô tả các chỗ, câu bố nhắc khi lửa còn to, câu khi cá bơi ra. Câu lấy từ đặc tả: 'Chỗ này nước đục, cá khó sống đấy cháu.', 'Túi mà xuống ao thì ao khổ.', 'Bố chuẩn bị sẵn đồ rồi, con chọn chỗ hóa nhé', 'Chỗ đó không được.', 'Ông Táo về trời nhẹ nhàng rồi.'",
   "motLoiMoiTro": true,
   "canh": {
@@ -20,21 +20,20 @@
       ],
       "amThanh": "bep"
     },
-    "san-truoc": {
+    "bo-ao": {
       "kieu": "di",
-      "anh": "anh/nen/c1-san-truoc.webp",
-      "ten": "Sân trước",
-      "dat": 84,
+      "anh": "anh/nen/c1-bo-ao.webp",
+      "ten": "Bờ ao làng",
+      "dat": 88,
       "diTu": 3,
       "diDen": 95,
-      "amThanh": "san",
+      "amThanh": "lang",
       "khung": [
         70,
-        62,
+        64,
         1.25
       ],
       "hieuUng": [
-        "la-roi",
         "nang"
       ],
       "dien": {
@@ -134,7 +133,7 @@
     },
     {
       "loai": "ke",
-      "canh": "san-truoc",
+      "canh": "bo-ao",
       "dien": {
         "na": {
           "x": 6,
@@ -142,7 +141,7 @@
           "an": true
         }
       },
-      "chu": "Chiều muộn, nắng đã nghiêng. Na chạy trước ra cổng, bố đi cạnh bạn."
+      "chu": "Chiều muộn, nắng đã nghiêng. Na chạy trước dọc bờ ao, bố đi cạnh bạn."
     },
     {
       "loai": "di",

@@ -490,8 +490,7 @@
     var mac = function (id) { return macTam.indexOf(id) >= 0; };
     var monBo = function (bo) { return S.do.filter(function (d) { return d.bo === bo; }); };
     var boDu = S.boSuuTap.filter(function (b) { return monBo(b.id).every(function (d) { return mac(d.id); }); })[0];
-    var coiSan = D.macSan.some(function (id) { return !mac(id); });
-    var nen = boDu ? boDu.look : coiSan && D.anhKhongDo ? D.anhKhongDo : D.anh;
+    var nen = boDu ? boDu.look : D.anhKhongDo || D.anh; // có tranh không đồ thì món có sẵn (khăn) vẽ thành lớp
     var chuaHien = !boDu && ds.some(function (d) {
       if (d.o === 'khung') return false;
       var san = D.macSan.indexOf(d.id) >= 0;
