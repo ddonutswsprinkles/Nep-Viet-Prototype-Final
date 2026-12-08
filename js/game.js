@@ -1150,7 +1150,7 @@
         kq = t.ketQua = { so: M.so, sao: 0, xu: them.xu, kc: them.kc };
         TrangThai.luu();
       }
-      var sao = 0, dau = 0;
+      var sao = 0, dau = 0, voLe = oVoLe();
       for (var s = 1; s <= 5; s++) sao += t.sao[s] || 0;
       ['hieu', 'hoi', 'giu'].forEach(function (k) { dau += t.dau[k].length; });
       var thuong = (kq.xu ? '<span>' + KhamPha.XU + '+' + kq.xu + ' xu</span>' : '') + (kq.kc ? '<span>' + KhamPha.KC + '+' + kq.kc + ' kim cương</span>' : '');
@@ -1164,9 +1164,12 @@
           (vat ? '<h3>' + esc(b.nhanTui) + '</h3><ul class="kch-vat">' + vat + '</ul>' : '') + '</div>' +
         '<div class="ka-phai"><h3>' + esc(b.thuong) + '</h3>' +
           (thuong ? '<p class="ka-thuong">' + thuong + '</p>' : '<p class="ka-thuong nho">' + esc(b.daNhanThuong) + '</p>') +
+          (b.voLe ? '<p class="ka-vo-le">' + esc(b.voLe.replace('{n}', voLe.filter(function (o) { return t.moc.xong.indexOf(o.moc) >= 0; }).length).replace('{tong}', voLe.length)) +
+            '<button type="button" id="c-xem-vo-le">' + esc(C.soNep.xemVoLe) + '</button></p>' : '') +
           '<div class="hang-nut"><a class="nut-do-lon" id="c-sau" href="#kham-pha">' + esc(b.nutVe) + bt('mui-ten') + '</a>' +
           '<a class="nut-phu" href="#kham-pha/c1">' + esc(b.nutDuong) + '</a></div></div></div>' +
         (b.sapToi ? theSapToi(b.sapToi) : '') + '</div>';
+      if (b.voLe) $('c-xem-vo-le').addEventListener('click', function () { moSo(true); });
     },
 
     // Chờ hương tàn: khung nhỏ góc màn có hương cháy dần; bà kể chuyện ông Khôi, câu có "hop" thì máy quay lia tới hộp đồ cũ và hộp lóe sáng
@@ -1416,6 +1419,14 @@
   }
 
   // ---------- Sổ Nếp ----------
+  // Xem lại cận cảnh vật của ông trong Túi đồ: dữ liệu vật nằm ở bước mo-hop của Ải 6
+  function xemVatTui(id) {
+    json('noi-dung/chang1/moc-6.json').then(function (m6) {
+      var b = m6.buoc.filter(function (x) { return x.loai === 'mo-hop'; })[0];
+      var v = b && b.vat.filter(function (x) { return x.id === id; })[0];
+      if (v) KetChuong.xemVat(v, b.chu, thay, C.soNep.dongXem);
+    });
+  }
   function oVoLe() { return (NV().KH && NV().KH.thuVien && NV().KH.thuVien.the) || []; }
   // toiVoLe: mở sổ rồi cuộn tới Góc vỡ lẽ (nút ở màn qua ải)
   function moSo(toiVoLe) {
@@ -1448,7 +1459,10 @@
       }
       if (t.tui && t.tui.length) {
         html += '<h3>' + esc(S.tuiDo) + '</h3><ul class="so-dong so-tui">' +
-          t.tui.map(function (v) { var h = hinhVat(v.id); return '<li>' + (h ? '<span class="so-vat">' + h + '</span>' : '') + esc(v.ten) + '</li>'; }).join('') + '</ul>';
+          t.tui.map(function (v) {
+            var h = hinhVat(v.id), xem = (S.xemVat || []).indexOf(v.id) >= 0, trong = (h ? '<span class="so-vat">' + h + '</span>' : '') + esc(v.ten);
+            return '<li>' + (xem ? '<button type="button" class="so-xem-vat" data-vat="' + esc(v.id) + '">' + trong + '<em>' + esc(S.nutXem) + '</em></button>' : trong) + '</li>';
+          }).join('') + '</ul>';
       }
       // Góc vỡ lẽ: qua ải nào thì ô của ải đó mở; chạm ô đã mở để lật xem "Thật ra"
       var the9 = oVoLe(), daMo = the9.filter(function (o) { return t.moc.xong.indexOf(o.moc) >= 0; }).length;
@@ -1469,6 +1483,8 @@
     $('c-dong-so').focus();
     lop.onclick = function (e) {
       if (e.target === lop) { dong(); return; }
+      var xv = e.target.closest('.so-xem-vat');
+      if (xv) { xemVatTui(xv.getAttribute('data-vat')); return; }
       var o = e.target.closest('.vl');
       if (!o) return;
       var lat = !o.classList.contains('lat');

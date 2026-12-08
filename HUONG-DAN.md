@@ -158,7 +158,8 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 
 - `"loai": "dem-dau"`: Sổ Nếp mở, bà đếm dấu. `dau` là danh sách dấu theo thứ tự ải (`ma`, `loai`, `ai`); dấu chưa nhận hiện nét đứt. Cuối thẻ là tổng dấu, tổng sao Ải 1–5 và lời bà (`ba`).
 - `"loai": "mo-hop"`: `hop` (ảnh hộp, chỗ đặt `x`, `y` là giữa và đáy hộp, `w` bề ngang theo % tranh, `khoa` là chỗ ổ khóa theo % ảnh hộp). Có tranh hộp đóng thì thêm `"anhDong"`. `vat` là 3 vật: `giay` (tiêu đề và các dòng chữ tay; `gach: true` là dòng đã gạch, `nhoe` là chữ bị nhòe), `lat: true` (có nút Lật; có tranh mặt dưới thì thêm `"anhDay"`), `ai` và `loi` (câu người nhà nói khi đặt vật lại). Xem đủ 3 vật thì cả 3 vào Túi đồ.
-- `"loai": "ket-chuong"`: màn Hết chương. `xu`, `kc` là quà xong chương, chỉ nhận lần đầu. `vat` là các vật hiện trong mục "Ông để lại cho bạn". `sapToi` là thẻ nhá chương sau.
+- Túi đồ trong Sổ Nếp: vật có mã trong `chung.json` → `soNep.xemVat` hiện nút Xem kỹ, mở lại thẻ cận cảnh như lúc mở hộp.
+- `"loai": "ket-chuong"`: màn Hết chương. `xu`, `kc` là quà xong chương, chỉ nhận lần đầu. `vat` là các vật hiện trong mục "Ông để lại cho bạn". `sapToi` là thẻ nhá chương sau. `voLe` là dòng đếm ô Góc vỡ lẽ đã mở, kèm nút xem trong Sổ.
 - Chữ trên giấy dùng phông Patrick Hand (Google Fonts); máy không tải được phông thì hiện phông viết tay có sẵn.
 
 ### Góc vỡ lẽ

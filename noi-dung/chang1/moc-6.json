@@ -3,7 +3,7 @@
   "so": 6,
   "ten": "Kết chương",
   "thoiGian": "Tối 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 6 theo file Hướng dẫn cách chơi Chặng 01 (Mốc 6) và cách làm đã chốt 08/12: bữa cơm tối trên tranh gian nhà tối; bà đếm Dấu Nếp trên Sổ (dấu hiện dần, tổng dấu và sao cả chương); tay bà bó bột nên người chơi mở khóa hộp giúp bà, chạm xem 3 vật (thước có nút Lật, chữ khắc mờ để dành Chương 2), 3 vật vào Túi đồ; ba câu treo của cô Thu và bà; màn Hết chương nhá Chương 2, quà xong chương một lần 50 xu, 1 kim cương. Không chấm sao. Tranh: c1-gian-nha-toi, VAT-13 (hop-cu), VAT-14_01..03 (js/ket-chuong.js). Chờ VAT-13b (hộp đóng: thêm hop.anhDong), VAT-14_02b (mặt dưới thước: thêm anhDay), KC-01 (thẻ Chương 2: đổi sapToi.nen).",
+  "ghiChu": "Kịch bản Ải 6 theo file Hướng dẫn cách chơi Chặng 01 (Mốc 6) và cách làm đã chốt 08/12: bữa cơm tối trên tranh gian nhà tối; bà đếm Dấu Nếp trên Sổ (dấu hiện dần, tổng dấu và sao cả chương); tay bà bó bột nên người chơi mở khóa hộp giúp bà, chạm xem 3 vật (thước có nút Lật, chữ khắc mờ để dành Chương 2), 3 vật vào Túi đồ; ba câu treo của cô Thu và bà; màn Hết chương nhá Chương 2, quà xong chương một lần 50 xu, 1 kim cương. Không chấm sao. Tranh: c1-gian-nha-toi, VAT-13 (hop-cu), VAT-14_01..03 (js/ket-chuong.js). Hộp đóng VAT-13b, mặt dưới thước VAT-14_02b, thẻ Chương 2 KC-01 (đợt 6, tranh-goc/dot-6/).",
   "ghiChuCau": "Câu viết thêm (đề xuất, chờ duyệt): lời kể bữa cơm, câu của bố, câu bà nhờ mở khóa, chữ trên giấy ghi việc của ông (trừ hai dòng lấy từ file), mô tả 3 vật, câu của cô Thu, bố, bà khi xem từng vật, chữ màn Hết chương, dòng Sổ Nếp cuối Ải 6. Câu lấy từ file: 'Cháu đem Sổ Nếp lại đây.', 'Cháu hiểu nhà mình rồi đấy.', 'Bà mở hộp cho cháu.', 'Sửa cánh cửa nhà bác Cả', 'Đóng ghế cho Thu', chữ mảnh giấy ghi dở, ba câu cuối của cô Thu và bà.",
   "canh": {
     "bua-toi": {
@@ -86,11 +86,12 @@
       "ai": "ba",
       "hop": {
         "anh": "anh/vat/hop-cu.webp",
+        "anhDong": "anh/vat/hop-cu-dong.webp",
         "ten": "Hộp đồ cũ của ông",
         "x": 50,
         "y": 97,
         "w": 30,
-        "khoa": [60, 62]
+        "khoa": [61, 57]
       },
       "vat": [
         {
@@ -117,6 +118,7 @@
           "id": "thuoc-go",
           "ten": "Thước gỗ của ông",
           "anh": "anh/vat/thuoc-go.webp",
+          "anhDay": "anh/vat/thuoc-day.webp",
           "x": 50,
           "y": 22,
           "w": 18,
@@ -192,6 +194,7 @@
       "nhanDau": "Dấu Nếp đã nhận",
       "nhanSao": "Sao cả chương",
       "nhanTui": "Ông để lại cho bạn",
+      "voLe": "Góc vỡ lẽ: đã mở {n}/{tong} ô",
       "vat": ["giay-viec", "thuoc-go", "giay-ghi-do"],
       "thuong": "Quà xong chương",
       "xu": 50,
@@ -200,7 +203,7 @@
       "nutVe": "Về bản đồ các chương",
       "nutDuong": "Xem lại đường ải",
       "sapToi": {
-        "nen": "anh/ban-do/dao-2.webp",
+        "nen": "anh/ui/sap-chuong-2.webp",
         "nv": "anh/nv/thu-vui.webp",
         "nhan": "Sắp tới · Chương 2",
         "tieuDe": "Mùng Một, chùa Đa",

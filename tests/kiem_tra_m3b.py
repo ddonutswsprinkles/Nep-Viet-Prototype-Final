@@ -481,6 +481,11 @@ with sync_playwright() as p:
     chup(pg, 'so-nep')
     pg.locator('.goc-vo-le').scroll_into_view_if_needed(); pg.locator('.goc-vo-le .vl').first.click(); pg.wait_for_timeout(400); chup(pg, 'so-nep-vo-le')
     print('Góc vỡ lẽ mở:', pg.locator('.goc-vo-le .vl').count(), '/ 9')
+    # Túi đồ: xem lại thước của ông, lật xem mặt dưới
+    pg.locator('.so-xem-vat[data-vat="thuoc-go"]').scroll_into_view_if_needed(); pg.click('.so-xem-vat[data-vat="thuoc-go"]'); pg.wait_for_timeout(600)
+    pg.click('.kc-lop .kc-lat'); pg.wait_for_timeout(700); chup(pg, 'tui-do-xem-thuoc')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    assert not pg.locator('.kc-lop').count() and pg.locator('#so-lop-chung').is_visible(), 'Esc phải đóng thẻ xem, giữ Sổ mở'
     so = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay().so.map(d => d.chu))"))
     print('Sổ Nếp:', *so, sep='\n  ')
     tr.close()

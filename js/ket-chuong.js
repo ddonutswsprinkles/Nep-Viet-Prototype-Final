@@ -1,5 +1,6 @@
 /*
   ket-chuong.js — Trò của Ải 6 Kết chương.
+    KetChuong.xemVat(v, G, thay, nutDong)  thẻ xem cận cảnh một vật, mở riêng ngoài trò (Túi đồ trong Sổ Nếp).
     KetChuong.moHop(goc, b, cb)  hộp đồ cũ của ông. Tay bà bó bột nên người chơi mở giúp: chạm khóa đồng thì nắp mở, 3 vật nổi lên.
                                  Chạm từng vật để xem cận cảnh: giấy có chữ do web viết (b.vat[].giay), thước có nút Lật để xem
                                  mặt dưới (chữ khắc mờ, cố ý không đọc được, để dành Chương 2). Xem đủ thì cả 3 vật vào Túi đồ.
@@ -29,6 +30,42 @@
       return '<p' + (d.gach ? ' class="gach"' : '') + '>' + esc(thay(d.chu)) +
         (d.nhoe ? '<span class="nhoe" role="img" aria-label="' + esc(d.nhoe) + '"></span>' : '') + '</p>';
     }).join('') + '</div>';
+  }
+
+  // Thẻ xem cận cảnh một vật: ảnh (chữ tay vẽ đè), tên, mô tả, nút Lật (thước) và nút đóng
+  function theXem(v, G, thay, nutDong) {
+    return '<div class="tg-phu-the tt-xem kc-xem" role="dialog" aria-modal="true" aria-label="' + esc(v.ten) + '">' +
+      '<div class="kc-can' + (v.anhDay ? ' co-day' : '') + '" data-id="' + esc(v.id) + '"><img src="' + esc(v.anh) + '" alt="' + esc(v.ten) + '">' + giay(v, thay) +
+        (v.lat && !v.anhDay ? KHAC : '') + '</div>' +
+      '<div class="tt-xem-chu"><b>' + esc(v.ten) + '</b><p>' + esc(thay(v.moTa)) + '</p>' +
+      '<div class="hang-nut">' + (v.lat ? '<button type="button" class="nut-phu kc-lat" aria-pressed="false">' + esc(G.lat) + '</button>' : '') +
+      '<button type="button" class="nut-do-lon kc-dat">' + esc(nutDong) + '</button></div></div></div>';
+  }
+  function ganLat(the, v, G) {
+    var lat = the.querySelector('.kc-lat');
+    if (!lat) return;
+    lat.onclick = function (e) {
+      e.stopPropagation();
+      var can = the.querySelector('.kc-can'), dangLat = !can.classList.contains('lat');
+      can.classList.toggle('lat', dangLat);
+      if (v.anhDay) can.querySelector('img').src = dangLat ? v.anhDay : v.anh;
+      lat.setAttribute('aria-pressed', String(dangLat));
+      lat.textContent = dangLat ? G.latLai : G.lat;
+      am('tich');
+    };
+  }
+  // Xem lại một vật ngoài trò (Túi đồ trong Sổ Nếp): lớp phủ riêng, đóng bằng nút, Esc hoặc chạm ra ngoài
+  function xemVat(v, G, thay, nutDong) {
+    var lop = document.createElement('div'), veTruoc = document.activeElement;
+    lop.className = 'kc-lop';
+    lop.innerHTML = theXem(v, G, thay, nutDong);
+    document.body.appendChild(lop);
+    ganLat(lop, v, G);
+    var dong = function () { lop.remove(); if (veTruoc && veTruoc.focus) veTruoc.focus(); };
+    lop.querySelector('.kc-dat').onclick = function (e) { e.stopPropagation(); dong(); };
+    lop.addEventListener('click', function (e) { if (e.target === lop) { e.stopPropagation(); dong(); } });
+    lop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); dong(); } });
+    lop.querySelector('.kc-dat').focus({ preventScroll: true });
   }
 
   function theXong(goc, G, cb) {
@@ -77,23 +114,9 @@
       var v = b.vat[k];
       dangXem = k;
       H.imNoi(goc);
-      phu.innerHTML = '<div class="tg-phu-the tt-xem kc-xem" role="dialog" aria-modal="true" aria-label="' + esc(v.ten) + '">' +
-        '<div class="kc-can" data-id="' + esc(v.id) + '"><img src="' + esc(v.anh) + '" alt="' + esc(v.ten) + '">' + giay(v, cb.thay) +
-          (v.lat && !v.anhDay ? KHAC : '') + '</div>' +
-        '<div class="tt-xem-chu"><b>' + esc(v.ten) + '</b><p>' + esc(cb.thay(v.moTa)) + '</p>' +
-        '<div class="hang-nut">' + (v.lat ? '<button type="button" class="nut-phu kc-lat" aria-pressed="false">' + esc(G.lat) + '</button>' : '') +
-        '<button type="button" class="nut-do-lon kc-dat">' + esc(G.dat) + '</button></div></div></div>';
+      phu.innerHTML = theXem(v, G, cb.thay, G.dat);
       phu.hidden = false;
-      var lat = phu.querySelector('.kc-lat');
-      if (lat) lat.onclick = function (e) {
-        e.stopPropagation();
-        var can = phu.querySelector('.kc-can'), dangLat = !can.classList.contains('lat');
-        can.classList.toggle('lat', dangLat);
-        if (v.anhDay) can.querySelector('img').src = dangLat ? v.anhDay : v.anh;
-        lat.setAttribute('aria-pressed', String(dangLat));
-        lat.textContent = dangLat ? G.latLai : G.lat;
-        am('tich');
-      };
+      ganLat(phu, v, G);
       phu.querySelector('.kc-dat').onclick = function (e) { e.stopPropagation(); dong(k); };
       phu.onkeydown = function (e) { if (e.key === 'Escape') { e.stopPropagation(); dong(k); } };
       phu.querySelector('.kc-dat').focus({ preventScroll: true });
@@ -130,5 +153,5 @@
     goc.querySelector('.kc-khoa').focus({ preventScroll: true });
   }
 
-  window.KetChuong = { moHop: moHop };
+  window.KetChuong = { moHop: moHop, xemVat: xemVat };
 })();

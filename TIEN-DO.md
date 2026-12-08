@@ -24,9 +24,9 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 | Phần | Tình trạng | Còn thiếu |
 |---|---|---|
-| Game Chương 1 (7 ải: 0–6) | **Xong, chơi trọn Ải 0–6** (08/12); kiểm tra tự động cả chương chạy qua trên laptop và điện thoại | Tranh Ải 6 (mục 5, đang dùng tạm); chữ chờ duyệt (mục 6) |
+| Game Chương 1 (7 ải: 0–6) | **Xong, chơi trọn Ải 0–6, đủ tranh** (08/12); kiểm tra tự động cả chương chạy qua trên laptop và điện thoại | Chữ chờ duyệt (mục 6) |
 | Chương 2–7 | Chỉ có đảo khóa trên bản đồ vòng năm | Kịch bản, tranh, trò chơi: chưa bắt đầu |
-| Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ, Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | Chữ "Thật ra" chờ duyệt |
+| Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ (3 vật của ông có nút Xem kỹ, thước lật được), Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | Chữ "Thật ra" chờ duyệt |
 | Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới | Thẻ "Mở chương" thành banner sự kiện (ý tưởng, chưa chốt) |
 | Tiện ích | Chạy 3/8: Lịch âm, Gieo quẻ, Lập kế hoạch | 5 ô "Sắp có" (M5): Văn khấn, Kiêng kỵ, Mâm lễ, Truyền thuyết, Hồ sơ huyền học |
 | Thư viện | Xong theo mockup 13, 14 (08/12): thư phòng, 3 chương, 6 cuộn thư, trang đọc; nhãn "Mới" khi qua ải liên quan, nút chơi ải liên quan | Chữ 5 bài (nhóm gửi). Ảnh gốc TV-01, TV-02_01..06 đã lắp (08/12) |
@@ -45,26 +45,19 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Ải 3 Làm mâm: điểm sáng trên ảnh mâm, 4 trò nấu (luộc gà có nắp nồi, gà vàng dần khi chín), bày mâm, ảnh mâm đăng nhóm gia đình; Dấu Hiểu H1.
 - Ải 4 Làm lễ: đón bác Cả (2 nét mặt), bảng kiểm 7 ô (2 ô bẫy) trên tranh bàn thờ NEN-15, thắp nến và châm hương, khấn trong đầu, cắm hương theo thứ tự cả nhà, chờ hương tàn và bà kể chuyện ông Khôi, đồng hồ 10:30→11:00; Dấu Hiểu H2; nhận vàng mã.
 - Ải 5 Tiễn ông Táo (08/12): mẹ đưa túi cá trong bếp; bố và Na đi bộ dọc bờ ao (tranh NEN-17b); chọn bến trên tranh ao NEN-17 (xem ảnh cận cảnh từng chỗ); thả cá trên NEN-19 (kéo túi sát mặt nước, vuốt chậm để nghiêng, cá tự bơi ra, bỏ túi vào thùng rác); chọn chỗ hóa ở sân sau; hóa bộ mũ rồi 3 xấp vàng mã trong chậu sắt (lửa bùng rồi nhỏ dần, tro đọng lại), dội xô nước cho tắt; bà "Ông Táo về trời nhẹ nhàng rồi."; Dấu Giữ G2. Túi cá, vàng mã rời Túi đồ.
-- Ải 6 Kết chương (08/12): bữa cơm tối 23 (`c1-gian-nha-toi`); bà đếm Dấu Nếp trên Sổ (5 dấu đóng lần lượt, tổng dấu, tổng sao cả chương, "Cháu hiểu nhà mình rồi đấy."); chạm hộp trên tủ, tay bà bó bột nên người chơi mở khóa giúp; 3 vật nổi lên, chạm xem cận cảnh (giấy ghi việc chữ tay web viết, thước có nút Lật thấy chữ khắc mờ, mảnh giấy ghi dở nhòe cuối); 3 vật vào Túi đồ, Sổ ghi một dòng; ba câu treo của cô Thu và bà; màn Hết chương (tổng dấu, sao, 3 vật, quà 50 xu + 1 kim cương một lần, thẻ nhá Chương 2). Không chấm sao. Xong chương thì đảo Mùng Một trên bản đồ các chương hiện "Sắp mở".
+- Ải 6 Kết chương (08/12): bữa cơm tối 23 (`c1-gian-nha-toi`); bà đếm Dấu Nếp trên Sổ (5 dấu đóng lần lượt, tổng dấu, tổng sao cả chương, "Cháu hiểu nhà mình rồi đấy."); chạm hộp trên tủ, tay bà bó bột nên người chơi mở khóa giúp; 3 vật nổi lên, chạm xem cận cảnh (giấy ghi việc chữ tay web viết, thước có nút Lật thấy chữ khắc mờ, mảnh giấy ghi dở nhòe cuối); 3 vật vào Túi đồ, Sổ ghi một dòng; ba câu treo của cô Thu và bà; màn Hết chương (tổng dấu, sao, 3 vật, quà 50 xu + 1 kim cương một lần, thẻ nhá Chương 2). Màn Hết chương có dòng "Góc vỡ lẽ: đã mở N/9 ô" và nút Xem trong Sổ. Không chấm sao. Xong chương thì đảo Mùng Một trên bản đồ các chương hiện "Sắp mở".
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
 1. **Duyệt chữ Chương 1**: câu Claude viết ở Ải 6 (`moc-6.json` → `ghiChuCau`) và 9 ô Góc vỡ lẽ (`khu.json` → `thuVien.the[].thatRa`; ô "Bà Táo đứng giữa" nên soát lại nguồn). Duyệt xong đổi `trangThai` thành `da-duyet`.
-2. Lắp tranh Ải 6 khi nhóm gửi (mục 5): mỗi tranh chỉ cần lưu file và thêm một trường trong `moc-6.json`.
-3. Chương 2 "Mùng Một, chùa Đa": chưa có đặc tả. Mở đầu nối từ câu hỏi treo (ông định trả lại cái gì, cho ai) và 3 vật trong Túi đồ.
-4. Đố nhanh hằng ngày (mốc M5, làm cùng tiện ích Kiêng kỵ). Âm thanh: đang là âm tạm; nhóm thu tiếng thật thì thay.
+2. Chương 2 "Mùng Một, chùa Đa": chưa có đặc tả. Mở đầu nối từ câu hỏi treo (ông định trả lại cái gì, cho ai) và 3 vật trong Túi đồ.
+3. Đố nhanh hằng ngày (mốc M5, làm cùng tiện ích Kiêng kỵ). Âm thanh: đang là âm tạm; nhóm thu tiếng thật thì thay.
 
 ## 5. Ảnh cần nhóm vẽ và gửi lại
 
 Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên màn đẹp. Ảnh tạm hiện tại cắt từ mockup bằng `tests/cat_tam_mockup.py`; có ảnh gốc thì lưu đè đúng tên file ở cột cuối.
 
-**Game · Ải 6** (web đang dùng tạm, có tranh thì lưu file rồi thêm trường ghi ở cột cuối)
-
-| Mã | Ảnh | Khổ | Mô tả | File |
-|---|---|---|---|---|
-| VAT-13b | Hộp cũ lúc đóng | 1200×1200, PNG nền trong suốt | Đúng chiếc hộp VAT-13, cùng khung và góc nhìn, nắp đóng, khóa đồng đang cài, phủ bụi mỏng. Để lúc mở hộp hình không bị giật. Đang tạm: ảnh hộp mở làm tối đi. | `anh/vat/hop-cu-dong.webp` (thêm `"anhDong"` vào `hop` của bước `mo-hop`) |
-| VAT-14_02b | Mặt dưới thước | 1000×1000, PNG nền trong suốt | Thước VAT-14_02 lật ngửa mặt đáy, cùng khung; vài nét chữ khắc mờ, không đọc được. Đang tạm: web lật ảnh và vẽ nét khắc. | `anh/vat/thuoc-day.webp` (thêm `"anhDay"` vào vật `thuoc-go`) |
-| KC-01 | Thẻ giới thiệu Chương 2 | 2400×1350 | Chùa Đa ở làng bên, gốc đa lớn trước cổng, sương sớm mùng Một. Không người, không chữ. Đang tạm: ảnh đảo Mùng Một. | `anh/ui/sap-chuong-2.webp` (đổi `sapToi.nen` ở bước `ket-chuong`) |
+**Game:** đủ tranh cho Chương 1. Đợt 6 (08/12, `tranh-goc/dot-6/`): VAT-13b hộp đóng, VAT-14_02b mặt dưới thước, KC-01 thẻ Chương 2, đã lắp (`tests/xu_ly_tranh_5.py`; hộp mở và hộp đóng cắt chung một khung).
 
 Đã lắp 08/12 (đợt 5, `tranh-goc/dot-5/`, nén bằng `tests/xu_ly_tranh_5.py`): NEN-15 sửa ảnh thờ ông Khôi (bố cục giữ nguyên, không phải đo lại), NEN-17b bờ ao, TV-01, TV-02_01..06, khăn vàng, khung đại diện, QT-01, NV-01_0, NV-01_02.
 
@@ -97,6 +90,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 - Cửa hàng: 30 món của nhóm (tên, giá demo, nhãn theo `tranh-goc/cua-hang/Danh-muc.csv`); bỏ bình đào, tranh cá đôi, đèn lụa, áo ngũ thân; giữ khăn vàng (có sẵn) và khung đại diện ở mục Giao diện. Mua thật bằng xu, lưu trên máy (`TrangThai.muaDo`). Tủ đồ: mỗi chỗ mặc (áo, quần, đai, đầu, khoác, vai, khăn, cầm tay, khung) một món; mặc đủ 4 món của một bộ thì hiện ảnh mặc trọn bộ. Quà thật là mẫu đề xuất: nút "Chọn sản phẩm" mở thẻ "Đặt trước sắp mở".
 - Ải 5 (08/12): mẹ đưa túi cá ở bếp; hóa bộ mũ trước rồi 3 xấp vàng mã, cuối cùng dội xô nước; tranh NEN-17 không có lối đi nên cảnh đi bộ tạm làm trên tranh sân trước, NEN-17 dùng làm bảng chọn bến (chờ tranh NEN-17b).
 - Ải 6 (chốt 08/12): Sổ mở, dấu hiện dần, tổng dấu và sao, quà xong chương một lần; tay bà bó bột nên người chơi mở khóa hộp, chạm 3 vật (thước có nút Lật, chữ khắc mờ không đọc được, để dành Chương 2), 3 vật vào Túi đồ; màn Hết chương nhá Chương 2, nút về bản đồ các chương.
+- Túi đồ (08/12): vật trong `soNep.xemVat` (`chung.json`) có nút Xem kỹ, mở lại thẻ cận cảnh của bước `mo-hop` Ải 6 (`KetChuong.xemVat`).
 - Góc vỡ lẽ (chốt 08/12): qua ải nào thì ô của ải đó tự mở (tính cả ải đã qua từ trước, theo `moc.xong`); màn qua ải ghi "Mở N ô Góc vỡ lẽ" kèm nút xem trong Sổ; ô hiện "Tưởng là…", chạm thì ô giãn cả hàng, hiện "Thật ra…".
 - **Cốt truyện Chương 1 giữ như cũ** (đã chốt 08/12): không làm theo file "NẾP VIỆT Chặng 1. Giữ lửa tiễn táo.xlsx" của nhóm.
 - Lập kế hoạch (mockup 05): lịch hẹn bên trái, form bên phải, dự chi và tải .ics ở dưới, gợi ý theo dịp ở cuối; "Nhắc trước" thành lời nhắc trong file .ics.
