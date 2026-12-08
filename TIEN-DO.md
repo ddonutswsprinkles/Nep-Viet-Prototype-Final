@@ -66,7 +66,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 ## 6. Duyệt chữ
 
 - **08/12: chủ dự án đã duyệt hết** chữ đang chờ (danh sách A–I gồm trang chủ, chat, Góc vỡ lẽ, câu game Ải 0–6, giá đi chợ, quà chương, câu vui, 12 quẻ, gợi ý Lập kế hoạch, ngày lễ, chữ lấy từ mockup). Mọi file trong `noi-dung/` đã đổi `trangThai` thành `da-duyet`; chữ "chờ duyệt" ở chân trang và màn mở đầu game đã bỏ.
-- J (phần Claude thêm vào cẩm nang), K (ô vỡ lẽ 4, 6): đã duyệt 08/12. Chờ duyệt: `DUYET.md` mục L.
+- J (phần Claude thêm vào cẩm nang), K (ô vỡ lẽ 4, 6): đã duyệt 08/12. L (nối cẩm nang với trang chủ, game, chat): đã duyệt 08/12. `DUYET.md` hiện trống.
 - Còn đánh dấu mẫu: phần Nên/Kiêng của post-it trên trang chủ (`trang-chu.json` → `postit.lichXua`, `laMau: true`) là nội dung mẫu cố định, chưa tính theo ngày; chủ dự án chọn giữ chữ mẫu, bỏ nhãn "chờ duyệt" (08/12).
 - Chữ Claude viết từ nay: ghi "chờ duyệt" trong ghi chú của file nội dung và thêm dòng có mã vào `DUYET.md`.
 
