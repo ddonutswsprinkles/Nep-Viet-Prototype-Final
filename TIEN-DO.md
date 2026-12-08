@@ -61,7 +61,6 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 | Mã | Ảnh | Khổ | Mô tả | File |
 |---|---|---|---|---|
 | NEN-15 (sửa) | Bàn thờ đủ lễ | giữ nguyên 2400×1350 | Chỉ sửa ảnh thờ thành ông Khôi giống ảnh album Ải 1: tóc ngắn bạc, áo sơ mi, không râu, không khăn xếp. Giữ nguyên mọi chỗ khác để khỏi đo lại. | `tranh-goc/bo-sung/NEN-15.jpg` |
-
 | NEN-17b (mới) | Bờ ao làng để đi bộ | 2400×1200 | Đường đất ven ao nhìn ngang như NEN-17 nhưng chừa một dải đường đi phía trước (khoảng 1/4 dưới tranh trống, không có vật che), để bố và Na đi dọc bờ tới bến phía nam. Không chữ, không người. Hiện đang tạm cho đi bộ trên tranh sân trước. | `anh/nen/c1-bo-ao.webp` |
 
 Ải 6 sẽ báo thêm tranh sau khi chốt đặc tả.
@@ -87,7 +86,6 @@ Mỗi bài chỉ cần một tranh, giữ vật chính ở giữa: web tự lấ
 | Mã | Ảnh | Khổ | Mô tả | File |
 |---|---|---|---|---|
 | NV-01_0 | Nhân vật không khăn | 690×1520 (gấp đôi khung `mit.webp` 345×760), PNG nền trong suốt | Đúng dáng, đúng chỗ đứng như `mit.webp` nhưng không quàng khăn vàng, để cởi khăn thì hình đổi theo. | `anh/nv/mit-khong-khan.webp` (khai báo `anhKhongDo` trong `khu.json` → `nha.dienMao`) |
-| NV-01_01 | Lớp áo ngũ thân | 690×1520, PNG nền trong suốt | Chỉ vẽ chiếc áo ngũ thân xanh cổ vịt hoa sen, khớp đúng dáng nhân vật, đặt chồng lên là vừa. | `anh/nv/lop-ao-ngu-than.webp` (khai báo `lop` của món trong `khu.json` → `shop.do`) |
 | NV-01_02 | Lớp khăn vàng | 690×1520, PNG nền trong suốt | Chỉ vẽ chiếc khăn vàng, khớp cổ nhân vật. | `anh/nv/lop-khan-vang.webp` |
 
 Khung đại diện là đồ giao diện, không mặc lên người, nên không cần lớp.
