@@ -7,6 +7,7 @@
     Le.pipHuong(n, giay, chu) khung nhỏ góc màn: bát hương với n nén đang cháy dần trong giay giây
   Bàn thờ đủ lễ là tranh NEN-15 (anh/game/ban-tho-du-le.webp) vẽ sẵn mâm, hoa quả, bộ mũ, vàng mã và hai nến chưa thắp.
   Web chỉ đặt thêm: lửa nến, vùng sáng khi kiểm đồ lễ, điểm chạm. Đổi tranh thì đo lại NEN_BT và CHO.
+  Tranh đã lật ngang (08/12) cho hoa bên phải người đứng nhìn (đông bình tây quả); tọa độ theo tranh đã lật.
   cb: { C, thay(chu), nguoi(ai), sai(), xong() } như tro-nho.js.
 */
 (function () {
@@ -18,12 +19,12 @@
   function am(ten) { if (window.AmThanh) AmThanh.phat(ten); }
 
   // Chỗ trên tranh NEN-15 (% tranh). Nến: [x, y] là đầu bấc. Vùng sáng: [x, y, rộng, cao] tính từ tâm.
-  var NEN_BT = [{ id: 'nen-trai', x: 37.1, y: 37.2 }, { id: 'nen-phai', x: 62.5, y: 37.2 }];
+  var NEN_BT = [{ id: 'nen-trai', x: 37.5, y: 37.2 }, { id: 'nen-phai', x: 62.9, y: 37.2 }];
   var VUNG = {
-    mam: [35, 85, 40, 28], qua: [73, 44, 13, 15], mu: [70.5, 83, 28, 26], nuoc: [50, 53.6, 5, 6], huong: [50, 44, 31, 19]
+    mam: [65, 85, 40, 28], qua: [27, 44, 13, 15], mu: [29.5, 83, 28, 26], nuoc: [50, 53.6, 5, 6], huong: [50, 44, 31, 19]
   };
   var CHO = {                     // điểm chạm của từng nhóm đồ lễ trong bảng kiểm (% tranh)
-    mam: [35, 84], qua: [73, 44], mu: [70.5, 82], nuoc: [50, 54.5], huong: [37.1, 41]   // hương: chấm ở nến trái, để khỏi chồng chén nước trên điện thoại
+    mam: [65, 84], qua: [27, 44], mu: [29.5, 82], nuoc: [50, 54.5], huong: [62.9, 41]   // hương: chấm ở nến phải, để khỏi chồng chén nước trên điện thoại
   };
 
   // Bàn thờ đủ lễ. lop: lớp thêm; them: HTML đặt thêm lên trên (điểm chạm…)
@@ -36,7 +37,7 @@
       return '<button type="button" class="le-nen" data-nen="' + n.id + '" aria-label="' + esc(b.chu && b.chu.tenNen || 'Ngọn nến') + '" style="left:' + n.x + '%;top:' + n.y + '%">' +
         '<i class="le-lua" aria-hidden="true"></i></button>';
     }).join('');
-    return H.bang({ nen: 'anh/game/ban-tho-du-le.webp', ty: 16 / 9, catDt: [16, 85] }, 'le-ban ' + (lop || ''), vung + nen + (them || ''));
+    return H.bang({ nen: 'anh/game/ban-tho-du-le.webp', ty: 16 / 9, catDt: [15, 84] }, 'le-ban ' + (lop || ''), vung + nen + (them || ''));
   }
   function sang(goc, nhom) {
     goc.querySelectorAll('[data-nhom="' + nhom + '"]').forEach(function (el) {

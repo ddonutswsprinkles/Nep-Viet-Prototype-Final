@@ -142,7 +142,7 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 - `"loai": "kiem-le"`: bảng kiểm. Mỗi ô trong `o` có `nhom`, `chu`; ô đúng có `"dung": true`, ô bẫy có `ai` (người nhắc) và `sai` (lời nhắc). Chạm ô bẫy tính một lỗi, mỗi ô chỉ tính một lần.
 - `"loai": "thap-huong"`, `"khan"`, `"cam-huong"`: thắp hai nến và châm hương, lặng một nhịp để khấn, cắm hương rồi cả nhà thắp theo `thuTu`.
 - `"loai": "huong-tan"`: khung nhỏ góc màn có hương cháy trong `giay` giây; bà kể từng câu trong `loi`; câu có `"hop": [x, y, z]` thì máy quay lia tới hộp đồ cũ (`hopO`) và hộp lóe sáng.
-- Bàn thờ đủ lễ trong bảng kiểm và lúc thắp nến là tranh NEN-15 (`anh/game/ban-tho-du-le.webp`). Trong `js/le-cung.js`: `NEN_BT` là đầu bấc hai nến (chỗ đặt lửa), `VUNG` là vùng sáng của từng nhóm đồ lễ, `CHO` là điểm chạm trong bảng kiểm (đều tính theo % tranh). Thay tranh khác bố cục thì đo lại ba biến này.
+- Bàn thờ đủ lễ trong bảng kiểm và lúc thắp nến là tranh NEN-15 (`anh/game/ban-tho-du-le.webp`), đã lật ngang để lọ hoa ở bên phải người đứng nhìn (đông bình tây quả). Trong `js/le-cung.js`: `NEN_BT` là đầu bấc hai nến (chỗ đặt lửa), `VUNG` là vùng sáng của từng nhóm đồ lễ, `CHO` là điểm chạm trong bảng kiểm (đều tính theo % tranh). Thay tranh khác bố cục thì đo lại ba biến này.
 - Nén tranh bổ sung: `python3 tests/xu_ly_tranh_bo_sung.py` (đọc `tranh-goc/bo-sung/`, ghi WebP vào `anh/`).
 
 ### Ải 5 Tiễn ông Táo

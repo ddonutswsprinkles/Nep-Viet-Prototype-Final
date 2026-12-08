@@ -7,8 +7,9 @@
       cb.xemAnh(sau)  mở ảnh năm ngoái
       cb.thay(chu)    thay {ten}…
       cb.xong()       đặt đủ, người chơi bấm nút cuối
-  Đáp án theo ảnh ALB-01: lọ hoa bên trái, chân nến hai bên, ảnh ông Khôi ở giữa phía sau, bát hương trước ảnh,
-  chén nước trước bát hương, bút chì gác cạnh chân khung ảnh, đĩa hoa quả bên phải.
+  Đáp án theo ảnh ALB-01: lọ hoa bên phải người đứng nhìn (đông bình tây quả, tính từ trong bàn thờ nhìn ra), chân nến hai bên,
+  ảnh ông Khôi ở giữa phía sau, bát hương trước ảnh, chén nước trước bát hương, bút chì gác cạnh chân khung ảnh, đĩa hoa quả bên trái.
+  Tranh NEN-06 và ALB-01, 02 của nhóm vẽ hoa bên trái nên đã lật ngang (08/12); tọa độ dưới đây theo tranh đã lật.
   Tọa độ theo % khung bàn thờ (1680×877): x là giữa món, y là đáy món (chỗ món chạm mặt bàn). w: bề ngang món theo % bề ngang khung; r: rộng chia cao của ảnh.
   BanTho.choi(goc, b, cb, cau) dùng chung cho trò bày mâm (Ải 3): cau = { nen, ty (rộng chia cao của nền), mon, trongKhay (món bắt đầu ở khay, đã sạch), lop }.
     Món của cau có thể ghi "tam": [x, y] (tâm món) thay cho "o": [x, đáy món], hợp với vật nhìn từ trên xuống như đĩa trên mâm.
@@ -22,14 +23,14 @@
 
   // Tám món (đôi chân nến là hai món cùng nhóm, đặt chỗ nào trong hai chỗ cũng đúng)
   var MON = [
-    { id: 'anh', anh: 'anh/vat/anh-ong.webp', ten: 'Ảnh ông Khôi', w: 22.8, r: 0.829, o: [50, 67.7], dau: [72, 70, 8] },
-    { id: 'lo-hoa', anh: 'anh/vat/lo-hoa.webp', ten: 'Lọ hoa', w: 18.4, r: 0.764, o: [15.7, 70.8], dau: [40, 71, -6] },
-    { id: 'nen-1', anh: 'anh/vat/nen.webp', nhom: 'nen', ten: 'Chân nến', w: 7.5, r: 0.481, o: [32.9, 71.5], dau: [56, 72, 12] },
-    { id: 'nen-2', anh: 'anh/vat/nen.webp', nhom: 'nen', ten: 'Chân nến', w: 7.5, r: 0.481, o: [67.9, 71.5], dau: [91, 77, -9] },
-    { id: 'bat-huong', anh: 'anh/vat/bat-huong.webp', ten: 'Bát hương', w: 10.75, r: 0.831, o: [50, 71.5], dau: [24, 75, -5] },
-    { id: 'dia-qua', anh: 'anh/vat/dia-qua.webp', ten: 'Đĩa hoa quả', w: 16.35, r: 1.132, o: [84, 71.5], dau: [62, 80, 4] },
-    { id: 'but-chi', anh: 'anh/vat/but-chi.webp', ten: 'Bút chì của ông Khôi', w: 7.2, r: 1.082, o: [61.1, 69.2], dau: [82, 79, 30] },
-    { id: 'chen-nuoc', anh: 'anh/vat/chen-nuoc.webp', ten: 'Chén nước', w: 4.9, r: 1.005, o: [50, 76.2], dau: [11, 79, 14] }
+    { id: 'anh', anh: 'anh/vat/anh-ong.webp', ten: 'Ảnh ông Khôi', w: 22.8, r: 0.829, o: [50, 67.7], dau: [28, 70, -8] },
+    { id: 'lo-hoa', anh: 'anh/vat/lo-hoa.webp', ten: 'Lọ hoa', w: 18.4, r: 0.764, o: [84.3, 70.8], dau: [60, 71, 6] },
+    { id: 'nen-1', anh: 'anh/vat/nen.webp', nhom: 'nen', ten: 'Chân nến', w: 7.5, r: 0.481, o: [67.1, 71.5], dau: [44, 72, -12] },
+    { id: 'nen-2', anh: 'anh/vat/nen.webp', nhom: 'nen', ten: 'Chân nến', w: 7.5, r: 0.481, o: [32.1, 71.5], dau: [9, 77, 9] },
+    { id: 'bat-huong', anh: 'anh/vat/bat-huong.webp', ten: 'Bát hương', w: 10.75, r: 0.831, o: [50, 71.5], dau: [76, 75, 5] },
+    { id: 'dia-qua', anh: 'anh/vat/dia-qua.webp', ten: 'Đĩa hoa quả', w: 16.35, r: 1.132, o: [16, 71.5], dau: [38, 80, -4] },
+    { id: 'but-chi', anh: 'anh/vat/but-chi.webp', ten: 'Bút chì của ông Khôi', w: 7.2, r: 1.082, o: [38.9, 69.2], dau: [18, 79, -30] },
+    { id: 'chen-nuoc', anh: 'anh/vat/chen-nuoc.webp', ten: 'Chén nước', w: 4.9, r: 1.005, o: [50, 76.2], dau: [89, 79, -14] }
   ];
   // Tâm món khi đứng ở chỗ đúng (để so với điểm thả)
   function tam(m, ty) { return [m.o[0], m.o[1] - (m.w / m.r) * (ty || TY_BAN) / 2]; }

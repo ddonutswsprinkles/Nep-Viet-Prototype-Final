@@ -1,6 +1,6 @@
 # Nén 8 ảnh bổ sung (tranh-goc/bo-sung/) sang WebP trong anh/. Chạy: python3 tests/xu_ly_tranh_bo_sung.py
 import os
-from PIL import Image
+from PIL import Image, ImageOps
 
 GOC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tranh-goc', 'bo-sung')
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'anh')
@@ -18,7 +18,8 @@ def luu(im, ra, q=80, rong=None, cat=None):
     im.save(ra, 'WEBP', quality=q, method=6)
     print(f'{os.path.relpath(ra, WEB):30s} {im.size}  {os.path.getsize(ra) // 1024} KB  r={im.width / im.height:.3f}')
 
-luu(mo('NEN-15.jpg', 'RGB'), f'{WEB}/game/ban-tho-du-le.webp', 80, rong=2000)    # bàn thờ đủ lễ (Ải 4: bảng kiểm, thắp nến)
+# NEN-15 lật ngang để hoa bên phải người đứng nhìn (đông bình tây quả). Nếu nhóm vẽ lại hoa bên phải thì bỏ ImageOps.mirror và đo lại js/le-cung.js
+luu(ImageOps.mirror(mo('NEN-15.jpg', 'RGB')), f'{WEB}/game/ban-tho-du-le.webp', 80, rong=2000)    # bàn thờ đủ lễ (Ải 4: bảng kiểm, thắp nến)
 luu(mo('NEN-20.jpg', 'RGB'), f'{WEB}/nen/c1-san-sau.webp', 78, rong=2000)         # sân sau (Ải 5: chọn chỗ hóa vàng)
 luu(mo('NV-09_02.png', 'RGBA'), f'{WEB}/nv/bac-ca-xem-lich.webp', 82)             # bác Cả xem lịch, giữ khung 640×960 như bac-ca.webp
 luu(mo('NV-09_03.png', 'RGBA'), f'{WEB}/nv/bac-ca-cuoi.webp', 82)                 # bác Cả cười

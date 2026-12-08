@@ -60,7 +60,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 
 | Mã | Ảnh | Khổ | Mô tả | File |
 |---|---|---|---|---|
-| NEN-15 (sửa) | Bàn thờ đủ lễ | giữ nguyên 2400×1350 | Chỉ sửa ảnh thờ thành ông Khôi giống ảnh album Ải 1: tóc ngắn bạc, áo sơ mi, không râu, không khăn xếp. Giữ nguyên mọi chỗ khác để khỏi đo lại. | `tranh-goc/bo-sung/NEN-15.jpg` |
+| NEN-15 (sửa) | Bàn thờ đủ lễ | giữ nguyên 2400×1350 | Chỉ sửa ảnh thờ thành ông Khôi giống ảnh album Ải 1: tóc ngắn bạc, áo sơ mi, không râu, không khăn xếp. Giữ nguyên mọi chỗ khác để khỏi đo lại (web tự lật ngang tranh, nhóm không cần đổi chỗ lọ hoa). | `tranh-goc/bo-sung/NEN-15.jpg` |
 | NEN-17b (mới) | Bờ ao làng để đi bộ | 2400×1200 | Đường đất ven ao nhìn ngang như NEN-17 nhưng chừa một dải đường đi phía trước (khoảng 1/4 dưới tranh trống, không có vật che), để bố và Na đi dọc bờ tới bến phía nam. Không chữ, không người. Hiện đang tạm cho đi bộ trên tranh sân trước. | `anh/nen/c1-bo-ao.webp` |
 
 Ải 6 sẽ báo thêm tranh sau khi chốt đặc tả.
@@ -120,6 +120,7 @@ Khung đại diện là đồ giao diện, không mặc lên người, nên khô
 - Thư viện: bài gắn ải (`ai` trong `khu.json`); qua ải đó mà chưa mở bài thì cuộn thư hiện "Mới". Cuối bài có nút chơi ải liên quan (mở đường ải Chương 1); bài của chương chưa mở thì nút dẫn về bản đồ các chương.
 - Mockup mới vẫn có mục "Tiện ích" trên menu laptop và logo cũ: giữ menu không có Tiện ích và logo mới. Nút "Hỏi Nếp Việt" để mốc M5.
 - Bàn thờ trong album (Ải 1) và bàn thờ thật: dùng NEN-06 và 8 món VAT-01; NEN-04 nhìn xa giữ nguyên.
+- Đông bình tây quả (chốt 08/12): người đứng nhìn vào thấy lọ hoa bên phải, đĩa quả bên trái. Tranh nhóm vẽ ngược nên web lật ngang NEN-06 (`ban-tho-trong`), ALB-01, 02 (`nam-ngoai`, `hai-nam`), NEN-15 (`ban-tho-du-le`, lật trong `tests/xu_ly_tranh_bo_sung.py`) và bút chì; tọa độ Ải 1 (`js/ban-tho.js`) và Ải 4 (`js/le-cung.js`) đã soi gương theo. Ảnh ông Khôi ALB-03 và NEN-04 giữ nguyên.
 
 ## 8. Kỹ thuật cần biết
 

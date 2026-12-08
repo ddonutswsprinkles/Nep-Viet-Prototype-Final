@@ -3,7 +3,7 @@
   "so": 1,
   "ten": "Dọn bàn thờ",
   "thoiGian": "Chiều 22 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 1 theo file Hướng dẫn cách chơi Chặng 01. Ảnh album là ALB-01..03, trò dọn dùng NEN-06 và VAT-01 (js/ban-tho.js), khớp đáp án: ảnh ở giữa, bát hương trước ảnh, nến hai bên, hoa trái, quả phải, nước phía trước, bút chì cạnh chân khung ảnh. Sao tính theo số lần đặt sai: 0 lần 3 sao, 1–2 lần 2 sao, nhiều hơn 1 sao.",
+  "ghiChu": "Kịch bản Ải 1 theo file Hướng dẫn cách chơi Chặng 01. Ảnh album là ALB-01..03, trò dọn dùng NEN-06 và VAT-01 (js/ban-tho.js), khớp đáp án: ảnh ở giữa, bát hương trước ảnh, nến hai bên, hoa phải, quả trái (người đứng nhìn; tranh NEN-06, ALB-01, 02 đã lật ngang 08/12 cho đúng đông bình tây quả), nước phía trước, bút chì cạnh chân khung ảnh. Sao tính theo số lần đặt sai: 0 lần 3 sao, 1–2 lần 2 sao, nhiều hơn 1 sao.",
   "canh": {
     "gian-nha-chinh": {
       "anh": "anh/nen/c1-gian-nha.webp",
@@ -157,7 +157,7 @@
       "tieuDe": "Bà đóng Dấu Hỏi",
       "ghi": {
         "nhan": "nha",
-        "chu": "Bàn thờ nhà họ Lê: ảnh ở giữa, bát hương trước ảnh, nến hai bên, hoa trái, quả phải, nước phía trước. Cây bút chì của ông Khôi luôn để cạnh khung ảnh."
+        "chu": "Bàn thờ nhà họ Lê: ảnh ở giữa, bát hương trước ảnh, nến hai bên, đứng nhìn vào thì hoa bên phải, quả bên trái, nước phía trước. Cây bút chì của ông Khôi luôn để cạnh khung ảnh."
       },
       "nut": "Tiếp"
     },
