@@ -8,7 +8,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Web tĩnh: HTML, CSS, JS thuần, đổi trang bằng `#`. Nội dung chữ nằm trong `noi-dung/*.json`. Tiến độ người chơi lưu trên máy (localStorage).
 - Chạy thử: `python3 -m http.server 8000` trong thư mục gốc repo, mở `http://localhost:8000`.
 - Đăng web: đẩy lên nhánh `main`, GitHub Pages tự cập nhật sau khoảng 1–2 phút.
-- **Mỗi lần đẩy main thì đồng bộ luôn trang artifacts "Nếp Việt"** (slug `0f38e8da-3b28-4a3a-9595-9d788b5651bc`, đang công khai): chỉ gửi các file đã đổi (`index.html`, `favicon.png`, `css/`, `js/`, `noi-dung/`, `anh/`), không gửi `tranh-goc/`, `tests/`, file `.md`. Đã chốt 08/12. Lấy danh sách file cần gửi bằng `git diff --name-only <commit đồng bộ gần nhất> HEAD`. **Đồng bộ gần nhất: commit `63f6a4b`** (08/12, bản artifacts `1796702113-4ead`).
+- **Mỗi lần đẩy main thì đồng bộ luôn trang artifacts "Nếp Việt"** (slug `0f38e8da-3b28-4a3a-9595-9d788b5651bc`, đang công khai): chỉ gửi các file đã đổi (`index.html`, `favicon.png`, `css/`, `js/`, `noi-dung/`, `anh/`), không gửi `tranh-goc/`, `tests/`, file `.md`. Đã chốt 08/12. Lấy danh sách file cần gửi bằng `git diff --name-only <commit đồng bộ gần nhất> HEAD`. **Đồng bộ gần nhất: commit `ec2be3f`** (08/12, bản artifacts `1796702273-bfbc`).
 - **Làm bằng tài khoản Claude khác** (chốt 08/12): chỉ đẩy main, **không đồng bộ artifacts**, xem web ở GitHub Pages https://ddonutswsprinkles.github.io/Nep-Viet-Prototype-Final/. Trang artifacts chỉ tài khoản Claude đã tạo ra nó mới cập nhật được. Khi quay lại tài khoản đó thì đồng bộ một lượt phần chênh từ commit đồng bộ gần nhất ở trên tới HEAD (cách lấy danh sách file như trên), rồi ghi lại commit đồng bộ mới.
 
 ## 2. Cách làm việc với chủ dự án (bắt buộc)
