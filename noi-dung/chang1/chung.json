@@ -1,5 +1,5 @@
 {
-  "trangThai": "cho-duyet",
+  "trangThai": "da-duyet",
   "ghiChu": "Dữ liệu dùng chung cho cả Chương 1: nhân vật, ba loại Dấu, nhãn Sổ Nếp, dữ liệu theo miền. hinh của nhân vật: ảnh tách nền dùng trong cảnh đi lại (dung: ảnh đứng; di: các khung bước chân; huong: 1 nếu nhân vật nhìn sang phải, -1 nếu nhìn sang trái; cao: chiều cao theo % chiều cao tranh nền; ty: rộng chia cao). Ảnh trong anh/nv/ là ảnh tạm; người chơi có thể khai báo hai bản { nam: {...}, nu: {...} }. anhNoi: tranh người nói mặc định (khung 640×960 chung cho mọi nhân vật); cam: các nét mặt khác, chọn bằng \"cam\" ở từng bước; dau: ảnh đầu tròn cho câu vui trên bản đồ; hinh: sprite trong cảnh đi lại (huong 1 = nhìn sang phải, cao = % chiều cao tranh, ty = rộng/cao).",
   "nhanVat": {
     "ba": {
@@ -217,7 +217,6 @@
   },
   "chamDeTiep": "Chạm để tiếp",
   "daGhiSo": "Sổ Nếp vừa ghi: {chu}",
-  "nhanChoDuyet": "Nội dung chờ duyệt",
   "tiepTuc": "Tiếp tục",
   "chonLoi": "Bạn đáp:",
   "banNhan": "Bạn nhận được",
@@ -233,7 +232,7 @@
     "con": "Còn {tien}",
     "daTra": "Đã trả {tien}",
     "vuaDu": "Vừa khít tiền mẹ đưa, không thừa không thiếu.",
-    "ghiChu": "Giá tạm, chờ duyệt: mũ và vàng mã 50.000đ, 3 con cá 60.000đ, hoa quả 90.000đ, phong bì 200.000đ.",
+    "ghiChu": "Giá đã duyệt 08/12: mũ và vàng mã 50.000đ, 3 con cá 60.000đ, hoa quả 90.000đ, phong bì 200.000đ.",
     "dong": [
       {
         "id": "mu",

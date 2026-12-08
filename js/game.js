@@ -795,7 +795,7 @@
   var VE = {
     'mo-dau': function (b, the) {
       the.innerHTML = '<p class="nhan-nho">' + esc(b.nhan) + '</p><h2>' + esc(b.tieuDe) + '</h2><p class="mo-ta">' + esc(thay(b.chu)) + '</p>' +
-        '<p class="ghi">' + esc(b.ghi) + ' · ' + esc(C.nhanChoDuyet) + '</p>' +
+        '<p class="ghi">' + esc(b.ghi) + '</p>' +
         '<button class="nut-do-lon" id="c-nut" type="button">' + esc(b.nut) + bt('mui-ten') + '</button>';
       the.onclick = null;
       $('c-nut').addEventListener('click', tiep);

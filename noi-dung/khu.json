@@ -25,7 +25,7 @@
       "trangThai": "Mở sau Chương 1"
     },
     "mienKhac": "Miền Trung, Miền Nam: sắp mở",
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "nutTiep": "Chơi tiếp",
     "nutXemLai": "Xem lại Mốc 0",
     "moSau": "mở ở bản sau",
@@ -37,8 +37,8 @@
     "daXoa": "Đã xóa tiến độ. Bắt đầu lại nhé!"
   },
   "lich": {
-    "trangThai": "cho-duyet",
-    "ghiChu": "Trang Lịch âm theo mockup 15-Lich-am-thang-2: lịch xé từng tháng, mỗi ô có ngày dương và ngày âm, chạm một ngày để xem bên phải. Danh sách ngày lễ theo âm lịch chờ duyệt; tranh minh họa lấy từ đồ trang trí CH-04 của nhóm vẽ.",
+    "trangThai": "da-duyet",
+    "ghiChu": "Trang Lịch âm theo mockup 15-Lich-am-thang-2: lịch xé từng tháng, mỗi ô có ngày dương và ngày âm, chạm một ngày để xem bên phải. Danh sách ngày lễ theo âm lịch đã duyệt 08/12; tranh minh họa lấy từ đồ trang trí CH-04 của nhóm vẽ.",
     "vet": "Tiện ích",
     "vetLich": "Lịch âm",
     "tieuDe": "Lịch làng Nếp",
@@ -137,8 +137,8 @@
     "hoiMoTa": "Hỏi nhanh về phong tục, ngày giờ, lễ cúng của nhà mình. Tính năng đang làm, có ở bản sau."
   },
   "shop": {
-    "_ghiChu": "Tiệm làng Nếp (mockup 03, 04) với 30 món nhóm gửi 08/12 (tranh-goc/cua-hang/Danh-muc.csv): tên, giá demo và nhãn lấy từ file; mô tả món trang trí và bộ sưu tập lấy từ tin nhắn của chủ dự án (câu ke của bộ Hẹn nhau hội làng, Theo ông đi hội đền Trần, Một sớm ra chợ do Claude rút gọn từ ghi chú thiết kế, chờ duyệt). Giữ khăn vàng, khung đại diện ở mục Giao diện. tien: xu | kc; coSan: có sẵn từ đầu; o: chỗ mặc trong Tủ đồ; bo: bộ sưu tập.",
-    "trangThai": "cho-duyet",
+    "_ghiChu": "Tiệm làng Nếp (mockup 03, 04) với 30 món nhóm gửi 08/12 (tranh-goc/cua-hang/Danh-muc.csv): tên, giá demo và nhãn lấy từ file; mô tả món trang trí và bộ sưu tập lấy từ tin nhắn của chủ dự án (câu ke của bộ Hẹn nhau hội làng, Theo ông đi hội đền Trần, Một sớm ra chợ do Claude rút gọn từ ghi chú thiết kế, đã duyệt 08/12). Giữ khăn vàng, khung đại diện ở mục Giao diện. tien: xu | kc; coSan: có sẵn từ đầu; o: chỗ mặc trong Tủ đồ; bo: bộ sưu tập.",
+    "trangThai": "da-duyet",
     "nhan": "Cửa hàng",
     "tieuDe": "Tiệm làng Nếp",
     "anh": "anh/shop/banner-quat.webp",
@@ -626,7 +626,7 @@
   },
   "thuVien": {
     "_ghiChu": "Thư phòng làng Nếp (mockup 13, 14). Bài xếp theo chương của game (đã chốt 08/12). Tên bài và chữ bài cá chép lấy từ mockup của nhóm; bài nào doan rỗng thì trang đọc hiện dangViet, chờ nhóm gửi chữ. anh: tranh lớn ở trang đọc, anhNho: ô nhỏ ở danh sách (đang cắt tạm từ mockup). the: 9 thẻ Góc vỡ lẽ, nay chỉ dùng trong Sổ Nếp. ai: số ải liên quan ở Chương 1 (qua ải đó mà chưa mở bài thì cuộn thư hiện \"Mới\"; cuối bài có nút chơi ải).",
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "nhan": "Thư viện",
     "tieuDe": "Thư phòng làng Nếp",
     "anh": "anh/thu-vien/thu-phong.webp",
@@ -725,7 +725,7 @@
       }
     ],
     "nhanTuongLa": "Tưởng là",
-    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, CHỜ DUYỆT (ô Bà Táo đứng giữa nên soát lại nguồn).",
+    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, ĐÃ DUYỆT 08/12 (ô Bà Táo đứng giữa nên soát lại nguồn).",
     "the": [
       {
         "tuongLa": "Lọ hoa đặt bên tay trái mình",
@@ -782,7 +782,7 @@
   },
   "dangLam": "Đang làm ở mốc {m}",
   "banDo": {
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "tieuDe": "Bản đồ các chương",
     "keoXem": "Kéo ngang để xem cả năm",
     "ghiChu": "Bảy đảo theo dịp lễ, đặt lên nền sông KP-01 (anh/ban-do/song.webp). x: giữa đảo, yb: đáy đảo, w: bề ngang đảo, tính theo % dải bản đồ. Ảnh đảo: anh/ban-do/dao-{so}.webp (KP-02..08).",
@@ -853,7 +853,7 @@
     "sapMoChu": "Chương 2 đang được viết. Hẹn bạn sáng mùng Một ở chùa Đa!"
   },
   "chuong1": {
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "nhan": "Chương 1",
     "ten": "Dấu nếp đầu xuân",
     "veBanDo": "Bản đồ các chương",
@@ -1027,7 +1027,7 @@
   },
   "nha": {
     "_ghiChu": "Trang Nhà (mockup 21): tab Phòng và Diện mạo (đã chốt 08/12). Tủ đồ dùng tranh nhân vật người chơi (anh/nv/mit.webp); món mặc lấy từ Cửa hàng, tab trang-phuc. Món có lop thì vẽ chồng lên nhân vật. anhKhongDo: tranh nhân vật chưa mặc món có sẵn (chờ nhóm vẽ), để cởi khăn thì hình đổi theo.",
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "nhan": "Nhà",
     "tab": [
       {

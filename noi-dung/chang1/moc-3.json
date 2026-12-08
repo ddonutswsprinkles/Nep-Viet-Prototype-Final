@@ -1,10 +1,10 @@
 {
-  "trangThai": "cho-duyet",
+  "trangThai": "da-duyet",
   "so": 3,
   "ten": "Làm mâm",
   "thoiGian": "Sáng 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 3 theo file Hướng dẫn cách chơi Chặng 01. Gian bếp NEN-11, bàn bếp NEN-12 cho bốn trò nấu (VAT-09), mâm đồng NEN-13 cho trò bày mâm (VAT-10), ảnh mâm ALB-04, ALB-05. Bốn trò nấu làm đúng như file đề xuất: không thua, không bấm giờ. Đáp án bày mâm theo ALB-04: xôi và gà ở giữa, giò bên trái, canh bên phải, chén nước phía trước. Chỗ đặt trên mâm phóng to 1,25 lần quanh tâm mâm so với ảnh để dễ chạm trên điện thoại. Sao tính theo số lần bày sai (như Ải 1). Câu nối mình viết thêm ghi trong ghiChuCau, chờ duyệt. Sau khi bà đóng dấu, cô Thu đăng ảnh mâm người chơi bày vào nhóm Zalo của nhà (bước anh-moi, ảnh do web ghép từ mâm đồng và 5 món), cả nhà thả tim. Lời bình luận chờ duyệt.",
-  "ghiChuCau": "Câu nối viết thêm (đề xuất, chờ duyệt): tin nhắn của mẹ trong nhóm, lời mẹ giao từng món, câu bà nhắc luộc gà, lời chữ trong các trò nấu, thẻ báo trước Ải 4.",
+  "ghiChu": "Kịch bản Ải 3 theo file Hướng dẫn cách chơi Chặng 01. Gian bếp NEN-11, bàn bếp NEN-12 cho bốn trò nấu (VAT-09), mâm đồng NEN-13 cho trò bày mâm (VAT-10), ảnh mâm ALB-04, ALB-05. Bốn trò nấu làm đúng như file đề xuất: không thua, không bấm giờ. Đáp án bày mâm theo ALB-04: xôi và gà ở giữa, giò bên trái, canh bên phải, chén nước phía trước. Chỗ đặt trên mâm phóng to 1,25 lần quanh tâm mâm so với ảnh để dễ chạm trên điện thoại. Sao tính theo số lần bày sai (như Ải 1). Câu nối mình viết thêm ghi trong ghiChuCau, đã duyệt 08/12. Sau khi bà đóng dấu, cô Thu đăng ảnh mâm người chơi bày vào nhóm Zalo của nhà (bước anh-moi, ảnh do web ghép từ mâm đồng và 5 món), cả nhà thả tim. Lời bình luận đã duyệt 08/12.",
+  "ghiChuCau": "Câu nối viết thêm (đã duyệt 08/12): tin nhắn của mẹ trong nhóm, lời mẹ giao từng món, câu bà nhắc luộc gà, lời chữ trong các trò nấu, thẻ báo trước Ải 4.",
   "canh": {
     "bep": {
       "anh": "anh/nen/c1-bep.webp",

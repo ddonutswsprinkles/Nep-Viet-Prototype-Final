@@ -25,9 +25,9 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 | Phần | Tình trạng | Còn thiếu |
 |---|---|---|
-| Game Chương 1 (7 ải: 0–6) | **Xong, chơi trọn Ải 0–6, đủ tranh** (08/12); kiểm tra tự động cả chương chạy qua trên laptop và điện thoại | Chữ chờ duyệt (mục 6) |
+| Game Chương 1 (7 ải: 0–6) | **Xong, chơi trọn Ải 0–6, đủ tranh** (08/12); kiểm tra tự động cả chương chạy qua trên laptop và điện thoại; chữ đã duyệt | |
 | Chương 2–7 | Chỉ có đảo khóa trên bản đồ vòng năm | Kịch bản, tranh, trò chơi: chưa bắt đầu |
-| Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ (3 vật của ông có nút Xem kỹ, thước lật được), Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | Chữ "Thật ra" chờ duyệt |
+| Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ (3 vật của ông có nút Xem kỹ, thước lật được), Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | |
 | Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới; banner sự kiện Khai ấn đền Trần thay thẻ Chương 1 (chạm hiện thẻ Sắp mở, nút sang quà Cờ hội); ô Lịch âm "D-N tới ông Táo" (08/12); thẻ Sắp mở có nút Nhắc tôi (file .ics đêm 14 tháng Giêng, báo trước 1 ngày và 2 giờ); nút chat ẩn khi đang cuộn trang | Làm sự kiện đền Trần thật (chưa có đặc tả) |
 | Tiện ích | Chạy 3/8: Lịch âm, Gieo quẻ, Lập kế hoạch | 5 ô "Sắp có" (M5): Văn khấn, Kiêng kỵ, Mâm lễ, Truyền thuyết, Hồ sơ huyền học |
 | Thư viện | Xong theo mockup 13, 14 (08/12): thư phòng, 3 chương, 6 cuộn thư, trang đọc; nhãn "Mới" khi qua ải liên quan, nút chơi ải liên quan | Chữ 5 bài (nhóm gửi). Ảnh gốc TV-01, TV-02_01..06 đã lắp (08/12) |
@@ -35,7 +35,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 | Ảnh xem trước link | `thumb.jpg` 1200×630 (bản đồ, logo, câu mời) cho trang artifacts và Zalo, Messenger | |
 | Nhà | Xong theo mockup 21 (08/12): tab Phòng (đồ đã mua) và Diện mạo (Tủ đồ: món đã có gom theo bộ, mặc đủ 4 món thì hiện ảnh mặc trọn bộ, nút Mặc cả bộ); khung đại diện bọc avatar ở bìa Sổ Nếp | Lớp khăn vàng đã lắp (nền Tủ đồ là NV-01_0, xem mục 5); bày đồ trong phòng |
 | Lập kế hoạch | Xong theo mockup 05 (08/12), giữ dự chi, gợi ý theo dịp và tải .ics (có nhắc trước; trên trang artifacts dùng quyền tải file `downloads`, người xem bấm đồng ý). Thẻ trên trang chủ đếm "Còn N ngày tới…" và có nút thêm nhanh việc gợi ý | |
-| Hỏi Nếp Việt (chat AI) | Chạy (08/12): nút tròn ở mọi trang trừ lúc chơi game, hộp chat nhỏ có 3 câu gợi ý. Trên trang artifacts Claude trả lời (người xem bấm đồng ý lần đầu); trên GitHub Pages trả lời bằng 8 câu soạn sẵn kèm link bản có AI | Chữ chờ duyệt (`noi-dung/chat.json`) |
+| Hỏi Nếp Việt (chat AI) | Chạy (08/12): nút tròn ở mọi trang trừ lúc chơi game, hộp chat nhỏ có 3 câu gợi ý. Trên trang artifacts Claude trả lời (người xem bấm đồng ý lần đầu); trên GitHub Pages trả lời bằng 8 câu soạn sẵn kèm link bản có AI | |
 | Âm thanh | Âm tạm tạo bằng Web Audio | Bản thu thật nếu nhóm có |
 
 ### Game Chương 1 "Dấu nếp đầu xuân" đã chơi được
@@ -50,9 +50,8 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
-1. **Duyệt chữ Chương 1**: câu Claude viết ở Ải 6 (`moc-6.json` → `ghiChuCau`) và 9 ô Góc vỡ lẽ (`khu.json` → `thuVien.the[].thatRa`; ô "Bà Táo đứng giữa" nên soát lại nguồn). Duyệt xong đổi `trangThai` thành `da-duyet`.
-2. Chương 2 "Mùng Một, chùa Đa": chưa có đặc tả. Mở đầu nối từ câu hỏi treo (ông định trả lại cái gì, cho ai) và 3 vật trong Túi đồ.
-3. Đố nhanh hằng ngày (mốc M5, làm cùng tiện ích Kiêng kỵ). Âm thanh: đang là âm tạm; nhóm thu tiếng thật thì thay.
+1. Chương 2 "Mùng Một, chùa Đa": chưa có đặc tả. Mở đầu nối từ câu hỏi treo (ông định trả lại cái gì, cho ai) và 3 vật trong Túi đồ.
+2. Đố nhanh hằng ngày (mốc M5, làm cùng tiện ích Kiêng kỵ). Âm thanh: đang là âm tạm; nhóm thu tiếng thật thì thay.
 
 ## 5. Ảnh cần nhóm vẽ và gửi lại
 
@@ -64,17 +63,11 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 
 **Nhà · Tủ đồ:** NV-01_0 nhóm vẽ khác nét với nhân vật `mit.webp` (chibi hơn). Tủ đồ nay dùng NV-01_0 làm nền và vẽ khăn vàng thành lớp, để cởi khăn không bị đổi nét. Nếu nhóm muốn giữ nét `mit.webp` thì vẽ lại NV-01_0 và NV-01_02 theo đúng khung `mit.webp`.
 
-## 6. Chữ đang chờ duyệt
+## 6. Duyệt chữ
 
-**Danh sách đầy đủ, có mã từng dòng: `DUYET.md`** (tạo lại bằng script trong lịch sử chat 08/12; câu game được lọc là câu không có nguyên văn trong file "Hướng dẫn cách chơi Chặng 01"). Duyệt xong dòng nào thì xóa khỏi `DUYET.md` và đổi `trangThai` của file nội dung thành `da-duyet`.
-
-- Trang chủ, chat (08/12): chữ banner và thẻ Sắp mở (`trang-chu.json` → `suKien`); toàn bộ `noi-dung/chat.json` (lời chào, lời dặn cho AI `loiDan`, 8 câu soạn sẵn).
-- Ải 6: câu Claude viết thêm (`moc-6.json` → `ghiChuCau`), quà xong chương 50 xu + 1 kim cương. Chữ "Sắp mở" của đảo Mùng Một (`khu.json` → `banDo.sapMo`, `sapMoChu`).
-- Góc vỡ lẽ: 9 câu "Thật ra" (`khu.json` → `thuVien.the[].thatRa`).
-- Thư viện, Cửa hàng: tên bài, tên món, giá và chữ lấy từ mockup của nhóm (`khu.json` → `thuVien`, `shop`); chữ 5 bài còn lại chờ nhóm gửi.
-- 20 câu vui kiểu Gen Z ở bản đồ các chương (`noi-dung/khu.json` → `chuong1.cauVui`).
-- Gợi ý việc trong Lập kế hoạch (`noi-dung/ke-hoach.json`), 12 quẻ Gieo quẻ (`noi-dung/gieo-que.json`).
-- Câu nối Claude viết thêm ở Ải 2–4 (`ghiChuCau` trong từng `moc-*.json`), giá tiền đi chợ (`chung.json` → `soCho`), ngày lễ trên trang Lịch (`khu.json` → `lich.le`).
+- **08/12: chủ dự án đã duyệt hết** chữ đang chờ (danh sách A–I gồm trang chủ, chat, Góc vỡ lẽ, câu game Ải 0–6, giá đi chợ, quà chương, câu vui, 12 quẻ, gợi ý Lập kế hoạch, ngày lễ, chữ lấy từ mockup). Mọi file trong `noi-dung/` đã đổi `trangThai` thành `da-duyet`; chữ "chờ duyệt" ở chân trang và màn mở đầu game đã bỏ.
+- Còn đánh dấu mẫu: phần Nên/Kiêng của post-it trên trang chủ (`trang-chu.json` → `postit.lichXua`, `laMau: true`) là nội dung mẫu cố định, chưa tính theo ngày. Không nằm trong danh sách duyệt.
+- Chữ Claude viết từ nay: ghi "chờ duyệt" trong ghi chú của file nội dung và thêm dòng có mã vào `DUYET.md`.
 
 ## 7. Các quyết định đã chốt (để khỏi hỏi lại)
 

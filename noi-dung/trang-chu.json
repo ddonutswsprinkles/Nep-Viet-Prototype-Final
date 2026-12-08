@@ -1,9 +1,9 @@
 {
-  "_ghiChu": "Nội dung trang chủ. Sửa chữ trong dấu ngoặc kép, giữ nguyên tên trường. trangThai: cho-duyet hoặc da-duyet.",
+  "_ghiChu": "Nội dung trang chủ. Sửa chữ trong dấu ngoặc kép, giữ nguyên tên trường. trangThai: cho-duyet hoặc da-duyet (đã duyệt hết 08/12).",
   "tieuDe": {
     "dong1": "Về làng Nếp",
     "dong2": "chơi nhé?",
-    "trangThai": "cho-duyet"
+    "trangThai": "da-duyet"
   },
   "dao": {
     "_ghiChu": "Điện thoại: tên đảo vẽ liền trong tranh anh/ban-do-lang-nep.webp, chữ ở đây chỉ dùng cho trình đọc màn hình. Laptop: tranh không có chữ, nhãn Nếp Nhà, Thư viện, Shop lấy chữ ở đây.",
@@ -16,11 +16,11 @@
   "chang1": {
     "nhan": "Chương 1",
     "ten": "Dấu nếp đầu xuân",
-    "trangThai": "cho-duyet"
+    "trangThai": "da-duyet"
   },
   "suKien": {
-    "_ghiChu": "Banner sự kiện trên trang chủ, thay thẻ Chương 1 (chốt 08/12). Sự kiện chưa làm: chạm vào hiện thẻ Sắp mở, có nút sang quà Cờ hội ở Cửa hàng. Chữ do Claude viết, chờ duyệt. Tranh dùng lại banner quạt đền Trần của Cửa hàng.",
-    "trangThai": "cho-duyet",
+    "_ghiChu": "Banner sự kiện trên trang chủ, thay thẻ Chương 1 (chốt 08/12). Sự kiện chưa làm: chạm vào hiện thẻ Sắp mở, có nút sang quà Cờ hội ở Cửa hàng. Chữ do Claude viết, đã duyệt 08/12. Tranh dùng lại banner quạt đền Trần của Cửa hàng.",
+    "trangThai": "da-duyet",
     "nhan": "Sự kiện · Rằm tháng Giêng",
     "ten": "Khai ấn đền Trần",
     "nut": "Xem sự kiện",
@@ -48,7 +48,7 @@
   },
   "postit": {
     "laMau": true,
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "lichXua": {
       "tieuDe": "Lịch xưa nói",
       "nen": "lau dọn nhà cửa, sắp xếp lại đồ cũ",
@@ -64,7 +64,7 @@
   },
   "tienIch": {
     "tieuDe": "Tiện ích",
-    "trangThai": "cho-duyet",
+    "trangThai": "da-duyet",
     "_ghiChu": "8 tiện ích trên trang chủ (bản 3). toi: mở khu đó; mo: mở hộp riêng (gieo-que); không có toi/mo thì là 'Sắp có', bấm vào hiện thẻ xem trước (moTa, ban). Nếp Nhà mở trang Lập kế hoạch (có dự chi, thay cho Ngân sách); Hỏi Nếp Việt sẽ là nút chat tròn nổi (M5).",
     "nhanSapCo": "Sắp có",
     "danhSach": [
@@ -133,7 +133,7 @@
       "nutGame": "Chơi Chương 1 trong lúc chờ"
     }
   },
-  "chanTrang": "Bản prototype cho nhà đầu tư · nội dung đang chờ duyệt",
+  "chanTrang": "Bản prototype cho nhà đầu tư",
   "rong": {
     "_ghiChu": "Chữ cho màn hình rộng (laptop, máy tính). Tranh nằm trong anh/rong/.",
     "nhan": "Làng Nếp · Bắc Bộ",

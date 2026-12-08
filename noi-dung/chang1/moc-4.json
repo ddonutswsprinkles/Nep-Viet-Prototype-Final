@@ -1,10 +1,10 @@
 {
-  "trangThai": "cho-duyet",
+  "trangThai": "da-duyet",
   "so": 4,
   "ten": "Làm lễ",
   "thoiGian": "Trưa 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 4 theo file Hướng dẫn cách chơi Chặng 01, cách làm đã chốt: bác Cả đi vào ở sân trước (NEN-14); bảng kiểm 5 ô đúng và 2 ô bẫy lấy từ Sổ Nếp, chạm ô bẫy tính một lỗi; thắp hai nến, kéo nén hương chạm lửa cho bén, lặng một nhịp để khấn trong đầu, rồi cắm hương; cả nhà thắp theo thứ tự trong file; giờ ngọ chỉ là mốc truyện, đồng hồ nhỏ ở thanh trên chạy từ 10:30 tới 11:00; hương tàn trong khoảng 10 giây, trong lúc chờ bà kể về ông Khôi và hộp đồ cũ trên tủ lóe sáng. Bàn thờ đủ lễ là tranh NEN-15 (js/le-cung.js); ảnh thờ trong tranh chờ nhóm sửa thành ông Khôi. Câu có ghi trong ghiChuCau là câu mình viết thêm, chờ duyệt.",
-  "ghiChuCau": "Câu viết thêm (chờ duyệt): lời kể lúc bác Cả vào, câu của Na, chữ trong bảng kiểm và lời nhắc ô bẫy, chữ trong các trò thắp hương, ba câu bà kể về ông Khôi, thẻ báo trước Ải 5.",
+  "ghiChu": "Kịch bản Ải 4 theo file Hướng dẫn cách chơi Chặng 01, cách làm đã chốt: bác Cả đi vào ở sân trước (NEN-14); bảng kiểm 5 ô đúng và 2 ô bẫy lấy từ Sổ Nếp, chạm ô bẫy tính một lỗi; thắp hai nến, kéo nén hương chạm lửa cho bén, lặng một nhịp để khấn trong đầu, rồi cắm hương; cả nhà thắp theo thứ tự trong file; giờ ngọ chỉ là mốc truyện, đồng hồ nhỏ ở thanh trên chạy từ 10:30 tới 11:00; hương tàn trong khoảng 10 giây, trong lúc chờ bà kể về ông Khôi và hộp đồ cũ trên tủ lóe sáng. Bàn thờ đủ lễ là tranh NEN-15 (js/le-cung.js); ảnh thờ trong tranh chờ nhóm sửa thành ông Khôi. Câu có ghi trong ghiChuCau là câu mình viết thêm, đã duyệt 08/12.",
+  "ghiChuCau": "Câu viết thêm (đã duyệt 08/12): lời kể lúc bác Cả vào, câu của Na, chữ trong bảng kiểm và lời nhắc ô bẫy, chữ trong các trò thắp hương, ba câu bà kể về ông Khôi, thẻ báo trước Ải 5.",
   "dongHo": true,
   "canh": {
     "san-truoc": {

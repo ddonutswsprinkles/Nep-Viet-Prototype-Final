@@ -1,10 +1,10 @@
 {
-  "trangThai": "cho-duyet",
+  "trangThai": "da-duyet",
   "so": 6,
   "ten": "Kết chương",
   "thoiGian": "Tối 23 tháng Chạp",
   "ghiChu": "Kịch bản Ải 6 theo file Hướng dẫn cách chơi Chặng 01 (Mốc 6) và cách làm đã chốt 08/12: bữa cơm tối trên tranh gian nhà tối; bà đếm Dấu Nếp trên Sổ (dấu hiện dần, tổng dấu và sao cả chương); tay bà bó bột nên người chơi mở khóa hộp giúp bà, chạm xem 3 vật (thước có nút Lật, chữ khắc mờ để dành Chương 2), 3 vật vào Túi đồ; ba câu treo của cô Thu và bà; màn Hết chương nhá Chương 2, quà xong chương một lần 50 xu, 1 kim cương. Không chấm sao. Tranh: c1-gian-nha-toi, VAT-13 (hop-cu), VAT-14_01..03 (js/ket-chuong.js). Hộp đóng VAT-13b, mặt dưới thước VAT-14_02b, thẻ Chương 2 KC-01 (đợt 6, tranh-goc/dot-6/).",
-  "ghiChuCau": "Câu viết thêm (đề xuất, chờ duyệt): lời kể bữa cơm, câu của bố, câu bà nhờ mở khóa, chữ trên giấy ghi việc của ông (trừ hai dòng lấy từ file), mô tả 3 vật, câu của cô Thu, bố, bà khi xem từng vật, chữ màn Hết chương, dòng Sổ Nếp cuối Ải 6. Câu lấy từ file: 'Cháu đem Sổ Nếp lại đây.', 'Cháu hiểu nhà mình rồi đấy.', 'Bà mở hộp cho cháu.', 'Sửa cánh cửa nhà bác Cả', 'Đóng ghế cho Thu', chữ mảnh giấy ghi dở, ba câu cuối của cô Thu và bà.",
+  "ghiChuCau": "Câu viết thêm (đã duyệt 08/12): lời kể bữa cơm, câu của bố, câu bà nhờ mở khóa, chữ trên giấy ghi việc của ông (trừ hai dòng lấy từ file), mô tả 3 vật, câu của cô Thu, bố, bà khi xem từng vật, chữ màn Hết chương, dòng Sổ Nếp cuối Ải 6. Câu lấy từ file: 'Cháu đem Sổ Nếp lại đây.', 'Cháu hiểu nhà mình rồi đấy.', 'Bà mở hộp cho cháu.', 'Sửa cánh cửa nhà bác Cả', 'Đóng ghế cho Thu', chữ mảnh giấy ghi dở, ba câu cuối của cô Thu và bà.",
   "canh": {
     "bua-toi": {
       "anh": "anh/nen/c1-gian-nha-toi.webp",

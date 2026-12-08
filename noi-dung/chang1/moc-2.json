@@ -1,10 +1,10 @@
 {
-  "trangThai": "cho-duyet",
+  "trangThai": "da-duyet",
   "so": 2,
   "ten": "Sắm lễ",
   "thoiGian": "Sáng 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 2 theo file Hướng dẫn cách chơi Chặng 01. Chợ làng là cảnh đi lại (NEN-07), Na dẫn đường; ông Khang (NV-07) đứng trước gian mũ, bà Hòe (NV-08) trước gian cá và hoa quả. Ba trò: chọn bộ mũ (NEN-08, VAT-04), chọn cá (NEN-09, VAT-05: 5 con, 2 con yếu), chọn quả (NEN-10, VAT-06). Chọn sai bộ mũ, chọn cá yếu, chọn quả ngoài sổ: mỗi trò tính tối đa một lỗi (motLoiMoiTro), nên sai cả ba trò thì còn 1 sao, sai một hai trò thì 2 sao. Câu \"Hai mũ ông, một mũ bà\" của ông Khang dời ra sau khi chọn đúng, để người chơi phải mở sổ chợ đối chiếu (lệch khỏi file, đã chốt). Hỏi Na: mỗi trò đổi 5 xu lấy một gợi ý, gợi ý không làm giảm sao. Câu nhắc khi chọn sai lấy theo đề xuất trong file. Giá mỗi món là số tạm, chờ duyệt. Các câu có (đề xuất) trong ghiChuCau là câu nối mình viết thêm, chờ duyệt.",
-  "ghiChuCau": "Câu nối viết thêm (đề xuất, chờ duyệt): lời Na ở chợ, câu bà Hòe hỏi về hoa quả, câu người bán nói khi chọn đúng, lời kể lúc về nhà.",
+  "ghiChu": "Kịch bản Ải 2 theo file Hướng dẫn cách chơi Chặng 01. Chợ làng là cảnh đi lại (NEN-07), Na dẫn đường; ông Khang (NV-07) đứng trước gian mũ, bà Hòe (NV-08) trước gian cá và hoa quả. Ba trò: chọn bộ mũ (NEN-08, VAT-04), chọn cá (NEN-09, VAT-05: 5 con, 2 con yếu), chọn quả (NEN-10, VAT-06). Chọn sai bộ mũ, chọn cá yếu, chọn quả ngoài sổ: mỗi trò tính tối đa một lỗi (motLoiMoiTro), nên sai cả ba trò thì còn 1 sao, sai một hai trò thì 2 sao. Câu \"Hai mũ ông, một mũ bà\" của ông Khang dời ra sau khi chọn đúng, để người chơi phải mở sổ chợ đối chiếu (lệch khỏi file, đã chốt). Hỏi Na: mỗi trò đổi 5 xu lấy một gợi ý, gợi ý không làm giảm sao. Câu nhắc khi chọn sai lấy theo đề xuất trong file. Giá mỗi món là số tạm, đã duyệt 08/12. Các câu có (đề xuất) trong ghiChuCau là câu nối mình viết thêm, đã duyệt 08/12.",
+  "ghiChuCau": "Câu nối viết thêm (đã duyệt 08/12): lời Na ở chợ, câu bà Hòe hỏi về hoa quả, câu người bán nói khi chọn đúng, lời kể lúc về nhà.",
   "motLoiMoiTro": true,
   "canh": {
     "cho-lang": {

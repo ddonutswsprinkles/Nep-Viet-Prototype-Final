@@ -1,6 +1,6 @@
 {
-  "_ghiChu": "Chat Hỏi Nếp Việt (chốt 08/12): nút tròn ở mọi trang trừ lúc chơi game. Trên trang artifacts Claude trả lời theo loiDan; trên GitHub Pages (web tĩnh, không gọi AI được) và khi AI không chạy thì trả lời bằng cauSoanSan, khớp theo tuKhoa (viết không dấu cũng được). Toàn bộ chữ do Claude viết, CHỜ DUYỆT.",
-  "trangThai": "cho-duyet",
+  "_ghiChu": "Chat Hỏi Nếp Việt (chốt 08/12): nút tròn ở mọi trang trừ lúc chơi game. Trên trang artifacts Claude trả lời theo loiDan; trên GitHub Pages (web tĩnh, không gọi AI được) và khi AI không chạy thì trả lời bằng cauSoanSan, khớp theo tuKhoa (viết không dấu cũng được). Toàn bộ chữ do Claude viết, ĐÃ DUYỆT 08/12.",
+  "trangThai": "da-duyet",
   "ten": "Hỏi Nếp Việt",
   "moTa": "Hỏi gì về phong tục, lễ Tết cũng được",
   "nutMo": "Hỏi Nếp Việt",
