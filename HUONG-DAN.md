@@ -1,4 +1,4 @@
-# Nếp Việt · prototype (Chương 1: Ải 0–5 chơi được)
+# Nếp Việt · prototype (Chương 1: Ải 0–6 chơi trọn)
 
 ## Cấu trúc thư mục
 
@@ -9,6 +9,7 @@ nep-viet/
 │   ├── giao-dien.css     Màu sáng/tối, chữ, nút, thanh tab
 │   ├── cac-khu.css       Kiểu riêng: bản đồ, post-it, lịch, shop, màn mở cổng
 │   ├── game.css          Khu chơi game và Sổ Nếp
+│   ├── ket-chuong.css    Ải 6 (đếm dấu, mở hộp, Hết chương) và Góc vỡ lẽ
 │   ├── thu-vien-tiem.css Thư viện (thư phòng, trang đọc) và Cửa hàng (tiệm, quà thật)
 │   └── rong.css          Giao diện laptop (từ 900px): menu trên, bản đồ ngang, hai thẻ
 ├── js/
@@ -19,6 +20,7 @@ nep-viet/
 │   ├── ban-tho.js        Trò dọn bàn thờ (Ải 1) và bày mâm (Ải 3): kéo thả theo ảnh
 │   ├── tro-nho.js        Trò đi chợ (chọn mũ, cá, quả; sổ chợ, phong bì) và bốn trò nấu
 │   ├── le-cung.js, tien-tao.js   Ải 4 Làm lễ; Ải 5 chọn chỗ, thả cá, hóa vàng
+│   ├── ket-chuong.js     Ải 6 mở hộp đồ cũ của ông
 │   ├── kham-pha.js       Bản đồ vòng năm, đường ải Chương 1
 │   ├── gieo-que.js, ke-hoach.js   Tiện ích Gieo quẻ, Lập kế hoạch
 │   └── app.js            Tải nội dung, vẽ các khu, chuyển khu theo #
@@ -35,7 +37,7 @@ nep-viet/
     ├── khu.json          Khám phá, Lịch, Shop, Thư viện, Phòng của bạn
     └── chang1/
         ├── chung.json    Nhân vật, ba loại Dấu, nhãn Sổ Nếp, sổ chợ và giá tiền, dữ liệu theo miền
-        └── moc-0.json … moc-5.json    Kịch bản Ải 0 đến Ải 5, từng bước một
+        └── moc-0.json … moc-6.json    Kịch bản Ải 0 đến Ải 6, từng bước một
 ```
 
 ## Chạy thử trên máy
@@ -152,6 +154,18 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 - `"loai": "hoa-vang"`: `chau` (tâm chậu, chỗ lửa cháy), `xo` (xô nước), `mon` (các món thả theo thứ tự trong khay). Lửa to thì bố nhắc đợi, không tính lỗi; thả hết thì xô nước mới bấm được.
 - Nén tranh Ải 5: `python3 tests/xu_ly_tranh_ai5.py` (NEN-17, NEN-18_01..03, NEN-19, NEN-21 → `anh/nen/`, `anh/game/`).
 
+### Ải 6 Kết chương
+
+- `"loai": "dem-dau"`: Sổ Nếp mở, bà đếm dấu. `dau` là danh sách dấu theo thứ tự ải (`ma`, `loai`, `ai`); dấu chưa nhận hiện nét đứt. Cuối thẻ là tổng dấu, tổng sao Ải 1–5 và lời bà (`ba`).
+- `"loai": "mo-hop"`: `hop` (ảnh hộp, chỗ đặt `x`, `y` là giữa và đáy hộp, `w` bề ngang theo % tranh, `khoa` là chỗ ổ khóa theo % ảnh hộp). Có tranh hộp đóng thì thêm `"anhDong"`. `vat` là 3 vật: `giay` (tiêu đề và các dòng chữ tay; `gach: true` là dòng đã gạch, `nhoe` là chữ bị nhòe), `lat: true` (có nút Lật; có tranh mặt dưới thì thêm `"anhDay"`), `ai` và `loi` (câu người nhà nói khi đặt vật lại). Xem đủ 3 vật thì cả 3 vào Túi đồ.
+- `"loai": "ket-chuong"`: màn Hết chương. `xu`, `kc` là quà xong chương, chỉ nhận lần đầu. `vat` là các vật hiện trong mục "Ông để lại cho bạn". `sapToi` là thẻ nhá chương sau.
+- Chữ trên giấy dùng phông Patrick Hand (Google Fonts); máy không tải được phông thì hiện phông viết tay có sẵn.
+
+### Góc vỡ lẽ
+
+- 9 ô ở `noi-dung/khu.json` → `thuVien.the`: `tuongLa` (điều tưởng là), `thatRa` (thật ra), `moc` (qua ải số mấy thì mở).
+- Ô tự mở theo các ải đã qua. Màn qua ải ghi "Mở N ô Góc vỡ lẽ" (chữ ở `chung.json` → `soNep.moVoLe`). Trong Sổ, chạm ô đã mở để lật.
+
 ### Âm thanh
 
 - `js/am-thanh.js` tạo âm thanh nền bằng trình duyệt, không cần file: `lang`, `san`, `cho`, `bep`, `nha`, `toi`. Mỗi cảnh chọn nền bằng `"amThanh"` trong mục `canh`.
@@ -187,6 +201,11 @@ Chữ và danh sách nằm ở `noi-dung/khu.json`, mục `thuVien` và `shop`. 
 ## Giao diện laptop
 
 Màn hình từ 900px trở lên (laptop, máy tính) dùng menu ở trên, bản đồ ngang và hai thẻ theo mockup laptop. Điện thoại vẫn dùng bản đồ dọc và thanh tab dưới. Chữ trên tranh laptop sửa ở mục `rong` trong `noi-dung/trang-chu.json`.
+
+## Ảnh mới của nhóm
+
+- Đợt 5 (08/12) nằm ở `tranh-goc/dot-5/`. Nén lại: `python3 tests/xu_ly_tranh_5.py` (cả 4 ảnh Ải 6 lấy từ `tranh-goc/dot-4/`). NEN-15 nằm ở `tranh-goc/bo-sung/`, nén bằng `tests/xu_ly_tranh_bo_sung.py`.
+- `tests/cat_tam_mockup.py` không còn cắt ảnh tạm (đã có ảnh gốc), để khỏi ghi đè.
 
 ## M3b có gì
 

@@ -4,7 +4,7 @@
   "ten": "Kết chương",
   "thoiGian": "Tối 23 tháng Chạp",
   "ghiChu": "Kịch bản Ải 6 theo file Hướng dẫn cách chơi Chặng 01 (Mốc 6) và cách làm đã chốt 08/12: bữa cơm tối trên tranh gian nhà tối; bà đếm Dấu Nếp trên Sổ (dấu hiện dần, tổng dấu và sao cả chương); tay bà bó bột nên người chơi mở khóa hộp giúp bà, chạm xem 3 vật (thước có nút Lật, chữ khắc mờ để dành Chương 2), 3 vật vào Túi đồ; ba câu treo của cô Thu và bà; màn Hết chương nhá Chương 2, quà xong chương một lần 50 xu, 1 kim cương. Không chấm sao. Tranh: c1-gian-nha-toi, VAT-13 (hop-cu), VAT-14_01..03 (js/ket-chuong.js). Chờ VAT-13b (hộp đóng: thêm hop.anhDong), VAT-14_02b (mặt dưới thước: thêm anhDay), KC-01 (thẻ Chương 2: đổi sapToi.nen).",
-  "ghiChuCau": "Câu viết thêm (đề xuất, chờ duyệt): lời kể bữa cơm, câu của bố, câu bà nhờ mở khóa, chữ trên giấy ghi việc của ông (trừ hai dòng lấy từ file), mô tả 3 vật, câu của cô Thu, bố, bà khi xem từng vật, chữ màn Hết chương. Câu lấy từ file: 'Cháu đem Sổ Nếp lại đây.', 'Cháu hiểu nhà mình rồi đấy.', 'Bà mở hộp cho cháu.', 'Sửa cánh cửa nhà bác Cả', 'Đóng ghế cho Thu', chữ mảnh giấy ghi dở, ba câu cuối của cô Thu và bà.",
+  "ghiChuCau": "Câu viết thêm (đề xuất, chờ duyệt): lời kể bữa cơm, câu của bố, câu bà nhờ mở khóa, chữ trên giấy ghi việc của ông (trừ hai dòng lấy từ file), mô tả 3 vật, câu của cô Thu, bố, bà khi xem từng vật, chữ màn Hết chương, dòng Sổ Nếp cuối Ải 6. Câu lấy từ file: 'Cháu đem Sổ Nếp lại đây.', 'Cháu hiểu nhà mình rồi đấy.', 'Bà mở hộp cho cháu.', 'Sửa cánh cửa nhà bác Cả', 'Đóng ghế cho Thu', chữ mảnh giấy ghi dở, ba câu cuối của cô Thu và bà.",
   "canh": {
     "bua-toi": {
       "anh": "anh/nen/c1-gian-nha-toi.webp",
@@ -18,6 +18,7 @@
     {
       "loai": "nhiem-vu",
       "canh": "bua-toi",
+      "boTui": ["tui-ca", "vang-ma"],
       "nhan": "Chương 1 · Ải 6",
       "tieuDe": "Kết chương",
       "chu": "Tối 23 tháng Chạp. Bữa cơm sau một ngày dài, rồi bà có chuyện muốn nói.",
@@ -154,6 +155,11 @@
         "xong": "Ba món của ông đã cất vào Túi đồ trong Sổ Nếp.",
         "nutXong": "Tiếp"
       }
+    },
+    {
+      "loai": "ghi-so",
+      "nhan": "nha",
+      "chu": "Hộp của ông có giấy ghi việc, thước gỗ và mảnh giấy ghi dở: “Mùng Một. Chùa Đa, gốc đa. Nhớ trả lại cho…”"
     },
     {
       "loai": "noi",
