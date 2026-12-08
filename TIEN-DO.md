@@ -8,7 +8,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 - Web tĩnh: HTML, CSS, JS thuần, đổi trang bằng `#`. Nội dung chữ nằm trong `noi-dung/*.json`. Tiến độ người chơi lưu trên máy (localStorage).
 - Chạy thử: `python3 -m http.server 8000` trong thư mục gốc repo, mở `http://localhost:8000`.
 - Đăng web: đẩy lên nhánh `main`, GitHub Pages tự cập nhật sau khoảng 1–2 phút.
-- **Mỗi lần đẩy main thì đồng bộ luôn trang artifacts "Nếp Việt"** (slug `0f38e8da-3b28-4a3a-9595-9d788b5651bc`, đang công khai): chỉ gửi các file đã đổi (`index.html`, `favicon.png`, `css/`, `js/`, `noi-dung/`, `anh/`), không gửi `tranh-goc/`, `tests/`, file `.md`. Đã chốt 08/12. Lấy danh sách file cần gửi bằng `git diff --name-only <commit đồng bộ gần nhất> HEAD`. **Đồng bộ gần nhất: commit `44d00ba`** (08/12, bản artifacts `1796699934-08f5`).
+- **Mỗi lần đẩy main thì đồng bộ luôn trang artifacts "Nếp Việt"** (slug `0f38e8da-3b28-4a3a-9595-9d788b5651bc`, đang công khai): chỉ gửi các file đã đổi (`index.html`, `favicon.png`, `css/`, `js/`, `noi-dung/`, `anh/`), không gửi `tranh-goc/`, `tests/`, file `.md`. Đã chốt 08/12. Lấy danh sách file cần gửi bằng `git diff --name-only <commit đồng bộ gần nhất> HEAD`. **Đồng bộ gần nhất: commit `44d00ba`** (08/12, bản artifacts `1796699934-08f5`). Trang artifacts thuộc tài khoản Claude đã tạo ra nó: tài khoản Claude khác không cập nhật được, nên bỏ qua bước đồng bộ (dùng link GitHub Pages) hoặc tạo trang artifacts mới và ghi slug mới vào đây.
 
 ## 2. Cách làm việc với chủ dự án (bắt buộc)
 
@@ -92,6 +92,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 - Ải 6 (chốt 08/12): Sổ mở, dấu hiện dần, tổng dấu và sao, quà xong chương một lần; tay bà bó bột nên người chơi mở khóa hộp, chạm 3 vật (thước có nút Lật, chữ khắc mờ không đọc được, để dành Chương 2), 3 vật vào Túi đồ; màn Hết chương nhá Chương 2, nút về bản đồ các chương.
 - Túi đồ (08/12): vật trong `soNep.xemVat` (`chung.json`) có nút Xem kỹ, mở lại thẻ cận cảnh của bước `mo-hop` Ải 6 (`KetChuong.xemVat`).
 - Góc vỡ lẽ (chốt 08/12): qua ải nào thì ô của ải đó tự mở (tính cả ải đã qua từ trước, theo `moc.xong`); màn qua ải ghi "Mở N ô Góc vỡ lẽ" kèm nút xem trong Sổ; ô hiện "Tưởng là…", chạm thì ô giãn cả hàng, hiện "Thật ra…".
+- Chương 2 (08/12): giữ khóa, chưa cho chơi. Đặc tả chưa chốt; 4 câu còn treo: nguồn kịch bản (Claude đề xuất khung hay chờ nhóm viết), lời giải câu hỏi treo ở chùa Đa, các trò chơi chính, số ải.
 - **Cốt truyện Chương 1 giữ như cũ** (đã chốt 08/12): không làm theo file "NẾP VIỆT Chặng 1. Giữ lửa tiễn táo.xlsx" của nhóm.
 - Lập kế hoạch (mockup 05): lịch hẹn bên trái, form bên phải, dự chi và tải .ics ở dưới, gợi ý theo dịp ở cuối; "Nhắc trước" thành lời nhắc trong file .ics.
 - Nhà: 2 tab Phòng (`#nha`) và Diện mạo (`#nha/dien-mao`). Tủ đồ dùng tranh nhân vật người chơi; mỗi món đồ nhóm vẽ thành lớp trong suốt khớp khung tranh nhân vật. Món mặc lấy từ Cửa hàng (tab Trang phục), mỗi chỗ (áo, khăn, khung) một món.
