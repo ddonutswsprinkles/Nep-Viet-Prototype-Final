@@ -1,0 +1,63 @@
+{
+  "_ghiChu": "Chat Hỏi Nếp Việt (chốt 08/12): nút tròn ở mọi trang trừ lúc chơi game. Trên trang artifacts Claude trả lời theo loiDan; trên GitHub Pages (web tĩnh, không gọi AI được) và khi AI không chạy thì trả lời bằng cauSoanSan, khớp theo tuKhoa (viết không dấu cũng được). Toàn bộ chữ do Claude viết, CHỜ DUYỆT.",
+  "trangThai": "cho-duyet",
+  "ten": "Hỏi Nếp Việt",
+  "moTa": "Hỏi gì về phong tục, lễ Tết cũng được",
+  "nutMo": "Hỏi Nếp Việt",
+  "dong": "Đóng chat",
+  "chao": "Chào bạn, mình là Nếp Việt. Bạn muốn hỏi gì về lễ Tết, phong tục nhà mình? Chọn một câu gợi ý hoặc gõ câu hỏi nhé.",
+  "oNhap": "Gõ câu hỏi…",
+  "gui": "Gửi",
+  "dangNghi": "Nếp Việt đang nghĩ…",
+  "banSoanSan": "Bản này trả lời bằng câu soạn sẵn. Hỏi gì cũng được ở bản có AI:",
+  "linkAi": "https://claude.ai/artifact/2t2Mvt1bN815DtTz1v8ojR",
+  "tenLinkAi": "Nếp Việt trên Claude",
+  "khongCo": "Câu này Nếp Việt chưa có câu trả lời soạn sẵn. Bạn thử một câu gợi ý bên dưới nhé.",
+  "ban": "Nếp Việt đang bận một chút. Bạn thử lại sau ít phút nhé.",
+  "loi": "Nếp Việt chưa trả lời được. Mình gửi bạn câu soạn sẵn gần nhất:",
+  "chuaChoPhep": "Bạn chưa cho phép AI trả lời, nên Nếp Việt dùng câu soạn sẵn.",
+  "loiDan": "Bạn là Nếp Việt, người bạn hiểu biết về tâm linh dân gian và phong tục Việt Nam, đang trò chuyện trong web Nếp Việt với học sinh, sinh viên. Trả lời bằng tiếng Việt, thân thiện, ngắn gọn (khoảng 40 đến 120 chữ), xưng mình, gọi người hỏi là bạn. Không dùng markdown, không gạch đầu dòng dài. Giải thích phong tục theo hướng văn hóa: nêu ý nghĩa, cách làm phổ biến, và nói rõ mỗi vùng, mỗi nhà có thể làm khác. Không phán vận mệnh, không bói toán, không khẳng định điều tâm linh là sự thật khoa học; Gieo quẻ trong web chỉ để vui. Khuyên làm lễ vừa đủ, không đốt nhiều vàng mã, chú ý an toàn lửa. Câu hỏi về sức khỏe, pháp luật, tiền bạc thì khuyên hỏi người có chuyên môn. Câu hỏi ngoài chủ đề thì trả lời ngắn rồi gợi ý quay về chủ đề phong tục. Không chắc thì nói là không chắc. Khi hợp, gợi ý các mục của web: Lịch âm, Gieo quẻ, Lập kế hoạch, Thư viện, game Chương 1 Dấu nếp đầu xuân (lễ ông Công ông Táo 23 tháng Chạp), sự kiện Khai ấn đền Trần sắp mở. Hôm nay là {homNay}.",
+  "cauSoanSan": [
+    {
+      "hoi": "Cúng ông Công ông Táo ngày nào?",
+      "tuKhoa": ["ong tao", "ong cong", "tao quan", "23 thang chap", "cung ong tao"],
+      "tra": "Lễ tiễn ông Công ông Táo làm ngày 23 tháng Chạp âm lịch, nhiều nhà cúng trước giờ ngọ (khoảng 11 giờ trưa). Ô Lịch âm ở trang chủ đếm ngược tới ngày này, còn game Chương 1 kể trọn một ngày 23 của nhà bà Thìn."
+    },
+    {
+      "hoi": "Vì sao thả cá chép?",
+      "tuKhoa": ["ca chep", "tha ca", "phong sinh"],
+      "tra": "Theo chuyện dân gian, cá chép đưa Táo Quân về trời. Thả cá còn là phóng sinh: chọn cá khỏe, thả ở chỗ nước sạch và mang túi nilon về, đừng bỏ xuống ao. Bạn thử Ải 5 trong game Chương 1 nhé."
+    },
+    {
+      "hoi": "Mâm cúng ông Táo gồm những gì?",
+      "tuKhoa": ["mam", "do cung", "le vat", "cung gi"],
+      "tra": "Ở Bắc Bộ, mâm thường có xôi, gà luộc, giò, canh, kèm hoa quả, bộ mũ ông Công ông Táo (hai mũ ông, một mũ bà) và cá chép. Mỗi nhà có thể khác một chút, quan trọng là sạch sẽ và vừa đủ."
+    },
+    {
+      "hoi": "Đông bình tây quả là gì?",
+      "tuKhoa": ["dong binh", "tay qua", "lo hoa", "dia qua"],
+      "tra": "Đông bình tây quả tính theo hướng bàn thờ: lọ hoa ở phía đông, đĩa quả ở phía tây. Đứng nhìn vào bàn thờ thì lọ hoa ở bên phải, đĩa quả ở bên trái."
+    },
+    {
+      "hoi": "Đốt nhiều vàng mã có tốt không?",
+      "tuKhoa": ["vang ma", "dot", "hoa vang"],
+      "tra": "Lòng thành nằm ở chỗ làm chu đáo, không ở số lượng. Đốt nhiều vàng mã tốn tiền, nhiều khói và dễ cháy. Nên hóa vừa đủ ở chỗ thoáng, xa nhà, có sẵn chậu sắt và xô nước."
+    },
+    {
+      "hoi": "Thắp hương mấy nén là đúng?",
+      "tuKhoa": ["may nen", "thap huong", "nen huong", "so nen"],
+      "tra": "Nhiều nhà thắp số lẻ: 1, 3 hoặc 5 nén; ngày thường hay thắp 1 hoặc 3 nén. Mỗi nhà có nếp riêng. Điều quan trọng là thắp với lòng thành và có người trông để tránh cháy."
+    },
+    {
+      "hoi": "Khai ấn đền Trần là gì?",
+      "tuKhoa": ["khai an", "den tran", "nam dinh"],
+      "tra": "Lễ khai ấn đền Trần ở Nam Định diễn ra đêm 14, rạng sáng rằm tháng Giêng, là một lễ hội đầu năm lớn ở miền Bắc. Sự kiện đền Trần trong Nếp Việt sắp mở; bạn ghé Cửa hàng xem bộ quà Cờ hội trước nhé."
+    },
+    {
+      "hoi": "Nếp Việt có những gì?",
+      "tuKhoa": ["nep viet", "web nay", "xin chao", "chao ban", "chao"],
+      "tra": "Nếp Việt là cẩm nang tâm linh dân gian có game kể chuyện. Bạn có thể chơi Chương 1 ở Khám phá, xem Lịch âm, Gieo quẻ cho vui, lập kế hoạch các ngày lễ, đọc Thư viện và trang trí Nhà bằng xu kiếm trong game."
+    }
+  ],
+  "goiY": [0, 1, 2]
+}

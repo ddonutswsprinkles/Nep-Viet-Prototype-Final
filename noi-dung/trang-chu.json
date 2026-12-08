@@ -18,6 +18,21 @@
     "ten": "Dấu nếp đầu xuân",
     "trangThai": "cho-duyet"
   },
+  "suKien": {
+    "_ghiChu": "Banner sự kiện trên trang chủ, thay thẻ Chương 1 (chốt 08/12). Sự kiện chưa làm: chạm vào hiện thẻ Sắp mở, có nút sang quà Cờ hội ở Cửa hàng. Chữ do Claude viết, chờ duyệt. Tranh dùng lại banner quạt đền Trần của Cửa hàng.",
+    "trangThai": "cho-duyet",
+    "nhan": "Sự kiện · Rằm tháng Giêng",
+    "ten": "Khai ấn đền Trần",
+    "nut": "Xem sự kiện",
+    "anh": "anh/shop/banner-quat.webp",
+    "sapMo": {
+      "nhan": "Sự kiện sắp mở",
+      "tieuDe": "Khai ấn đền Trần",
+      "chu": "Lễ khai ấn đền Trần ở Nam Định diễn ra đêm 14, rạng sáng rằm tháng Giêng. Sự kiện trong Nếp Việt đang được chuẩn bị, hẹn bạn dịp rằm tháng Giêng.",
+      "nutQua": "Xem quà Cờ hội ở Cửa hàng",
+      "dong": "Để sau"
+    }
+  },
   "postit": {
     "laMau": true,
     "trangThai": "cho-duyet",
@@ -95,8 +110,8 @@
         "moTa": "Nhập ngày sinh để xem tuổi, mệnh, con giáp theo quan niệm dân gian. Cho vui là chính."
       }
     ],
-    "lichAm": "Còn {n} ngày tới ông Táo",
-    "lichAmHomNay": "Hôm nay là ngày ông Táo",
+    "lichAm": "D-{n} tới ông Táo",
+    "lichAmHomNay": "D-Day ông Táo",
     "queHomNay": "Hôm nay: quẻ {so}",
     "queChuaGieo": "Gieo thử",
     "xemTruoc": {

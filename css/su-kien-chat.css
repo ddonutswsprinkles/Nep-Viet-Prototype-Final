@@ -1,0 +1,73 @@
+/* Banner sự kiện Khai ấn đền Trần trên trang chủ (thay thẻ Chương 1) và chat Hỏi Nếp Việt (js/hoi-nep-viet.js) */
+
+/* ---------- Banner sự kiện: điện thoại ---------- */
+.the-chang.the-su-kien { width: calc(100% - 28px); min-height: 128px; padding: 16px 34% 16px 20px; border: 0; overflow: hidden; text-align: left; font: inherit; cursor: pointer;
+  background: linear-gradient(100deg, #4e0e09 0%, #7c1d12 55%, #8e2716 100%); color: #fbeedd; }
+.the-su-kien .sk-anh { position: absolute; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: 52% 40%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%); mask-image: linear-gradient(to right, transparent 0, #000 34%); }
+.the-su-kien .tc-nhan { font-size: 11px; letter-spacing: .07em; white-space: nowrap; }
+.the-su-kien .tc-nhan::after { display: none; }
+.the-su-kien .tc-ten { white-space: normal; font-size: 24px; }
+.sk-nut { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 38px; padding: 0 16px;
+  border: 1.5px solid currentColor; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.sk-nut .bt { width: 16px; height: 16px; }
+.the-su-kien:focus-visible, .tr-su-kien:focus-visible { outline: 3px solid #e2b25a; outline-offset: 3px; }
+
+/* ---------- Banner sự kiện: laptop (chữ đặt như thẻ Chương 1 cũ) ---------- */
+@media (min-width: 900px) {
+  .tr-the.tr-su-kien { width: 100%; aspect-ratio: 964 / 222; padding: 0; border: 0; text-align: left; font: inherit; cursor: pointer;
+    background: linear-gradient(100deg, #4e0e09 0%, #7c1d12 50%, #8e2716 100%); }
+  .tr-su-kien > img.sk-anh { position: absolute; right: 0; top: 0; width: 56%; height: 100%; object-fit: cover; object-position: 50% 42%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%); mask-image: linear-gradient(to right, transparent 0, #000 30%); }
+  .tr-su-kien .tr-nhan, .tr-su-kien .tr-ten, .tr-su-kien .tr-nut { z-index: 1; }
+}
+
+/* Thẻ Sắp mở */
+.sk-hop img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; margin-bottom: 14px; }
+.sk-hop .nhan-nho { margin: 0; color: #aa2605; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sk-hop p:not(.nhan-nho) { margin: 0; }
+.sk-hop .nut-do-lon { text-decoration: none; }
+
+/* ---------- Chat Hỏi Nếp Việt ---------- */
+.hnv-nut { position: absolute; z-index: 15; right: 14px; bottom: calc(112px + env(safe-area-inset-bottom)); width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: #aa2605; color: #fbeedd; cursor: pointer; box-shadow: 0 10px 22px -8px rgba(60, 14, 2, .65); transition: transform .2s ease; }
+.hnv-nut svg { width: 28px; height: 28px; }
+.hnv-nut:hover { transform: scale(1.06); }
+.hnv-nut:focus-visible { outline: 3px solid #e2b25a; outline-offset: 3px; }
+.hnv.mo .hnv-nut { transform: scale(.9); }
+body.dang-choi .hnv { display: none; }
+
+.hnv-hop { position: absolute; z-index: 30; left: 10px; right: 10px; bottom: calc(178px + env(safe-area-inset-bottom)); max-height: min(62dvh, 520px);
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; border: 1px solid var(--vien); background: var(--the); color: var(--muc);
+  box-shadow: 0 18px 40px -14px rgba(40, 12, 2, .55); animation: hnv-vao .22s ease; }
+.hnv-hop[hidden] { display: none; }
+@keyframes hnv-vao { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.hnv-dau { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 14px; background: #aa2605; color: #fbeedd; }
+.hnv-dau img { width: 30px; height: 30px; padding: 3px; border-radius: 50%; background: #fbeedd; object-fit: contain; }
+.hnv-dau div { flex: 1; min-width: 0; }
+.hnv-dau b { display: block; font-family: "Lora", Georgia, serif; font-size: 17px; font-weight: 600; line-height: 1.2; }
+.hnv-dau small { display: block; font-size: 12.5px; opacity: .85; }
+.hnv-dong { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: inherit; cursor: pointer; }
+.hnv-dong svg { width: 22px; height: 22px; }
+.hnv-ghi { margin: 0; padding: 8px 14px; font-size: 12.5px; background: rgba(226, 178, 90, .22); }
+.hnv-ghi a { color: #aa2605; font-weight: 700; }
+.hnv-tin { flex: 1; min-height: 120px; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px 6px; display: flex; flex-direction: column; gap: 8px; }
+.hnv-mot { max-width: 86%; margin: 0; padding: 9px 13px; border-radius: 16px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hnv-nv { align-self: flex-start; border-bottom-left-radius: 4px; background: rgba(170, 38, 5, .08); }
+.hnv-nv.nho { font-size: 13px; opacity: .8; background: none; padding: 0 4px; }
+.hnv-nv.cho { opacity: .7; font-style: italic; }
+.hnv-toi { align-self: flex-end; border-bottom-right-radius: 4px; background: #aa2605; color: #fff; }
+.hnv-goi-y { display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 8px; scrollbar-width: none; }
+.hnv-goi-y button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #aa2605; background: none; color: #aa2605; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hnv-nhap { display: flex; gap: 8px; padding: 8px 10px 10px; border-top: 1px solid var(--vien); }
+.hnv-nhap input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--vien); background: transparent; color: inherit; font: inherit; font-size: 16px; }
+.hnv-nhap input:focus-visible { outline: 2px solid #aa2605; outline-offset: 1px; }
+.hnv-nhap button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: #aa2605; color: #fff; cursor: pointer; }
+.hnv-nhap button:disabled { opacity: .5; cursor: default; }
+.hnv-nhap button svg { width: 20px; height: 20px; }
+
+@media (min-width: 900px) {
+  .hnv-nut { right: 28px; bottom: 28px; width: 60px; height: 60px; }
+  .hnv-hop { left: auto; right: 28px; bottom: 100px; width: 380px; max-height: min(72vh, 600px); }
+}
+@media (prefers-reduced-motion: reduce) { .hnv-hop, .hnv-nut { animation: none; transition: none; } }

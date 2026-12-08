@@ -199,6 +199,14 @@ Chữ và danh sách nằm ở `noi-dung/khu.json`, mục `thuVien` và `shop`. 
 - **Nhà:** `nha.phong` (căn phòng, đồ trang trí đã mua) và `nha.dienMao` (Tủ đồ). Món mặc là các món tab `trang-phuc` của Cửa hàng, `o` là chỗ mặc (`ao`, `khan`, `khung`). Có ảnh lớp đồ thì thêm `"lop": "anh/nv/lop-<món>.webp"` vào món đó; có tranh nhân vật không khăn thì thêm `"anhKhongDo"` vào `nha.dienMao`.
 - Ảnh tạm cắt từ mockup: `python3 tests/cat_tam_mockup.py`. Có ảnh gốc thì lưu đè cùng tên trong `anh/thu-vien/`, `anh/shop/`.
 
+## Banner sự kiện và chat Hỏi Nếp Việt
+
+- **Banner sự kiện** trên trang chủ (thay thẻ Chương 1): chữ ở `noi-dung/trang-chu.json`, mục `suKien` (`nhan`, `ten`, `nut`, `anh`); thẻ hiện khi chạm ở `suKien.sapMo`. Đổi sự kiện khác thì sửa chữ và ảnh ở đây.
+- **Chat Hỏi Nếp Việt**: chữ ở `noi-dung/chat.json`.
+  - `loiDan`: lời dặn gửi cho AI ở đầu mỗi lần hỏi (giọng, độ dài, điều không được nói). `{homNay}` tự thay bằng ngày dương và âm.
+  - `cauSoanSan`: câu trả lời soạn sẵn, dùng trên GitHub Pages và khi AI không chạy. Mỗi câu có `hoi` (hiện ở nút gợi ý), `tuKhoa` (viết thường, không dấu, khớp trọn từ), `tra`. `goiY` là số thứ tự 3 câu hiện thành nút gợi ý.
+  - AI chỉ chạy trên trang artifacts của Claude (trang đã khai báo quyền hỏi Claude). Trên GitHub Pages chat ghi rõ là câu soạn sẵn và đưa link `linkAi`.
+
 ## Giao diện laptop
 
 Màn hình từ 900px trở lên (laptop, máy tính) dùng menu ở trên, bản đồ ngang và hai thẻ theo mockup laptop. Điện thoại vẫn dùng bản đồ dọc và thanh tab dưới. Chữ trên tranh laptop sửa ở mục `rong` trong `noi-dung/trang-chu.json`.

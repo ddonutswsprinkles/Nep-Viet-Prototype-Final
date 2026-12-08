@@ -193,9 +193,9 @@
         }).join('') +
       '</div></section>' +
       '<div class="the-rong rong-only">' +
-        '<a class="tr-the tr-chang" href="#kham-pha"><img src="anh/rong/the-chang.webp" width="964" height="222" alt="">' +
+        '<button type="button" class="tr-the tr-chang tr-su-kien" data-su-kien><img class="sk-anh" src="' + esc(c.anh) + '" alt="">' +
           '<span class="tr-nhan">' + esc(c.nhan) + '</span><b class="tr-ten">' + esc(c.ten) + '</b>' +
-          '<span class="tr-nut">' + esc(R.nutChang) + bt('mui-ten') + '</span></a>' +
+          '<span class="tr-nut">' + esc(c.nut) + bt('mui-ten') + '</span></button>' +
         '<div class="tr-the tr-ke-hoach" id="tr-ke-hoach"></div>' +
       '</div>';
   }
@@ -203,7 +203,7 @@
   function veTrangChu() {
     var h = homNay();
     var a = AmLich.duongSangAm(h.ngay, h.thang, h.nam);
-    var p = TC.postit, d = TC.dao, c = TC.chang1;
+    var p = TC.postit, d = TC.dao, c = TC.suKien;   // banner sự kiện (thay thẻ Chương 1, chốt 08/12)
 
     var postit = '<article class="postit" aria-label="Post-it hôm nay"><div class="pi-bang" aria-hidden="true"></div>' +
       '<p class="pi-ngay">' + esc(chuDuong(h)) + ' · ' + esc(chuAm(a)) + '</p>' +
@@ -246,13 +246,23 @@
       NHAN_DAO.map(function (n) {
         return '<span class="nhan-dao nd-' + n.id + '" aria-hidden="true" style="--nx:' + n.x + ';--ny:' + n.y + ';--nw:' + n.w + ';--nh:' + n.h + '"></span>';
       }).join('') + '</div>' +
-      '<a class="the-chang" href="#kham-pha"><span class="tc-nhan">' + esc(c.nhan) + '</span><span class="tc-ten">' + esc(c.ten) + '</span>' +
-      '<img class="tc-ca" src="anh/ca-chep.webp" width="127" height="143" alt=""><span class="tc-mui">' + bt('mui-ten') + '</span></a>' +
+      '<button type="button" class="the-chang the-su-kien" data-su-kien><img class="sk-anh" src="' + esc(c.anh) + '" alt="">' +
+        '<span class="tc-nhan">' + esc(c.nhan) + '</span><span class="tc-ten">' + esc(c.ten) + '</span>' +
+        '<span class="sk-nut">' + esc(c.nut) + bt('mui-ten') + '</span></button>' +
       veDauRong(d, c) +
       '<div class="duoi-trang"><div class="postit-vung">' + postit + '</div>' +
       '<section class="tien-ich" id="muc-tien-ich"><h2>' + esc(TI.tieuDe) + '</h2><div class="luoi">' + tienIch + '</div></section></div>' +
       '<p class="chan">' + esc(TC.chanTrang) + '</p>';
 
+    // Banner sự kiện: sự kiện chưa làm, chạm vào hiện thẻ Sắp mở
+    $('v-trang-chu').querySelectorAll('[data-su-kien]').forEach(function (n) {
+      n.addEventListener('click', function () {
+        var m = TC.suKien.sapMo;
+        moHop('<div class="sk-hop"><img src="' + esc(TC.suKien.anh) + '" alt=""><p class="nhan-nho">' + esc(m.nhan) + '</p><h2>' + esc(m.tieuDe) + '</h2>' +
+          '<p>' + esc(m.chu) + '</p><div class="hang-nut"><a class="nut-do-lon" href="#shop/qua-that" data-dong>' + esc(m.nutQua) + bt('mui-ten') + '</a>' +
+          '<button type="button" class="nut-phu" data-dong>' + esc(m.dong) + '</button></div></div>', 'hop-su-kien', m.nhan);
+      });
+    });
     $('mo-tim').addEventListener('click', function () {
       var f = $('tim'), mo = f.hidden;
       f.hidden = !mo;

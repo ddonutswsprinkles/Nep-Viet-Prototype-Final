@@ -28,14 +28,14 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 | Game Chương 1 (7 ải: 0–6) | **Xong, chơi trọn Ải 0–6, đủ tranh** (08/12); kiểm tra tự động cả chương chạy qua trên laptop và điện thoại | Chữ chờ duyệt (mục 6) |
 | Chương 2–7 | Chỉ có đảo khóa trên bản đồ vòng năm | Kịch bản, tranh, trò chơi: chưa bắt đầu |
 | Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ (3 vật của ông có nút Xem kỹ, thước lật được), Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | Chữ "Thật ra" chờ duyệt |
-| Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới | Thẻ "Mở chương" thành banner sự kiện (ý tưởng, chưa chốt) |
+| Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới; banner sự kiện Khai ấn đền Trần thay thẻ Chương 1 (chạm hiện thẻ Sắp mở, nút sang quà Cờ hội); ô Lịch âm "D-N tới ông Táo" (08/12) | Làm sự kiện đền Trần thật (chưa có đặc tả) |
 | Tiện ích | Chạy 3/8: Lịch âm, Gieo quẻ, Lập kế hoạch | 5 ô "Sắp có" (M5): Văn khấn, Kiêng kỵ, Mâm lễ, Truyền thuyết, Hồ sơ huyền học |
 | Thư viện | Xong theo mockup 13, 14 (08/12): thư phòng, 3 chương, 6 cuộn thư, trang đọc; nhãn "Mới" khi qua ải liên quan, nút chơi ải liên quan | Chữ 5 bài (nhóm gửi). Ảnh gốc TV-01, TV-02_01..06 đã lắp (08/12) |
 | Cửa hàng | Xong (08/12): 30 món nhóm gửi (`tranh-goc/cua-hang/`): 10 món trang trí bày trên kệ gỗ, 5 bộ trang phục có ảnh mặc trọn bộ, mục Giao diện (khăn vàng, khung đại diện); banner quạt đền Trần; mua bằng xu, "Còn thiếu N xu"; trang quà thật | Đặt trước quà thật (M7). Ảnh gốc khăn vàng, khung, QT-01 đã lắp (08/12) |
 | Ảnh xem trước link | `thumb.jpg` 1200×630 (bản đồ, logo, câu mời) cho trang artifacts và Zalo, Messenger | |
 | Nhà | Xong theo mockup 21 (08/12): tab Phòng (đồ đã mua) và Diện mạo (Tủ đồ: món đã có gom theo bộ, mặc đủ 4 món thì hiện ảnh mặc trọn bộ, nút Mặc cả bộ); khung đại diện bọc avatar ở bìa Sổ Nếp | Lớp khăn vàng đã lắp (nền Tủ đồ là NV-01_0, xem mục 5); bày đồ trong phòng |
 | Lập kế hoạch | Xong theo mockup 05 (08/12), giữ dự chi, gợi ý theo dịp và tải .ics (có nhắc trước). Thẻ trên trang chủ đếm "Còn N ngày tới…" và có nút thêm nhanh việc gợi ý | |
-| Hỏi Nếp Việt (chat AI) | Chưa làm | Mốc M5 |
+| Hỏi Nếp Việt (chat AI) | Chạy (08/12): nút tròn ở mọi trang trừ lúc chơi game, hộp chat nhỏ có 3 câu gợi ý. Trên trang artifacts Claude trả lời (người xem bấm đồng ý lần đầu); trên GitHub Pages trả lời bằng 8 câu soạn sẵn kèm link bản có AI | Chữ chờ duyệt (`noi-dung/chat.json`) |
 | Âm thanh | Âm tạm tạo bằng Web Audio | Bản thu thật nếu nhóm có |
 
 ### Game Chương 1 "Dấu nếp đầu xuân" đã chơi được
@@ -66,6 +66,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 
 ## 6. Chữ đang chờ duyệt
 
+- Trang chủ, chat (08/12): chữ banner và thẻ Sắp mở (`trang-chu.json` → `suKien`); toàn bộ `noi-dung/chat.json` (lời chào, lời dặn cho AI `loiDan`, 8 câu soạn sẵn).
 - Ải 6: câu Claude viết thêm (`moc-6.json` → `ghiChuCau`), quà xong chương 50 xu + 1 kim cương. Chữ "Sắp mở" của đảo Mùng Một (`khu.json` → `banDo.sapMo`, `sapMoChu`).
 - Góc vỡ lẽ: 9 câu "Thật ra" (`khu.json` → `thuVien.the[].thatRa`).
 - Thư viện, Cửa hàng: tên bài, tên món, giá và chữ lấy từ mockup của nhóm (`khu.json` → `thuVien`, `shop`); chữ 5 bài còn lại chờ nhóm gửi.
@@ -93,12 +94,14 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 - Ải 6 (chốt 08/12): Sổ mở, dấu hiện dần, tổng dấu và sao, quà xong chương một lần; tay bà bó bột nên người chơi mở khóa hộp, chạm 3 vật (thước có nút Lật, chữ khắc mờ không đọc được, để dành Chương 2), 3 vật vào Túi đồ; màn Hết chương nhá Chương 2, nút về bản đồ các chương.
 - Túi đồ (08/12): vật trong `soNep.xemVat` (`chung.json`) có nút Xem kỹ, mở lại thẻ cận cảnh của bước `mo-hop` Ải 6 (`KetChuong.xemVat`).
 - Góc vỡ lẽ (chốt 08/12): qua ải nào thì ô của ải đó tự mở (tính cả ải đã qua từ trước, theo `moc.xong`); màn qua ải ghi "Mở N ô Góc vỡ lẽ" kèm nút xem trong Sổ; ô hiện "Tưởng là…", chạm thì ô giãn cả hàng, hiện "Thật ra…".
+- Trang chủ (chốt 08/12): banner sự kiện "Khai ấn đền Trần" (nhãn "Sự kiện · Rằm tháng Giêng", tranh quạt đền Trần của Cửa hàng) thay thẻ Chương 1; sự kiện chưa làm nên chạm vào chỉ hiện thẻ "Sự kiện sắp mở" có nút sang quà Cờ hội (`#shop/qua-that`). Chỉ ô Lịch âm đổi sang "D-N tới ông Táo", đúng ngày hiện "D-Day ông Táo"; thẻ Lập kế hoạch và trang Lịch giữ câu "Còn N ngày".
+- Hỏi Nếp Việt (chốt 08/12): nút tròn góc dưới phải ở mọi trang, ẩn khi chơi game. AI thật chỉ trên trang artifacts (capability `sample` đã khai báo cho trang, runtime contract 0.2.107); GitHub Pages là web tĩnh nên dùng câu soạn sẵn (khớp từ khóa không dấu, trọn từ). AI lỗi hoặc người xem không cho phép thì cũng về câu soạn sẵn.
 - Chương 2 (08/12): giữ khóa, chưa cho chơi. Đặc tả chưa chốt; 4 câu còn treo: nguồn kịch bản (Claude đề xuất khung hay chờ nhóm viết), lời giải câu hỏi treo ở chùa Đa, các trò chơi chính, số ải.
 - **Cốt truyện Chương 1 giữ như cũ** (đã chốt 08/12): không làm theo file "NẾP VIỆT Chặng 1. Giữ lửa tiễn táo.xlsx" của nhóm.
 - Lập kế hoạch (mockup 05): lịch hẹn bên trái, form bên phải, dự chi và tải .ics ở dưới, gợi ý theo dịp ở cuối; "Nhắc trước" thành lời nhắc trong file .ics.
 - Nhà: 2 tab Phòng (`#nha`) và Diện mạo (`#nha/dien-mao`). Tủ đồ dùng tranh nhân vật người chơi; mỗi món đồ nhóm vẽ thành lớp trong suốt khớp khung tranh nhân vật. Món mặc lấy từ Cửa hàng (tab Trang phục), mỗi chỗ (áo, khăn, khung) một món.
 - Thư viện: bài gắn ải (`ai` trong `khu.json`); qua ải đó mà chưa mở bài thì cuộn thư hiện "Mới". Cuối bài có nút chơi ải liên quan (mở đường ải Chương 1); bài của chương chưa mở thì nút dẫn về bản đồ các chương.
-- Mockup mới vẫn có mục "Tiện ích" trên menu laptop và logo cũ: giữ menu không có Tiện ích và logo mới. Nút "Hỏi Nếp Việt" để mốc M5.
+- Mockup mới vẫn có mục "Tiện ích" trên menu laptop và logo cũ: giữ menu không có Tiện ích và logo mới.
 - Bàn thờ trong album (Ải 1) và bàn thờ thật: dùng NEN-06 và 8 món VAT-01; NEN-04 nhìn xa giữ nguyên.
 - Đông bình tây quả (chốt 08/12): người đứng nhìn vào thấy lọ hoa bên phải, đĩa quả bên trái. Tranh nhóm vẽ ngược nên web lật ngang NEN-06 (`ban-tho-trong`), ALB-01, 02 (`nam-ngoai`, `hai-nam`), NEN-15 (`ban-tho-du-le`, lật trong `tests/xu_ly_tranh_bo_sung.py`) và bút chì; tọa độ Ải 1 (`js/ban-tho.js`) và Ải 4 (`js/le-cung.js`) đã soi gương theo. Ảnh ông Khôi ALB-03 và NEN-04 giữ nguyên.
 
@@ -108,5 +111,6 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 - `js/ban-tho.js` (dọn bàn thờ, bày mâm), `js/tro-nho.js` (đi chợ, nấu), `js/le-cung.js` (Ải 4), `js/tien-tao.js` (Ải 5: chọn chỗ, thả cá, hóa vàng), `js/ket-chuong.js` + `css/ket-chuong.css` (Ải 6 mở hộp; màn đếm dấu, Hết chương, Góc vỡ lẽ vẽ trong `game.js`), `js/kham-pha.js` (bản đồ), `js/lich.js`, `js/ke-hoach.js`, `js/gieo-que.js`, `js/am-thanh.js`, `js/trang-thai.js` (lưu tiến độ: `TrangThai.lay()`).
 - Mở khóa ải trên đường ải: `noi-dung/khu.json` → `chuong1.choiDuoc` (đang `[0,1,2,3,4,5,6]`).
 - Kiểm tra tự động (Playwright + Chrome): `python3 tests/kiem_tra_m3b.py laptop` hoặc `dt` chơi trọn Ải 0–6, rồi xem bản đồ các chương và Góc vỡ lẽ (mỗi máy khoảng 5 phút). Thêm `START=5` để nhảy thẳng tới Ải 5. Ảnh chụp lưu ở `tests/anh-chup/` (không đưa lên repo). Lỗi bình thường khi chạy trong máy không có mạng: tải font Google, favicon 404.
+- Banner sự kiện: `veTrangChu`, `veDauRong` trong `js/app.js`, chữ `trang-chu.json` → `suKien`. Chat: `js/hoi-nep-viet.js`, `noi-dung/chat.json`; cả hai dùng `css/su-kien-chat.css`. Kiểm tra: `python3 tests/kiem_tra_trang_chu.py laptop` hoặc `dt` (banner, thẻ Sắp mở, ô D-, chat soạn sẵn, chat AI với `window.claude` giả lập).
 - Thư viện và Cửa hàng: `js/app.js` (`veThuVien`, `veBaiDoc`, `veShop`, `veQuaThat`, `xemDo`), `css/thu-vien-tiem.css`. Nhà: `veNha`, `ganNha` trong `js/app.js`, `css/ke-hoach-nha.css` (cùng Lập kế hoạch). Ảnh bìa: `python3 tests/anh_bia.py`. Trang đọc `#thu-vien/<id bài>`, trang quà thật `#shop/qua-that`. Mockup gốc ở `tranh-goc/mockup/`.
 - Tranh gốc cho phần còn lại ở `tranh-goc/` (đợt 4 và 8 ảnh bổ sung). Tranh gốc đợt 1–3 không nằm trong repo; bản WebP đã dùng ở `anh/`.
