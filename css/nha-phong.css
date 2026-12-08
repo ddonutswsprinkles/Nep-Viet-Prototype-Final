@@ -1,0 +1,66 @@
+/* Tab Phòng của Nhà: bày đồ vào căn phòng (js/nha-phong.js) */
+.np-phong { container-type: inline-size; }
+.np-phong .np-nen { display: block; width: 100%; height: auto; }
+#v-nha .np-phong { margin-top: 8px; }
+.np-thanh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
+.np-thanh .nha-tien { position: static; }
+.np-mon { position: absolute; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 1; transform: translate(-50%, -100%); }
+.np-mon.np-treo { transform: translate(-50%, 0); }
+.np-mon.np-dat { z-index: 2; }   /* đồ đặt ở gần người xem hơn đồ treo: nằm trên, chạm được dù ô ảnh đồ treo phủ qua */
+.np-mon img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .6cqw .7cqw rgba(40, 20, 5, .45)); pointer-events: none; }
+.np-mon.np-treo img { filter: drop-shadow(0 .4cqw .5cqw rgba(40, 20, 5, .35)); }
+.np-mon:focus-visible { outline: 3px solid #e2b25a; outline-offset: 2px; border-radius: 8px; }
+.np-mon.vao { animation: np-vao .55s cubic-bezier(.3, 1.4, .5, 1); }
+.np-mon.np-treo.vao { animation-name: np-vao-treo; }
+@keyframes np-vao { from { opacity: 0; transform: translate(-50%, -80%) scale(.6); } }
+@keyframes np-vao-treo { from { opacity: 0; transform: translate(-50%, -20%) scale(.6); } }
+.np-thu { opacity: .62; outline: 2px dashed #e2b25a; outline-offset: 3px; border-radius: 8px; animation: np-thu 1.6s ease-in-out infinite; }
+@keyframes np-thu { 50% { opacity: .85; } }
+
+/* Tương tác của từng món */
+.tt-chao.dong img { transform-origin: 50% 100%; animation: np-chao 1.2s ease-in-out; }
+@keyframes np-chao { 30%, 60% { transform: rotate(-14deg) translateY(2%); } }
+.tt-sang.dong img { animation: np-sang 1.5s ease-in-out; }
+@keyframes np-sang { 40% { filter: brightness(1.35) drop-shadow(0 0 1.4cqw rgba(255, 220, 140, .95)); } }
+.tt-dua.dong img { transform-origin: 50% 4%; animation: np-dua 1.5s ease-in-out; }
+@keyframes np-dua { 20% { transform: skewX(5deg); } 45% { transform: skewX(-4deg); } 70% { transform: skewX(2deg); } }
+.tt-sao.dong img { transform-origin: 50% 0; animation: np-sao 2.3s ease-in-out; }
+@keyframes np-sao { 25% { transform: rotate(2deg) translateY(2%); } 50% { transform: rotate(-2deg); } 75% { transform: rotate(1deg) translateY(1%); } }
+.np-banh { position: absolute; z-index: 3; transform: translate(-50%, -50%); animation: np-banh 2.6s ease both; pointer-events: none; }
+.np-banh svg, .np-banh img { display: block; width: 100%; height: auto; filter: drop-shadow(0 .4cqw .5cqw rgba(40, 20, 5, .4)); }
+@keyframes np-banh { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.5); } 15%, 80% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; } }
+.np-ten { position: absolute; z-index: 6; transform: translate(-50%, -110%); padding: 4px 10px; border-radius: 999px; background: rgba(42, 23, 11, .85); color: #fbeedd;
+  font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none; animation: hien-tre .2s ease; }
+
+/* Buổi tối: phủ tối, đèn kéo quân sáng và chạy bóng */
+.np-toi { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: rgb(70, 80, 140); mix-blend-mode: multiply; opacity: 0; transition: opacity .6s ease; }
+.dem .np-toi { opacity: 1; }
+.np-den { position: absolute; z-index: 5; aspect-ratio: 1; transform: translate(-50%, -100%); pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.dem .np-den { opacity: 1; }
+.np-den::before { content: ""; position: absolute; inset: -150% -150% -60%; background: radial-gradient(circle at 50% 62%, rgba(255, 205, 120, .7), rgba(255, 170, 80, 0) 60%); mix-blend-mode: screen; }
+.np-den i { position: absolute; left: 22%; right: 22%; top: 38%; bottom: 14%; overflow: hidden; border-radius: 40%;
+  background: radial-gradient(circle, rgba(255, 226, 160, .95), rgba(255, 180, 90, .75)); }
+.np-den i::after { content: ""; position: absolute; top: 18%; bottom: 8%; left: -100%; width: 300%;
+  background: repeating-linear-gradient(90deg, transparent 0 9%, rgba(60, 30, 10, .55) 9% 13%, transparent 13% 20%, rgba(60, 30, 10, .45) 20% 23%);
+  animation: np-bong 5s linear infinite; }
+@keyframes np-bong { to { transform: translateX(33.33%); } }
+
+/* Nút trên tranh, khay đồ đã mua, thanh đang thử */
+.np-cong-cu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.np-nut { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: #2a170b; color: #fbeedd; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.np-nut[aria-pressed="true"] { background: #e2b25a; color: #2a170b; }
+.np-nut:focus-visible { outline: 3px solid #e2b25a; outline-offset: 2px; }
+.np-thu-bang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--the-kh, #fdf6e5); border: 1.5px dashed #e2b25a; }
+.np-thu-bang span { flex: 1 1 100%; font-weight: 600; }
+.np-thu-bang .nut-xanh, .np-thu-bang .nut-phu { margin: 0; min-height: 44px; border-radius: 999px; }
+.np-khay { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0 0; padding: 0; }
+.np-khay-nut { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px 10px; border-radius: 14px; border: 1.5px solid var(--vien, #e2d2b4);
+  background: var(--the-sp, #fcefd9); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.np-khay-nut .td-o { flex: none; width: 48px; height: 48px; }
+.np-khay-nut .td-o img { width: 100%; height: 100%; object-fit: contain; }
+.np-khay-nut b { display: block; font-size: 14px; line-height: 1.25; }
+.np-khay-nut small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: #a3240a; }
+.np-khay-nut[aria-pressed="true"] { border-color: #2f7a5f; background: rgba(47, 122, 95, .1); }
+.np-khay-nut[aria-pressed="true"] small { color: #2f7a5f; }
+.np-khay-nut:focus-visible { outline: 3px solid #e2b25a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .np-mon, .np-mon img, .np-den i::after, .np-banh { animation: none !important; } }

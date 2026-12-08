@@ -161,6 +161,14 @@
       o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(980, t + 0.08);
       g.gain.linearRampToValueAtTime(0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
       o.connect(g); g.connect(chu); o.start(t); o.stop(t + 0.2);
+    } else if (ten === 'sao') {                             // sáo diều: vài nốt ngũ cung, có rung
+      [[587, 0, .38], [659, .34, .38], [784, .68, .55], [880, 1.18, .38], [784, 1.52, .8]].forEach(function (n) {
+        var o = ctx.createOscillator(), rung = ctx.createOscillator(), sau = ctx.createGain(), g = khuech(0), t0 = t + n[1];
+        o.frequency.value = n[0]; rung.frequency.value = 5.5; sau.gain.value = 7;
+        rung.connect(sau); sau.connect(o.frequency);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05, t0 + 0.06); g.gain.setValueAtTime(0.05, t0 + n[2] * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2]);
+        o.connect(g); g.connect(chu); o.start(t0); rung.start(t0); o.stop(t0 + n[2] + 0.05); rung.stop(t0 + n[2] + 0.05);
+      });
     } else if (ten === 'lua') {                             // quẹt lửa: tiếng xèo ngắn
       var s = nguonNhieu(), f = loc('bandpass', 2600, 1.2), gg = khuech(0);
       gg.gain.linearRampToValueAtTime(0.12, t + 0.03); gg.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
@@ -193,5 +201,10 @@
     if (bat && nenMuon && !nenDang) chayNen(nenMuon);
   }
 
-  window.AmThanh = { nen: nenMoi, phat: phat, soi: soi, datBat: datBat, batKhong: function () { return bat; } };
+  // Phát tiếng ngắn ngoài game (Nhà): gọi trong lúc người chơi chạm, tự mở âm thanh nếu chưa mở
+  function phatNgay(ten) {
+    if (!bat || !tao()) return;
+    if (ctx.state === 'suspended') ctx.resume().then(function () { phat(ten); }); else phat(ten);
+  }
+  window.AmThanh = { nen: nenMoi, phat: phat, phatNgay: phatNgay, soi: soi, datBat: datBat, batKhong: function () { return bat; } };
 })();

@@ -16,6 +16,7 @@
     tui     : túi đồ {id, ten} (chậu nước, sổ chợ, phong bì…)
     doDo    : mã các món đã mua ở Tiệm làng Nếp (bình đào, áo ngũ thân…)
     dienMao : món đang mặc trong Tủ đồ {mac: ['khan-vang']}; null là chưa lưu lần nào
+    nhaBay  : mã các món trang trí đang bày trong phòng (Nhà · tab Phòng)
     daDoc   : mã các bài đã mở ở Thư viện (để bỏ nhãn "Mới")
 */
 (function () {
@@ -40,6 +41,7 @@
       tui: [],
       doDo: [],
       dienMao: null,
+      nhaBay: [],
       daDoc: []
     };
   }

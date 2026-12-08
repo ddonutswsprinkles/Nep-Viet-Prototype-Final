@@ -622,7 +622,8 @@
     "nhanNoiBat": "Đáng sưu tầm",
     "matTronBo": "Ảnh mặc trọn bộ",
     "nguonTk": "Nguồn tham khảo",
-    "khiDatVaoNha": "Khi đặt vào Nhà"
+    "khiDatVaoNha": "Khi đặt vào Nhà",
+    "thuDat": "Thử đặt vào Nhà"
   },
   "thuVien": {
     "_ghiChu": "Thư phòng làng Nếp (mockup 13, 14). Bài xếp theo chương của game (đã chốt 08/12). Tên bài và chữ bài cá chép lấy từ mockup của nhóm; bài nào doan rỗng thì trang đọc hiện dangViet, chờ nhóm gửi chữ. anh: tranh lớn ở trang đọc, anhNho: ô nhỏ ở danh sách (đang cắt tạm từ mockup). the: 9 thẻ Góc vỡ lẽ, nay chỉ dùng trong Sổ Nếp. ai: số ải liên quan ở Chương 1 (qua ải đó mà chưa mở bài thì cuộn thư hiện \"Mới\"; cuối bài có nút chơi ải).",
@@ -1071,7 +1072,33 @@
     "phong": {
       "tieuDe": "Căn phòng của mình",
       "moTa": "Căn phòng của bạn ở làng Nếp. Kiếm xu trong game để mua đồ trang trí, đổi trang phục và khung đại diện.",
-      "khoa": "Bày đồ trong phòng sẽ mở ở bản sau",
+      "bay": {
+        "_ghiChu": "Bày đồ trong phòng (js/nha-phong.js, chốt 08/12): chỗ đặt sẵn cho 10 món trang trí; x, y theo % tranh phòng (anh/nha/phong-1.webp), w bề ngang %, kieu dat (y là đáy) hoặc treo (y là đỉnh); tt là tương tác khi chạm (chao, banh, sang, dua, sao, den). Chữ CHỜ DUYỆT (DUYET.md mục M).",
+        "moTaAnh": "Căn phòng nhà tranh vách đất: cửa sổ, chiếu cói, cửa ra vườn, bàn và ghế băng.",
+        "goiY": "Chạm món trong khay để bày vào phòng, chạm lần nữa để cất. Chạm món đã bày để xem nó làm gì.",
+        "nutBay": "Bày vào phòng",
+        "dangBay": "Đang bày · chạm để cất",
+        "toi": "Buổi tối",
+        "ngay": "Ban ngày",
+        "luuAnh": "Lưu ảnh phòng",
+        "daLuu": "Đã lưu ảnh căn phòng.",
+        "khongLuu": "Chưa lưu được ảnh. Bạn thử mở web trên trình duyệt máy tính nhé.",
+        "dangThu": "Đang thử đặt: {ten}",
+        "muaThu": "Mua {gia} {tien}",
+        "thoiThu": "Thôi, cất đi",
+        "cho": {
+          "dieu-sao-gac-mai": { "x": 32, "y": 4, "w": 16, "kieu": "treo", "tt": "sao" },
+          "van-khac-dong-ho": { "x": 50, "y": 21, "w": 11, "kieu": "treo" },
+          "manh-hat-go": { "x": 76.4, "y": 24, "w": 21, "kieu": "treo", "tt": "dua" },
+          "den-keo-quan": { "x": 60.5, "y": 68, "w": 7, "kieu": "dat", "tt": "den" },
+          "goi-tua-may": { "x": 16, "y": 85, "w": 11, "kieu": "dat" },
+          "hop-trau-kham-oc": { "x": 33, "y": 88, "w": 8, "kieu": "dat", "tt": "sang" },
+          "con-roi-chu-teu": { "x": 73.5, "y": 78, "w": 5.5, "kieu": "dat", "tt": "chao" },
+          "khuon-ca-chep": { "x": 80.5, "y": 65.5, "w": 6.5, "kieu": "dat", "tt": "banh" },
+          "khay-mut-son-son": { "x": 88.5, "y": 66, "w": 7.5, "kieu": "dat" },
+          "binh-voi-men-ran": { "x": 96, "y": 65, "w": 5.5, "kieu": "dat" }
+        }
+      },
       "doDaMua": "Đồ trang trí đã mua",
       "chuaCo": "Chưa có món nào. Ghé Tiệm làng Nếp xem nhé.",
       "cuaHang": "Ghé Tiệm làng Nếp"

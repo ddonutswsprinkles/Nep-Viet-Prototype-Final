@@ -392,6 +392,10 @@
     if (!d) return;
     var nut = laCo(d) ? '<button type="button" class="nut-phu" disabled>' + esc(chuCo(S, d)) + '</button>' :
       '<button type="button" class="nut-phu nut-dam sp-mua" data-dau>' + esc(S.mua.replace('{gia}', d.gia).replace('{tien}', S.tenTien[d.tien])) + '</button>';
+    // Đồ trang trí chưa mua: thử đặt vào phòng trước
+    if (!laCo(d) && d.tab === 'trang-tri' && window.NhaPhong && NhaPhong.coChoDat(KH.nha.phong.bay && KH.nha.phong.bay.cho, d.id)) {
+      nut = '<button type="button" class="nut-phu sp-thu" data-dong>' + esc(S.thuDat) + '</button>' + nut;
+    }
     var thieu = laCo(d) ? 0 : d.gia - (TrangThai.lay()[d.tien] || 0);
     var bo = d.bo && S.boSuuTap.filter(function (b) { return b.id === d.bo; })[0];
     var moTa = d.moTa ? (d.tab === 'trang-tri' ? '<b>' + esc(S.khiDatVaoNha) + ':</b> ' : '') + esc(d.moTa) : bo ? esc(bo.ten + ' · ' + bo.phu) + (bo.noiBat === d.id ? '. ' + esc(bo.ke) : '') : '';
@@ -400,6 +404,8 @@
       (d.nhan && d.nhan !== 'Thường' ? '<p class="sp-nhan-lon">' + esc(d.nhan) + '</p>' : '') +
       (moTa ? '<p class="sp-mo">' + moTa + (nguon ? ' <a href="' + esc(nguon.url) + '" target="_blank" rel="noopener">' + esc(S.nguonTk) + '</a>' : '') + '</p>' : '') +
       '<p class="sp-tb" aria-live="polite">' + (thieu > 0 ? esc(conThieu(S, d, thieu)) : '') + '</p><div class="hang-nut"><button type="button" class="nut-phu" data-dong>' + esc(S.dong) + '</button>' + nut + '</div>', 'hop-sp', d.ten);
+    var thu = hop.querySelector('.sp-thu');
+    if (thu) thu.addEventListener('click', function () { NhaPhong.thu(d.id); });
     var mua = hop.querySelector('.sp-mua');
     if (mua) mua.addEventListener('click', function () {
       var tb = hop.querySelector('.sp-tb');
@@ -500,15 +506,8 @@
         return '<a class="tiem-tab-nut" href="#nha' + (b.id === 'phong' ? '' : '/' + b.id) + '"' + (b.id === tab ? ' aria-current="page"' : '') + '>' + esc(b.ten) + '</a>';
       }).join('') + '</nav>';
     if (tab === 'phong') {
-      var P = N.phong;
-      var trangTri = S.do.filter(function (d) { return d.tab === 'trang-tri' && laCo(d); });
-      el.innerHTML = dau + '<div class="nha-anh"><img src="anh/nha/phong-1.webp" width="1920" height="1080" alt="Căn phòng nhà tranh vách đất, còn trống">' +
-        '<span class="nha-tien">' + KhamPha.oTien(t) + '</span><span class="nha-khoa">' + bt('khoa') + esc(P.khoa) + '</span></div>' +
-        '<p class="nha-mo">' + esc(P.moTa) + '</p><h2 class="nha-h2">' + esc(P.doDaMua) + '</h2>' +
-        (trangTri.length ? '<ul class="nha-do">' + trangTri.map(function (d) {
-          return '<li><span class="td-o"><img src="' + esc(d.anh) + '" alt=""></span>' + esc(d.ten) + '</li>';
-        }).join('') + '</ul>' : '<p class="nha-trong">' + esc(P.chuaCo) + '</p>') +
-        '<a class="nut-xanh" href="#shop">' + esc(P.cuaHang) + '</a></div>';
+      // Bày đồ trong phòng (js/nha-phong.js)
+      NhaPhong.ve(el, { N: N, S: S, dau: dau, conThieu: function (d) { return conThieu(S, d, d.gia - (TrangThai.lay()[d.tien] || 0)); } });
       return;
     }
     // Tủ đồ: chỉ hiện món đã có, gom theo bộ. Mặc đủ 4 món của một bộ thì nhân vật hiện ảnh mặc trọn bộ của bộ đó.

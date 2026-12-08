@@ -234,9 +234,9 @@
     return taiVe;
   }
   setTimeout(layTaiVe, 0);
-  function taiThuong(ten, chu) {
+  function taiThuong(ten, chu, loai) {
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([chu], { type: 'text/calendar;charset=utf-8' }));
+    a.href = URL.createObjectURL(chu instanceof Blob ? chu : new Blob([chu], { type: loai || 'text/calendar;charset=utf-8' }));
     a.download = ten;
     document.body.appendChild(a);
     a.click();
@@ -244,13 +244,14 @@
     return Promise.resolve('saved');
   }
   // Trả về Promise: 'saved' khi đã lưu, 'declined' khi người xem không đồng ý, 'loi' khi không lưu được
-  function luuIcs(ten, ds) {
-    var chu = taoIcs(ds);
+  // Lưu một file bất kỳ (chuỗi hoặc Blob); loai là kiểu file khi tải bằng thẻ <a download>
+  function luuFile(ten, du, loai) {
     return layTaiVe().then(function (d) {
-      if (!d) return taiThuong(ten, chu);
-      return d.save({ filename: ten, data: chu }).then(function () { return 'saved'; }, function (e) { return e && e.code === 'declined' ? 'declined' : 'loi'; });
+      if (!d) return taiThuong(ten, du, loai);
+      return d.save({ filename: ten, data: du }).then(function () { return 'saved'; }, function (e) { return e && e.code === 'declined' ? 'declined' : 'loi'; });
     });
   }
+  function luuIcs(ten, ds) { return luuFile(ten, taoIcs(ds)); }
   function taiIcs() {
     var bay = new Date();
     var ds = sapXep(doc()).filter(function (m) { return !m.xong && luc(m) >= bay; });
@@ -272,6 +273,7 @@
   window.KeHoach = {
     them: them,
     luuIcs: luuIcs,
+    luuFile: luuFile,
     datNoiDung: function (d) { K = d; },
     ve: ve,
     theTrangChu: theTrangChu,
