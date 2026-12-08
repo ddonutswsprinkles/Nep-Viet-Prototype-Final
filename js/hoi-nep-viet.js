@@ -178,6 +178,14 @@
   $('hnv-dong').addEventListener('click', dongChat);
   $('hnv-hop').addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); dongChat(); } });
   $('hnv-form').addEventListener('submit', function (e) { e.preventDefault(); hoi($('hnv-o').value); });
+  // Đang cuộn trang thì ẩn nút chat cho khỏi che nội dung, dừng cuộn một nhịp thì hiện lại (chat đang mở thì giữ nguyên)
+  var henCuon = 0;
+  document.addEventListener('scroll', function (e) {
+    if (mo || (e.target && e.target.nodeType === 1 && goc.contains(e.target))) return;
+    goc.classList.add('dang-cuon');
+    clearTimeout(henCuon);
+    henCuon = setTimeout(function () { goc.classList.remove('dang-cuon'); }, 700);
+  }, { capture: true, passive: true });
   // Vào game thì đóng chat (nút cũng ẩn bằng CSS)
   window.addEventListener('hashchange', function () { if (mo && /^#choi/.test(location.hash)) dongChat(); });
 })();

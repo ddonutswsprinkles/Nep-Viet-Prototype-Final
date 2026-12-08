@@ -30,7 +30,20 @@
       "tieuDe": "Khai ấn đền Trần",
       "chu": "Lễ khai ấn đền Trần ở Nam Định diễn ra đêm 14, rạng sáng rằm tháng Giêng. Sự kiện trong Nếp Việt đang được chuẩn bị, hẹn bạn dịp rằm tháng Giêng.",
       "nutQua": "Xem quà Cờ hội ở Cửa hàng",
-      "dong": "Để sau"
+      "nutNhac": "Nhắc tôi",
+      "dong": "Để sau",
+      "nhac": {
+        "_ghiChu": "Nút Nhắc tôi tải file lịch .ics: sự kiện lúc gio ngày ngayAm tháng thangAm âm lịch (năm âm sắp tới), báo trước nhacTruoc phút (1440 = 1 ngày, 120 = 2 giờ).",
+        "ten": "Khai ấn đền Trần · Nếp Việt",
+        "ngayAm": 14,
+        "thangAm": 1,
+        "gio": "20:00",
+        "nhacTruoc": [1440, 120],
+        "moTa": "Đêm 14, rạng sáng rằm tháng Giêng: lễ khai ấn đền Trần (Nam Định). Mở Nếp Việt để xem sự kiện.",
+        "tenFile": "Nhac-Khai-an-den-Tran.ics",
+        "daLuu": "Đã lưu file nhắc. Mở file để thêm vào lịch điện thoại.",
+        "khongLuu": "Chưa lưu được file nhắc. Bạn thử mở web trên trình duyệt máy tính nhé."
+      }
     }
   },
   "postit": {

@@ -40,7 +40,17 @@ with sync_playwright() as p:
     print('Lịch âm:', [t.strip() for t in pg.locator('.ti-them').all_text_contents()][:2])
     sk.click(); pg.wait_for_timeout(400); pg.screenshot(path=f'{thu_muc}/2-sap-mo.png')
     assert pg.locator('.hop-su-kien').is_visible(), 'chưa hiện thẻ Sắp mở'
-    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    with pg.expect_download() as tai:
+        pg.click('.hop-su-kien .sk-nhac')
+    f = tai.value; noi = open(f.path(), encoding='utf-8').read()
+    print('Nhắc tôi:', f.suggested_filename, [l for l in noi.splitlines() if l.startswith(('DTSTART', 'TRIGGER', 'SUMMARY'))])
+    pg.wait_for_timeout(300)
+    assert not pg.locator('.hop-su-kien').count(), 'lưu xong phải đóng thẻ'
+    # Cuộn trang: nút chat ẩn, dừng thì hiện lại
+    pg.evaluate("document.querySelector('#v-trang-chu').closest('.man, .khu') && (document.querySelector('.man') || document.scrollingElement).scrollBy(0, 300)")
+    pg.mouse.move(200, 400); pg.mouse.wheel(0, 400); pg.wait_for_timeout(150)
+    an = pg.evaluate("document.getElementById('hnv').classList.contains('dang-cuon')"); pg.wait_for_timeout(900)
+    print('Cuộn: nút chat ẩn khi cuộn', an, '| hiện lại sau khi dừng', not pg.evaluate("document.getElementById('hnv').classList.contains('dang-cuon')"))
     # Chat, câu soạn sẵn (như GitHub Pages)
     pg.click('#hnv-nut'); pg.wait_for_timeout(500)
     pg.locator('.hnv-goi-y button').nth(1).click(); pg.wait_for_timeout(600)

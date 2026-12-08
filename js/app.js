@@ -254,13 +254,29 @@
       '<section class="tien-ich" id="muc-tien-ich"><h2>' + esc(TI.tieuDe) + '</h2><div class="luoi">' + tienIch + '</div></section></div>' +
       '<p class="chan">' + esc(TC.chanTrang) + '</p>';
 
+    // Nút Nhắc tôi: file lịch .ics cho ngày âm của sự kiện trong năm âm sắp tới (đã qua thì sang năm sau)
+    function nhacSuKien(n, nut) {
+      var h = homNay(), a = AmLich.duongSangAm(h.ngay, h.thang, h.nam);
+      var d = AmLich.amSangDuong(n.ngayAm, n.thangAm, a.nam, false);
+      if (!d || soNgay(h, d) < 0) d = AmLich.amSangDuong(n.ngayAm, n.thangAm, a.nam + 1, false);
+      var hai = function (x) { return (x < 10 ? '0' : '') + x; };
+      nut.disabled = true;
+      KeHoach.luuIcs(n.tenFile, [{ id: 'khai-an-den-tran-' + d.nam, ten: n.ten, ngay: d.nam + '-' + hai(d.thang) + '-' + hai(d.ngay), gio: n.gio, nhac: n.nhacTruoc, moTa: n.moTa }])
+        .then(function (kq) {
+          nut.disabled = false;
+          if (kq === 'saved') { dongHop(); toast(n.daLuu); } else if (kq === 'loi') { dongHop(); toast(n.khongLuu); }
+        });
+    }
     // Banner sự kiện: sự kiện chưa làm, chạm vào hiện thẻ Sắp mở
     $('v-trang-chu').querySelectorAll('[data-su-kien]').forEach(function (n) {
       n.addEventListener('click', function () {
         var m = TC.suKien.sapMo;
         moHop('<div class="sk-hop"><img src="' + esc(TC.suKien.anh) + '" alt=""><p class="nhan-nho">' + esc(m.nhan) + '</p><h2>' + esc(m.tieuDe) + '</h2>' +
           '<p>' + esc(m.chu) + '</p><div class="hang-nut"><a class="nut-do-lon" href="#shop/qua-that" data-dong>' + esc(m.nutQua) + bt('mui-ten') + '</a>' +
+          (m.nhac && window.KeHoach ? '<button type="button" class="nut-phu sk-nhac">' + bt('lich') + esc(m.nutNhac) + '</button>' : '') +
           '<button type="button" class="nut-phu" data-dong>' + esc(m.dong) + '</button></div></div>', 'hop-su-kien', m.nhan);
+        var nhac = document.querySelector('.hop-su-kien .sk-nhac');
+        if (nhac) nhac.addEventListener('click', function () { nhacSuKien(m.nhac, nhac); });
       });
     });
     $('mo-tim').addEventListener('click', function () {

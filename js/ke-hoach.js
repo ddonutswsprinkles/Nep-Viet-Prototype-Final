@@ -208,27 +208,56 @@
 
   // ---------- File lịch .ics cho điện thoại ----------
   function icsChu(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
-  function taiIcs() {
-    var bay = new Date();
-    var ds = sapXep(doc()).filter(function (m) { return !m.xong && luc(m) >= bay; });
-    if (!ds.length) { NV.toast(K.taiVe.trong); return; }
-    var dau = bay.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  // ds: [{id, ten, ngay 'YYYY-MM-DD', gio 'HH:MM', nhac (phút báo trước, một số hoặc danh sách), moTa}]
+  function taoIcs(ds) {
+    var dau = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     var dong = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nep Viet//Lap ke hoach//VI', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Nếp Việt'];
     ds.forEach(function (m) {
       dong.push('BEGIN:VEVENT', 'UID:' + m.id + '@nepviet', 'DTSTAMP:' + dau,
         'DTSTART:' + m.ngay.replace(/-/g, '') + 'T' + m.gio.replace(':', '') + '00', 'DURATION:PT1H', 'SUMMARY:' + icsChu(m.ten));
-      if (m.chi) dong.push('DESCRIPTION:' + icsChu('Dự chi ' + tien(m.chi)));
-      if (m.nhac) dong.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsChu(m.ten), 'TRIGGER:-PT' + m.nhac + 'M', 'END:VALARM');
+      if (m.moTa) dong.push('DESCRIPTION:' + icsChu(m.moTa));
+      [].concat(m.nhac || []).forEach(function (phut) {
+        if (phut) dong.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsChu(m.ten), 'TRIGGER:-PT' + phut + 'M', 'END:VALARM');
+      });
       dong.push('END:VEVENT');
     });
     dong.push('END:VCALENDAR');
-    var blob = new Blob([dong.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    return dong.join('\r\n') + '\r\n';
+  }
+  // Lưu file .ics. Trên trang artifacts của Claude, trang không tự tải file được nên dùng quyền "downloads"
+  // (người xem bấm đồng ý); nơi khác (GitHub Pages, máy) thì tải bằng thẻ <a download>.
+  var taiVe = null;
+  function layTaiVe() {
+    if (!taiVe) taiVe = window.claude && typeof window.claude.use === 'function'
+      ? Promise.race([window.claude.use('downloads').catch(function () { return null; }), new Promise(function (r) { setTimeout(function () { r(null); }, 8000); })])
+      : Promise.resolve(null);
+    return taiVe;
+  }
+  setTimeout(layTaiVe, 0);
+  function taiThuong(ten, chu) {
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'Ke-hoach-Nep-Viet.ics';
+    a.href = URL.createObjectURL(new Blob([chu], { type: 'text/calendar;charset=utf-8' }));
+    a.download = ten;
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    return Promise.resolve('saved');
+  }
+  // Trả về Promise: 'saved' khi đã lưu, 'declined' khi người xem không đồng ý, 'loi' khi không lưu được
+  function luuIcs(ten, ds) {
+    var chu = taoIcs(ds);
+    return layTaiVe().then(function (d) {
+      if (!d) return taiThuong(ten, chu);
+      return d.save({ filename: ten, data: chu }).then(function () { return 'saved'; }, function (e) { return e && e.code === 'declined' ? 'declined' : 'loi'; });
+    });
+  }
+  function taiIcs() {
+    var bay = new Date();
+    var ds = sapXep(doc()).filter(function (m) { return !m.xong && luc(m) >= bay; });
+    if (!ds.length) { NV.toast(K.taiVe.trong); return; }
+    luuIcs('Ke-hoach-Nep-Viet.ics', ds.map(function (m) {
+      return { id: m.id, ten: m.ten, ngay: m.ngay, gio: m.gio, nhac: m.nhac, moTa: m.chi ? 'Dự chi ' + tien(m.chi) : '' };
+    })).then(function (kq) { if (kq === 'loi') NV.toast(K.taiVe.loi); });
   }
 
   // Thêm một việc từ nơi khác (trang Lịch âm). Trả về false nếu đã có việc cùng tên cùng ngày.
@@ -242,6 +271,7 @@
 
   window.KeHoach = {
     them: them,
+    luuIcs: luuIcs,
     datNoiDung: function (d) { K = d; },
     ve: ve,
     theTrangChu: theTrangChu,

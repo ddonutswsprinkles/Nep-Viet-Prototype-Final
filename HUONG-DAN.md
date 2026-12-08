@@ -201,7 +201,7 @@ Chữ và danh sách nằm ở `noi-dung/khu.json`, mục `thuVien` và `shop`. 
 
 ## Banner sự kiện và chat Hỏi Nếp Việt
 
-- **Banner sự kiện** trên trang chủ (thay thẻ Chương 1): chữ ở `noi-dung/trang-chu.json`, mục `suKien` (`nhan`, `ten`, `nut`, `anh`); thẻ hiện khi chạm ở `suKien.sapMo`. Đổi sự kiện khác thì sửa chữ và ảnh ở đây.
+- **Banner sự kiện** trên trang chủ (thay thẻ Chương 1): chữ ở `noi-dung/trang-chu.json`, mục `suKien` (`nhan`, `ten`, `nut`, `anh`); thẻ hiện khi chạm ở `suKien.sapMo`. Đổi sự kiện khác thì sửa chữ và ảnh ở đây. Nút Nhắc tôi: `suKien.sapMo.nhac` (ngày, tháng âm, giờ, `nhacTruoc` là số phút báo trước). File .ics dùng chung hàm `KeHoach.luuIcs` của Lập kế hoạch.
 - **Chat Hỏi Nếp Việt**: chữ ở `noi-dung/chat.json`.
   - `loiDan`: lời dặn gửi cho AI ở đầu mỗi lần hỏi (giọng, độ dài, điều không được nói). `{homNay}` tự thay bằng ngày dương và âm.
   - `cauSoanSan`: câu trả lời soạn sẵn, dùng trên GitHub Pages và khi AI không chạy. Mỗi câu có `hoi` (hiện ở nút gợi ý), `tuKhoa` (viết thường, không dấu, khớp trọn từ), `tra`. `goiY` là số thứ tự 3 câu hiện thành nút gợi ý.

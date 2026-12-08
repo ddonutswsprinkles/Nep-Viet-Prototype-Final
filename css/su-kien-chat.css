@@ -27,10 +27,13 @@
 .sk-hop .nhan-nho { margin: 0; color: #aa2605; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .sk-hop p:not(.nhan-nho) { margin: 0; }
 .sk-hop .nut-do-lon { text-decoration: none; }
+.sk-hop .sk-nhac { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.sk-hop .sk-nhac .bt { width: 18px; height: 18px; }
 
 /* ---------- Chat Hỏi Nếp Việt ---------- */
 .hnv-nut { position: absolute; z-index: 15; right: 14px; bottom: calc(112px + env(safe-area-inset-bottom)); width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%;
-  display: grid; place-items: center; background: #aa2605; color: #fbeedd; cursor: pointer; box-shadow: 0 10px 22px -8px rgba(60, 14, 2, .65); transition: transform .2s ease; }
+  display: grid; place-items: center; background: #aa2605; color: #fbeedd; cursor: pointer; box-shadow: 0 10px 22px -8px rgba(60, 14, 2, .65); transition: transform .2s ease, opacity .2s ease; }
+.hnv.dang-cuon .hnv-nut { opacity: 0; transform: translateY(14px) scale(.85); pointer-events: none; }
 .hnv-nut svg { width: 28px; height: 28px; }
 .hnv-nut:hover { transform: scale(1.06); }
 .hnv-nut:focus-visible { outline: 3px solid #e2b25a; outline-offset: 3px; }
