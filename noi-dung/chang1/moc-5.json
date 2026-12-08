@@ -392,6 +392,7 @@
     },
     {
       "loai": "ket-ai",
+      "camNang": 8,
       "dau": "giu",
       "chamSao": true,
       "xuMoiSao": 20,

@@ -221,7 +221,8 @@
     var tienIch = TI.danhSach.map(function (t) {
       if (t.toi) {
         var phu = t.id === 'lich-am' ? '<small>' + esc(chuAm(a)) + '</small>' +
-          (conTao != null ? '<small class="ti-them">' + esc(conTao === 0 ? TI.lichAmHomNay : TI.lichAm.replace('{n}', conTao)) + '</small>' : '') : '';
+          (conTao != null ? '<small class="ti-them">' + esc(conTao === 0 ? TI.lichAmHomNay : TI.lichAm.replace('{n}', conTao)) + '</small>' : '') :
+          t.phu ? '<small>' + esc(t.phu) + '</small>' : '';   // Văn khấn, Mâm lễ: mở trang cẩm nang
         return '<a class="ti ti-song" href="#' + esc(t.toi) + '">' + bt(t.bieuTuong) + esc(t.ten) + phu + '</a>';
       }
       if (t.mo) {

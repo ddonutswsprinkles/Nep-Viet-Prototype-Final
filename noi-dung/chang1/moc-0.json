@@ -489,6 +489,7 @@
     },
     {
       "loai": "ket-ai",
+      "camNang": 1,
       "xuCoDinh": 50,
       "chuong": "Dấu nếp đầu xuân",
       "anh": "anh/ui/ai-0.webp",

@@ -37,6 +37,7 @@ with sync_playwright() as p:
     pg = mo_trang(tr, False)
     sk = pg.locator('[data-su-kien]:visible').first
     sk.scroll_into_view_if_needed(); pg.wait_for_timeout(300); pg.screenshot(path=f'{thu_muc}/1-banner.png')
+    print('Ô tiện ích:', [(a.inner_text().replace(chr(10), ' / '), a.get_attribute('href')) for a in pg.locator('a.ti').all() if 'cam-nang' in (a.get_attribute('href') or '')])
     print('Lịch âm:', [t.strip() for t in pg.locator('.ti-them').all_text_contents()][:2])
     sk.click(); pg.wait_for_timeout(400); pg.screenshot(path=f'{thu_muc}/2-sap-mo.png')
     assert pg.locator('.hop-su-kien').is_visible(), 'chưa hiện thẻ Sắp mở'
@@ -55,6 +56,7 @@ with sync_playwright() as p:
     pg.click('#hnv-nut'); pg.wait_for_timeout(500)
     pg.locator('.hnv-goi-y button').nth(1).click(); pg.wait_for_timeout(600)
     pg.fill('#hnv-o', 'thap huong may nen'); pg.press('#hnv-o', 'Enter'); pg.wait_for_timeout(600)
+    pg.fill('#hnv-o', 'Mũ Táo xếp thế nào?'); pg.press('#hnv-o', 'Enter'); pg.wait_for_timeout(600)
     pg.fill('#hnv-o', 'Hôm nay ăn gì?'); pg.press('#hnv-o', 'Enter'); pg.wait_for_timeout(600)
     pg.screenshot(path=f'{thu_muc}/3-chat-soan-san.png')
     print('Chat soạn sẵn:', *[t[:70] for t in pg.locator('.hnv-mot').all_text_contents()], sep='\n  ')

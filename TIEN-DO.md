@@ -29,13 +29,13 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 | Chương 2–7 | Chỉ có đảo khóa trên bản đồ vòng năm | Kịch bản, tranh, trò chơi: chưa bắt đầu |
 | Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ (3 vật của ông có nút Xem kỹ, thước lật được), Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | |
 | Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới; banner sự kiện Khai ấn đền Trần thay thẻ Chương 1 (chạm hiện thẻ Sắp mở, nút sang quà Cờ hội); ô Lịch âm "D-N tới ông Táo" (08/12); thẻ Sắp mở có nút Nhắc tôi (file .ics đêm 14 tháng Giêng, báo trước 1 ngày và 2 giờ); nút chat ẩn khi đang cuộn trang | Làm sự kiện đền Trần thật (chưa có đặc tả) |
-| Tiện ích | Chạy 3/8: Lịch âm, Gieo quẻ, Lập kế hoạch | 5 ô "Sắp có" (M5): Văn khấn, Kiêng kỵ, Mâm lễ, Truyền thuyết, Hồ sơ huyền học |
+| Tiện ích | Chạy 5/8: Lịch âm, Gieo quẻ, Lập kế hoạch; Văn khấn và Mâm lễ mở trang 7, trang 5 của Cẩm nang Chặng 1 (08/12) | 3 ô "Sắp có" (M5): Kiêng kỵ, Truyền thuyết, Hồ sơ huyền học |
 | Thư viện | Xong theo mockup 13, 14 (08/12): thư phòng, 3 chương, 6 cuộn thư, trang đọc; cuốn Cẩm nang Chặng 1 "Giữ lửa tiễn Táo" 10 trang ở đầu Chương 1 (mục lục, lật trang, ô đánh dấu đi chợ, thêm việc vào Lập kế hoạch, sao chép văn khấn, hỏi đáp); nhãn "Mới" khi qua ải liên quan, nút chơi ải liên quan | Chữ 5 bài (nhóm gửi). Ảnh gốc TV-01, TV-02_01..06 đã lắp (08/12) |
 | Cửa hàng | Xong (08/12): 30 món nhóm gửi (`tranh-goc/cua-hang/`): 10 món trang trí bày trên kệ gỗ, 5 bộ trang phục có ảnh mặc trọn bộ, mục Giao diện (khăn vàng, khung đại diện); banner quạt đền Trần; mua bằng xu, "Còn thiếu N xu"; trang quà thật | Đặt trước quà thật (M7). Ảnh gốc khăn vàng, khung, QT-01 đã lắp (08/12) |
 | Ảnh xem trước link | `thumb.jpg` 1200×630 (bản đồ, logo, câu mời) cho trang artifacts và Zalo, Messenger | |
 | Nhà | Xong theo mockup 21 (08/12): tab Phòng (đồ đã mua) và Diện mạo (Tủ đồ: món đã có gom theo bộ, mặc đủ 4 món thì hiện ảnh mặc trọn bộ, nút Mặc cả bộ); khung đại diện bọc avatar ở bìa Sổ Nếp | Lớp khăn vàng đã lắp (nền Tủ đồ là NV-01_0, xem mục 5); bày đồ trong phòng |
 | Lập kế hoạch | Xong theo mockup 05 (08/12), giữ dự chi, gợi ý theo dịp và tải .ics (có nhắc trước; trên trang artifacts dùng quyền tải file `downloads`, người xem bấm đồng ý). Thẻ trên trang chủ đếm "Còn N ngày tới…" và có nút thêm nhanh việc gợi ý | |
-| Hỏi Nếp Việt (chat AI) | Chạy (08/12): nút tròn ở mọi trang trừ lúc chơi game, hộp chat nhỏ có 3 câu gợi ý. Trên trang artifacts Claude trả lời (người xem bấm đồng ý lần đầu); trên GitHub Pages trả lời bằng 8 câu soạn sẵn kèm link bản có AI | |
+| Hỏi Nếp Việt (chat AI) | Chạy (08/12): nút tròn ở mọi trang trừ lúc chơi game, hộp chat nhỏ có 3 câu gợi ý. Trên trang artifacts Claude trả lời (người xem bấm đồng ý lần đầu); trên GitHub Pages trả lời bằng 15 câu soạn sẵn (8 câu Claude viết, 7 câu Hỏi nhanh đáp gọn của cẩm nang) kèm link bản có AI | |
 | Âm thanh | Âm tạm tạo bằng Web Audio | Bản thu thật nếu nhóm có |
 
 ### Game Chương 1 "Dấu nếp đầu xuân" đã chơi được
@@ -66,7 +66,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 ## 6. Duyệt chữ
 
 - **08/12: chủ dự án đã duyệt hết** chữ đang chờ (danh sách A–I gồm trang chủ, chat, Góc vỡ lẽ, câu game Ải 0–6, giá đi chợ, quà chương, câu vui, 12 quẻ, gợi ý Lập kế hoạch, ngày lễ, chữ lấy từ mockup). Mọi file trong `noi-dung/` đã đổi `trangThai` thành `da-duyet`; chữ "chờ duyệt" ở chân trang và màn mở đầu game đã bỏ.
-- Chờ duyệt mới (sau 08/12): `DUYET.md` mục J (phần Claude thêm vào cẩm nang), K (ô vỡ lẽ 4, 6).
+- J (phần Claude thêm vào cẩm nang), K (ô vỡ lẽ 4, 6): đã duyệt 08/12. Chờ duyệt: `DUYET.md` mục L.
 - Còn đánh dấu mẫu: phần Nên/Kiêng của post-it trên trang chủ (`trang-chu.json` → `postit.lichXua`, `laMau: true`) là nội dung mẫu cố định, chưa tính theo ngày; chủ dự án chọn giữ chữ mẫu, bỏ nhãn "chờ duyệt" (08/12).
 - Chữ Claude viết từ nay: ghi "chờ duyệt" trong ghi chú của file nội dung và thêm dòng có mã vào `DUYET.md`.
 
@@ -92,7 +92,7 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 - Góc vỡ lẽ (chốt 08/12): qua ải nào thì ô của ải đó tự mở (tính cả ải đã qua từ trước, theo `moc.xong`); màn qua ải ghi "Mở N ô Góc vỡ lẽ" kèm nút xem trong Sổ; ô hiện "Tưởng là…", chạm thì ô giãn cả hàng, hiện "Thật ra…".
 - Trang chủ (chốt 08/12): banner sự kiện "Khai ấn đền Trần" (nhãn "Sự kiện · Rằm tháng Giêng", tranh quạt đền Trần của Cửa hàng) thay thẻ Chương 1; sự kiện chưa làm nên chạm vào chỉ hiện thẻ "Sự kiện sắp mở" có nút sang quà Cờ hội (`#shop/qua-that`). Chỉ ô Lịch âm đổi sang "D-N tới ông Táo", đúng ngày hiện "D-Day ông Táo"; thẻ Lập kế hoạch và trang Lịch giữ câu "Còn N ngày".
 - Hỏi Nếp Việt (chốt 08/12): nút tròn góc dưới phải ở mọi trang, ẩn khi chơi game. AI thật chỉ trên trang artifacts (trang khai báo capability `sample` và `downloads`, runtime contract 0.2.107); GitHub Pages là web tĩnh nên dùng câu soạn sẵn (khớp từ khóa không dấu, trọn từ). AI lỗi hoặc người xem không cho phép thì cũng về câu soạn sẵn.
-- Thư viện · Cẩm nang (chốt 08/12): mỗi chặng nhóm gửi thành một cuốn cẩm nang ở đầu nhóm chương (`noi-dung/cam-nang/chang-N.json`, bài `loai: cam-nang` trong `khu.json`), giữ nguyên trang và mục của file nhóm, đường dẫn `#thu-vien/cam-nang-N/<trang>`. Phần làm theo thì tương tác. Giữ tên chương của game và 2 bài cũ. Chỗ lệch: sửa ô vỡ lẽ 4, 6 cho khớp cẩm nang; game giữ thứ tự thả cá rồi hóa vàng. Chặng 2 "Nén hương thắp ấm", Chặng 3 "Bước nếp qua cửa" chờ nhóm gửi chữ.
+- Thư viện · Cẩm nang (chốt 08/12): mỗi chặng nhóm gửi thành một cuốn cẩm nang ở đầu nhóm chương (`noi-dung/cam-nang/chang-N.json`, bài `loai: cam-nang` trong `khu.json`), giữ nguyên trang và mục của file nhóm, đường dẫn `#thu-vien/cam-nang-N/<trang>`. Phần làm theo thì tương tác. Giữ tên chương của game và 2 bài cũ. Chỗ lệch: sửa ô vỡ lẽ 4, 6 cho khớp cẩm nang; game giữ thứ tự thả cá rồi hóa vàng. Chặng 2 "Nén hương thắp ấm", Chặng 3 "Bước nếp qua cửa" chờ nhóm gửi chữ. Nối cẩm nang (08/12): ô Văn khấn, Mâm lễ mở trang 7, 5; màn qua ải có dòng "Đọc thêm trong Cẩm nang · trang n" (`camNang` ở bước ket-ai, ket-chuong; Ải 0→1, 1→4, 2→5, 3→6, 4→7, 5→8, Hết chương→1); chat thêm 7 câu Hỏi nhanh đáp gọn.
 - Chương 2 (08/12): giữ khóa, chưa cho chơi. Đặc tả chưa chốt; 4 câu còn treo: nguồn kịch bản (Claude đề xuất khung hay chờ nhóm viết), lời giải câu hỏi treo ở chùa Đa, các trò chơi chính, số ải.
 - **Cốt truyện Chương 1 giữ như cũ** (đã chốt 08/12): không làm theo file "NẾP VIỆT Chặng 1. Giữ lửa tiễn táo.xlsx" của nhóm.
 - Lập kế hoạch (mockup 05): lịch hẹn bên trái, form bên phải, dự chi và tải .ics ở dưới, gợi ý theo dịp ở cuối; "Nhắc trước" thành lời nhắc trong file .ics.

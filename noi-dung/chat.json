@@ -1,5 +1,5 @@
 {
-  "_ghiChu": "Chat Hỏi Nếp Việt (chốt 08/12): nút tròn ở mọi trang trừ lúc chơi game. Trên trang artifacts Claude trả lời theo loiDan; trên GitHub Pages (web tĩnh, không gọi AI được) và khi AI không chạy thì trả lời bằng cauSoanSan, khớp theo tuKhoa (viết không dấu cũng được). Toàn bộ chữ do Claude viết, ĐÃ DUYỆT 08/12.",
+  "_ghiChu": "Chat Hỏi Nếp Việt (chốt 08/12): nút tròn ở mọi trang trừ lúc chơi game. Trên trang artifacts Claude trả lời theo loiDan; trên GitHub Pages (web tĩnh, không gọi AI được) và khi AI không chạy thì trả lời bằng cauSoanSan (8 câu Claude viết, 7 câu Hỏi nhanh đáp gọn của Cẩm nang Chặng 1), khớp theo tuKhoa (viết không dấu cũng được). Toàn bộ chữ do Claude viết, ĐÃ DUYỆT 08/12.",
   "trangThai": "da-duyet",
   "ten": "Hỏi Nếp Việt",
   "moTa": "Hỏi gì về phong tục, lễ Tết cũng được",
@@ -57,6 +57,41 @@
       "hoi": "Nếp Việt có những gì?",
       "tuKhoa": ["nep viet", "web nay", "xin chao", "chao ban", "chao"],
       "tra": "Nếp Việt là cẩm nang tâm linh dân gian có game kể chuyện. Bạn có thể chơi Chương 1 ở Khám phá, xem Lịch âm, Gieo quẻ cho vui, lập kế hoạch các ngày lễ, đọc Thư viện và trang trí Nhà bằng xu kiếm trong game."
+    },
+    {
+      "hoi": "Nhà không có bàn thờ, có làm được không?",
+      "tuKhoa": ["khong co ban tho", "chua co ban tho", "khong ban tho"],
+      "tra": "Được. Có thể bày lễ đơn giản ở nơi trang trọng, giữ lòng thành."
+    },
+    {
+      "hoi": "Nhà ở chung cư, không có sân hóa vàng?",
+      "tuKhoa": ["chung cu", "khong co san", "khu hoa vang"],
+      "tra": "Hỏi ban quản lý. Nhiều nơi có khu hóa vàng chung. Có thể làm lễ gọn, giảm vàng mã."
+    },
+    {
+      "hoi": "Không mua được cá sống?",
+      "tuKhoa": ["khong mua duoc ca", "ca song", "het ca", "khong co ca"],
+      "tra": "Có thể nhờ người thân hoặc đặt trước. Hỏi người lớn tuổi về cách thay thế nếu thật sự không có."
+    },
+    {
+      "hoi": "Cúng sau giờ trưa có sao không?",
+      "tuKhoa": ["sau gio trua", "buoi chieu", "cung chieu", "cung muon", "gio ngo"],
+      "tra": "Nhiều nhà vẫn làm. Quy tắc \"trước giờ Ngọ\" là phổ biến nhưng tùy nhà."
+    },
+    {
+      "hoi": "Mũ Táo xếp thế nào?",
+      "tuKhoa": ["mu tao", "xep mu", "dat mu", "bo mu"],
+      "tra": "Chưa thống nhất giữa các nguồn. Hỏi người lớn tuổi trong gia đình."
+    },
+    {
+      "hoi": "Người ăn chay thì sao?",
+      "tuKhoa": ["an chay", "cung chay", "le chay"],
+      "tra": "Có thể cúng hoa quả, hương, nước, xôi chay."
+    },
+    {
+      "hoi": "Việc tiếp theo sau 23 tháng Chạp?",
+      "tuKhoa": ["sau 23", "giao thua", "tiep theo"],
+      "tra": "Cả nhà bắt đầu chuẩn bị cho đêm giao thừa."
     }
   ],
   "goiY": [0, 1, 2]

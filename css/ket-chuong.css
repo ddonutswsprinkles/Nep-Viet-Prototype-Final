@@ -84,3 +84,8 @@
 .so-tui .so-xem-vat { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .so-xem-vat em { margin-left: auto; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; font-size: 12.5px; font-style: normal; font-weight: 600; color: var(--do-chu); }
 .so-xem-vat:focus-visible { outline: 2px solid var(--do-chu); outline-offset: 3px; border-radius: 6px; }
+
+/* Màn qua ải: liên kết sang trang Cẩm nang */
+.ka-cam-nang { margin: 10px 0 0; }
+.ka-cam-nang a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #aa2605; font-size: 15px; font-weight: 700; text-underline-offset: 3px; }
+.ka-cam-nang .bt { width: 18px; height: 18px; }

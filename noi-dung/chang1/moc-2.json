@@ -435,6 +435,7 @@
     },
     {
       "loai": "ket-ai",
+      "camNang": 5,
       "dau": "giu",
       "chamSao": true,
       "xuMoiSao": 20,

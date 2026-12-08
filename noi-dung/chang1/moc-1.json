@@ -221,6 +221,7 @@
     },
     {
       "loai": "ket-ai",
+      "camNang": 4,
       "dau": "hoi",
       "chamSao": true,
       "xuMoiSao": 20,

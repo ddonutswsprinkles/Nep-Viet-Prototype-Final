@@ -468,6 +468,7 @@ with sync_playwright() as p:
         t = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay())"))
         print(f'Ải {so}: xu', t['xu'], 'kc', t['kc'], 'sao', t['sao'], 'loi', t['loi'], 'tui', [v['id'] for v in t['tui']], 'cho', t.get('cho'), 'dau', t['dau'])
         if so == 5:
+            print('   cẩm nang ở màn qua ải:', pg.locator('.ka-cam-nang a').get_attribute('href') if pg.locator('.ka-cam-nang a').count() else 'KHÔNG CÓ')
             print('   vỡ lẽ ở màn qua ải:', pg.locator('.ka-vo-le').text_content() if pg.locator('.ka-vo-le').count() else 'KHÔNG CÓ')
         if so < 6:
             pg.click('#c-sau'); pg.wait_for_timeout(1500)

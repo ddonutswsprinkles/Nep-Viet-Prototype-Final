@@ -78,6 +78,8 @@
         "id": "van-khan",
         "ten": "Văn khấn",
         "bieuTuong": "cuon",
+        "toi": "thu-vien/cam-nang-1/7",
+        "phu": "Cẩm nang · trang 7",
         "ban": "M5",
         "moTa": "Bài khấn theo từng dịp, có giải nghĩa từng câu và cách đọc cho người mới."
       },
@@ -92,6 +94,8 @@
         "id": "mam-le",
         "ten": "Mâm lễ",
         "bieuTuong": "mam",
+        "toi": "thu-vien/cam-nang-1/5",
+        "phu": "Cẩm nang · trang 5",
         "ban": "M5",
         "moTa": "Mâm lễ theo dịp và theo vùng Bắc, Trung, Nam: cần những gì, bày ra sao."
       },

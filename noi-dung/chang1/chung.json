@@ -178,6 +178,7 @@
     "thatRa": "Thật ra",
     "moVoLe": "Mở {n} ô Góc vỡ lẽ",
     "xemVoLe": "Xem trong Sổ",
+    "camNang": { "id": "cam-nang-1", "chu": "Đọc thêm trong Cẩm nang · trang {n}" },
     "xemVat": ["giay-viec", "thuoc-go", "giay-ghi-do"],
     "nutXem": "Xem kỹ",
     "dongXem": "Đóng",

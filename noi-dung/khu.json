@@ -736,7 +736,7 @@
       }
     ],
     "camNang": {
-      "_ghiChu": "Chữ giao diện của cuốn cẩm nang (js/cam-nang.js). CHỜ DUYỆT (DUYET.md mục J).",
+      "_ghiChu": "Chữ giao diện của cuốn cẩm nang (js/cam-nang.js), đã duyệt 08/12.",
       "nhanCuon": "10 trang · Mở cẩm nang",
       "dangMo": "Đang mở cẩm nang…",
       "loi": "Chưa mở được cẩm nang. Bạn tải lại trang nhé.",
@@ -754,7 +754,7 @@
       "daDanh": "Đã chuẩn bị {n}/{tong} món"
     },
     "nhanTuongLa": "Tưởng là",
-    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, ĐÃ DUYỆT 08/12 (ô Bà Táo đứng giữa nên soát lại nguồn). Ô 4 và ô 6 sửa ngày 08/12 cho khớp Cẩm nang Chặng 1: CHỜ DUYỆT (DUYET.md mục K).",
+    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, ĐÃ DUYỆT 08/12 (ô Bà Táo đứng giữa nên soát lại nguồn). Ô 4 và ô 6 sửa ngày 08/12 cho khớp Cẩm nang Chặng 1, đã duyệt.",
     "the": [
       {
         "tuongLa": "Lọ hoa đặt bên tay trái mình",

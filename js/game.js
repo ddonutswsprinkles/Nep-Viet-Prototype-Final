@@ -1164,6 +1164,7 @@
           (vat ? '<h3>' + esc(b.nhanTui) + '</h3><ul class="kch-vat">' + vat + '</ul>' : '') + '</div>' +
         '<div class="ka-phai"><h3>' + esc(b.thuong) + '</h3>' +
           (thuong ? '<p class="ka-thuong">' + thuong + '</p>' : '<p class="ka-thuong nho">' + esc(b.daNhanThuong) + '</p>') +
+          linkCamNang(b) +
           (b.voLe ? '<p class="ka-vo-le">' + esc(b.voLe.replace('{n}', voLe.filter(function (o) { return t.moc.xong.indexOf(o.moc) >= 0; }).length).replace('{tong}', voLe.length)) +
             '<button type="button" id="c-xem-vo-le">' + esc(C.soNep.xemVoLe) + '</button></p>' : '') +
           '<div class="hang-nut"><a class="nut-do-lon" id="c-sau" href="#kham-pha">' + esc(b.nutVe) + bt('mui-ten') + '</a>' +
@@ -1273,6 +1274,7 @@
           (D ? '<div class="ka-dau">' + conDau(D.ten, D.mau, true) + '</div>' : '<div class="ka-dau ka-bia">' + hinhVat('so-nep') + '</div>') +
           (b.chamSao ? '<p class="ka-sao">' + esc(b.baKhen[3 - kq.sao] || '') + '</p>' + KhamPha.hangSao(kq.sao) : '') +
           (thuong ? '<p class="ka-thuong">' + thuong + '</p>' : '<p class="ka-thuong nho">' + esc(b.daNhanThuong) + '</p>') +
+          linkCamNang(b) +
           (soVoLe ? '<p class="ka-vo-le">' + esc(C.soNep.moVoLe.replace('{n}', soVoLe)) + '<button type="button" id="c-xem-vo-le">' + esc(C.soNep.xemVoLe) + '</button></p>' : '') +
           '<div class="hang-nut"><button type="button" class="nut-do-lon" id="c-sau">' + esc((coSau ? b.nutSau : b.nutVe).replace('{n}', sau)) + bt('mui-ten') + '</button>' +
           (coSau ? '<a class="nut-phu" href="#kham-pha/c1">' + esc(b.nutVe) + '</a>' : '') + '</div>' +
@@ -1405,6 +1407,11 @@
       },
       xong: function () { tiep(); }
     };
+  }
+  // Màn qua ải: liên kết sang trang cẩm nang liên quan (bước có "camNang": số trang)
+  function linkCamNang(b) {
+    var K = C.soNep.camNang;
+    return b.camNang && K ? '<p class="ka-cam-nang"><a href="#thu-vien/' + esc(K.id) + '/' + b.camNang + '">' + bt('sach') + esc(K.chu.replace('{n}', b.camNang)) + '</a></p>' : '';
   }
   // Thẻ báo trước ải sau, đặt dưới màn qua ải
   function theSapToi(s) {
