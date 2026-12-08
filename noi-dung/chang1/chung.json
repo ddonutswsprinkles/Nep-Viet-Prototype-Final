@@ -41,6 +41,12 @@
       "chu": "Bố",
       "mau": "#0a433a",
       "anhNoi": "anh/nv/bo-cuoi.webp",
+      "hinh": {
+        "dung": "anh/nv/bo-cuoi.webp",
+        "huong": 1,
+        "cao": 23,
+        "ty": 0.6667
+      },
       "cam": {
         "bua": "anh/nv/bo-bua.webp",
         "nhac": "anh/nv/bo-nhac.webp"

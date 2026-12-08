@@ -279,6 +279,50 @@ def choi_cam_huong(pg):
     pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
 
 
+def choi_chon_cho(pg, ten):
+    # Lần đầu chọn một chỗ sai (điểm đầu trong dữ liệu), rồi chọn chỗ đúng (điểm cuối)
+    pg.wait_for_timeout(600); chup(pg, f'{ten}')
+    diem = pg.locator('.tt-diem')
+    diem.nth(0).click(); pg.wait_for_timeout(450); chup(pg, f'{ten}-xem-sai')
+    pg.click('.tt-chon-day'); pg.wait_for_timeout(450); chup(pg, f'{ten}-sai')
+    print('   nhắc:', pg.locator('.tg-noi p').text_content())
+    diem.nth(diem.count() - 1).click(); pg.wait_for_timeout(450); chup(pg, f'{ten}-xem-dung')
+    pg.click('.tt-chon-day'); pg.wait_for_timeout(1000); chup(pg, f'{ten}-xong')
+    assert pg.locator('.tg-xong').is_visible(), f'{ten}: chưa xong'
+    pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
+
+
+def choi_tha_ca(pg):
+    pg.wait_for_timeout(700); chup(pg, 'tha-ca')
+    ban = pg.locator('.tt .tg-ban').bounding_box()
+    # Buông túi xuống ao (sai), rồi làm lại cho đúng
+    keo(pg, tam(pg.locator('.tt-tui')), (ban['x'] + ban['width'] * 0.3, ban['y'] + ban['height'] * 0.85), 14)
+    pg.wait_for_timeout(500); chup(pg, 'tha-ca-roi'); pg.wait_for_timeout(1000)
+    keo(pg, tam(pg.locator('.tt-tui')), tam(pg.locator('.tt-dich')), 16); pg.wait_for_timeout(600); chup(pg, 'tha-ca-mat-nuoc')
+    c = tam(pg.locator('.tt-tui')); pg.mouse.move(*c); pg.mouse.down()
+    for k in range(1, 36):
+        pg.mouse.move(c[0], c[1] + k * 4); pg.wait_for_timeout(35)
+        if k == 20: chup(pg, 'tha-ca-nghieng')
+    pg.mouse.up(); pg.wait_for_timeout(1600); chup(pg, 'tha-ca-boi')
+    keo(pg, tam(pg.locator('.tt-tui')), tam(pg.locator('.tt-dich-rac')), 16); pg.wait_for_timeout(1200); chup(pg, 'tha-ca-xong')
+    assert pg.locator('.tg-xong').is_visible(), 'thả cá chưa xong'
+    pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
+
+
+def choi_hoa_vang(pg):
+    pg.wait_for_timeout(600); chup(pg, 'hoa-vang')
+    mon = pg.locator('.tt-mon')
+    mon.nth(0).click(); pg.wait_for_timeout(800); chup(pg, 'hoa-vang-lua-to')
+    mon.nth(1).click(); pg.wait_for_timeout(300); chup(pg, 'hoa-vang-nhac')
+    print('   nhắc:', pg.locator('.tg-noi p').text_content())
+    for k in range(1, 4):
+        pg.wait_for_timeout(2300); mon.nth(k).click()
+    pg.wait_for_timeout(4200); chup(pg, 'hoa-vang-doi')
+    pg.click('.tt-xo'); pg.wait_for_timeout(2200); chup(pg, 'hoa-vang-xong')
+    assert pg.locator('.tg-xong').is_visible(), 'hóa vàng chưa xong'
+    pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
+
+
 def choi_ai(pg, ten_ai, gioi_han=140):
     canh_da = set()
     for _ in range(gioi_han):
@@ -342,6 +386,12 @@ def choi_ai(pg, ten_ai, gioi_han=140):
             choi_nau(pg)
         elif l == 'bay-mam':
             choi_bay_mam(pg)
+        elif l == 'chon-cho':
+            choi_chon_cho(pg, 'chon-ao' if 'ao' in pg.evaluate("document.querySelector('.tt .tg-nen').src") else 'chon-hoa')
+        elif l == 'tha-ca':
+            choi_tha_ca(pg)
+        elif l == 'hoa-vang':
+            choi_hoa_vang(pg)
         elif l == 'chon':
             pg.locator('.nut-chon').first.click()
             pg.wait_for_timeout(200); pg.click('#c-tiep'); pg.click('#c-tiep'); pg.wait_for_timeout(150); pg.click('#c-tiep'); pg.click('#c-tiep')
@@ -359,7 +409,7 @@ def choi_ai(pg, ten_ai, gioi_han=140):
                     try: nut_di.click(timeout=1500)
                     except Exception: pass
                     pg.wait_for_timeout(2600)
-                    if ten_ai in ('ai2', 'ai4'): chup(pg, f'{ten_ai}-di-{i}')
+                    if ten_ai in ('ai2', 'ai4', 'ai5'): chup(pg, f'{ten_ai}-di-{i}')
             elif pg.locator('#c-dau-sang').count():
                 pg.locator('#c-dau-sang').click(force=True); pg.wait_for_timeout(300); pg.click('#c-tiep'); pg.click('#c-tiep')
             elif pg.locator('#c-tiep').count():
@@ -392,16 +442,16 @@ with sync_playwright() as p:
         pg.goto(URL + '?x=2#kham-pha/c1'); pg.wait_for_timeout(1200)
     chup(pg, 'duong-ai')
     pg.locator('.nhan-ai').click(); pg.wait_for_timeout(1200)
-    for so in range(BAT_DAU, 5):
+    for so in range(BAT_DAU, 6):
         choi_ai(pg, f'ai{so}')
         t = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay())"))
         print(f'Ải {so}: xu', t['xu'], 'kc', t['kc'], 'sao', t['sao'], 'loi', t['loi'], 'tui', [v['id'] for v in t['tui']], 'cho', t.get('cho'), 'dau', t['dau'])
-        if so < 4:
+        if so < 5:
             pg.click('#c-sau'); pg.wait_for_timeout(1500)
     # màn qua Ải 4: thẻ báo Ải 5, rồi về bản đồ và mở Sổ Nếp
-    pg.locator('.ka-sap-toi').scroll_into_view_if_needed(); pg.wait_for_timeout(900); chup(pg, 'ai4-sap-toi')
+    pg.locator('.ka-sap-toi').scroll_into_view_if_needed(); pg.wait_for_timeout(900); chup(pg, 'ai5-sap-toi')
     pg.click('#c-sau'); pg.wait_for_timeout(1000)
-    chup(pg, 'duong-ai-sau-ai4')
+    chup(pg, 'duong-ai-sau-ai5')
     pg.click('#kp-so'); pg.wait_for_timeout(400)
     chup(pg, 'so-nep')
     pg.locator('.so-trang-cho').scroll_into_view_if_needed(); pg.wait_for_timeout(200); chup(pg, 'so-nep-so-cho')

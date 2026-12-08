@@ -589,7 +589,8 @@
   // Thẻ đặt giữa màn (giao việc, nhận đồ, album…) thay vì hộp thoại dưới đáy
   var GIUA = { 'mo-dau': 1, 'tin-nhan': 1, 'nhan': 1, 'album': 1, 'dau-go': 1, 'dong-dau': 1, 'nhiem-vu': 1, 'anh-moi': 1 };
   // Bước là trò chơi phủ kín sân khấu (ẩn thẻ hộp thoại)
-  var TRO = { 'don-ban-tho': 1, 'chon-do': 1, 'chon-ca': 1, 'nau': 1, 'bay-mam': 1, 'kiem-le': 1, 'thap-huong': 1, 'khan': 1, 'cam-huong': 1 };
+  var TRO = { 'don-ban-tho': 1, 'chon-do': 1, 'chon-ca': 1, 'nau': 1, 'bay-mam': 1, 'kiem-le': 1, 'thap-huong': 1, 'khan': 1, 'cam-huong': 1,
+    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1 };
 
   function veBuoc() {
     var t = T(), i = t.moc.buoc, b = M.buoc[i];
@@ -1109,6 +1110,10 @@
     'thap-huong': function (b) { Le.thapHuong(moTro(), b, cbTro()); },
     'khan': function (b) { Le.khan(moTro(), b, cbTro()); },
     'cam-huong': function (b) { Le.camHuong(moTro(), b, cbTro()); },
+    // Ải 5 Tiễn ông Táo (tien-tao.js)
+    'chon-cho': function (b) { Tao.chonCho(moTro(), b, cbTro()); },
+    'tha-ca': function (b) { Tao.thaCa(moTro(), b, cbTro()); },
+    'hoa-vang': function (b) { Tao.hoaVang(moTro(), b, cbTro()); },
 
     // Chờ hương tàn: khung nhỏ góc màn có hương cháy dần; bà kể chuyện ông Khôi, câu có "hop" thì máy quay lia tới hộp đồ cũ và hộp lóe sáng
     'huong-tan': function (b, the) {

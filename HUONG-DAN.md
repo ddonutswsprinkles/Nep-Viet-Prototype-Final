@@ -1,4 +1,4 @@
-# Nếp Việt · prototype (mốc M4: Ải 4 Làm lễ, âm thanh)
+# Nếp Việt · prototype (Chương 1: Ải 0–5 chơi được)
 
 ## Cấu trúc thư mục
 
@@ -18,6 +18,7 @@ nep-viet/
 │   ├── game.js           Chạy kịch bản từng ải, Sổ Nếp
 │   ├── ban-tho.js        Trò dọn bàn thờ (Ải 1) và bày mâm (Ải 3): kéo thả theo ảnh
 │   ├── tro-nho.js        Trò đi chợ (chọn mũ, cá, quả; sổ chợ, phong bì) và bốn trò nấu
+│   ├── le-cung.js, tien-tao.js   Ải 4 Làm lễ; Ải 5 chọn chỗ, thả cá, hóa vàng
 │   ├── kham-pha.js       Bản đồ vòng năm, đường ải Chương 1
 │   ├── gieo-que.js, ke-hoach.js   Tiện ích Gieo quẻ, Lập kế hoạch
 │   └── app.js            Tải nội dung, vẽ các khu, chuyển khu theo #
@@ -34,7 +35,7 @@ nep-viet/
     ├── khu.json          Khám phá, Lịch, Shop, Thư viện, Phòng của bạn
     └── chang1/
         ├── chung.json    Nhân vật, ba loại Dấu, nhãn Sổ Nếp, sổ chợ và giá tiền, dữ liệu theo miền
-        └── moc-0.json … moc-3.json    Kịch bản Ải 0 đến Ải 3, từng bước một
+        └── moc-0.json … moc-5.json    Kịch bản Ải 0 đến Ải 5, từng bước một
 ```
 
 ## Chạy thử trên máy
@@ -143,6 +144,13 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 - `"loai": "huong-tan"`: khung nhỏ góc màn có hương cháy trong `giay` giây; bà kể từng câu trong `loi`; câu có `"hop": [x, y, z]` thì máy quay lia tới hộp đồ cũ (`hopO`) và hộp lóe sáng.
 - Bàn thờ đủ lễ trong bảng kiểm và lúc thắp nến là tranh NEN-15 (`anh/game/ban-tho-du-le.webp`). Trong `js/le-cung.js`: `NEN_BT` là đầu bấc hai nến (chỗ đặt lửa), `VUNG` là vùng sáng của từng nhóm đồ lễ, `CHO` là điểm chạm trong bảng kiểm (đều tính theo % tranh). Thay tranh khác bố cục thì đo lại ba biến này.
 - Nén tranh bổ sung: `python3 tests/xu_ly_tranh_bo_sung.py` (đọc `tranh-goc/bo-sung/`, ghi WebP vào `anh/`).
+
+### Ải 5 Tiễn ông Táo
+
+- `"loai": "chon-cho"`: tranh có các điểm sáng `diem` (mỗi điểm `x`, `y` theo % tranh, `ten`, `moTa`; điểm đúng có `"dung": true`, điểm sai có `sai` là lời nhắc). Điểm có `anh` (hoặc cả bước có `"xemTruoc": true`) thì chạm vào mở thẻ xem cận cảnh trước khi chọn. Chọn sai tính một lỗi, mỗi chỗ chỉ tính một lần.
+- `"loai": "tha-ca"`: `tui` (vị trí và cỡ túi cá), `dich` (vùng sát mặt nước), `nuoc` (các ô `[x1, y1, x2, y2]` là mặt ao: buông túi ở đó là làm rơi túi), `rac` (thùng rác), `anhCa`, `nhanhQua` (vuốt nhanh hơn số này, tính bằng px/ms, là đổ ào). Có nút thay cho thao tác kéo, vuốt.
+- `"loai": "hoa-vang"`: `chau` (tâm chậu, chỗ lửa cháy), `xo` (xô nước), `mon` (các món thả theo thứ tự trong khay). Lửa to thì bố nhắc đợi, không tính lỗi; thả hết thì xô nước mới bấm được.
+- Nén tranh Ải 5: `python3 tests/xu_ly_tranh_ai5.py` (NEN-17, NEN-18_01..03, NEN-19, NEN-21 → `anh/nen/`, `anh/game/`).
 
 ### Âm thanh
 
