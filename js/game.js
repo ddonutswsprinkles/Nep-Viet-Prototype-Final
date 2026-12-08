@@ -11,7 +11,8 @@
     chon-do, chon-ca                 đi chợ (Ải 2): chọn đồ ở quầy, chọn cá khỏe; sổ chợ gạch món, phong bì trừ tiền (tro-nho.js)
     nau, bay-mam                     làm mâm (Ải 3): bốn trò nấu, bày mâm theo ảnh (tro-nho.js, ban-tho.js)
     dau-go, dong-dau, ghi-so         giới thiệu Dấu Nếp, bà đóng dấu, ghi một dòng vào Sổ Nếp
-    nhiem-vu, ket-ai                 giao việc, màn qua ải (sao, xu, kim cương)
+    nhiem-vu, ket-ai                 giao việc, màn qua ải (sao, xu, kim cương, ô Góc vỡ lẽ vừa mở)
+    dem-dau, mo-hop, ket-chuong      Ải 6: bà đếm Dấu Nếp, mở hộp đồ cũ (ket-chuong.js), màn hết chương
   Kể chuyện bằng tranh:
     Mỗi cảnh là một tranh 16:9 phủ kín sân khấu. "khung": [x, y, z] là máy quay: nhìn vào điểm x%, y% của tranh,
     phóng z lần (1 = thấy cả tranh trên laptop). Đặt "khung" ở bước nào thì máy quay lia tới đó ở bước ấy.
@@ -587,10 +588,10 @@
   }
 
   // Thẻ đặt giữa màn (giao việc, nhận đồ, album…) thay vì hộp thoại dưới đáy
-  var GIUA = { 'mo-dau': 1, 'tin-nhan': 1, 'nhan': 1, 'album': 1, 'dau-go': 1, 'dong-dau': 1, 'nhiem-vu': 1, 'anh-moi': 1 };
+  var GIUA = { 'mo-dau': 1, 'tin-nhan': 1, 'nhan': 1, 'album': 1, 'dau-go': 1, 'dong-dau': 1, 'nhiem-vu': 1, 'anh-moi': 1, 'dem-dau': 1 };
   // Bước là trò chơi phủ kín sân khấu (ẩn thẻ hộp thoại)
   var TRO = { 'don-ban-tho': 1, 'chon-do': 1, 'chon-ca': 1, 'nau': 1, 'bay-mam': 1, 'kiem-le': 1, 'thap-huong': 1, 'khan': 1, 'cam-huong': 1,
-    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1 };
+    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1, 'mo-hop': 1 };
 
   function veBuoc() {
     var t = T(), i = t.moc.buoc, b = M.buoc[i];
@@ -603,7 +604,7 @@
     if (M.dongHo) datGio(gioCuaBuoc(i));
     var man = b.loai === 'avatar' || b.loai === 'ho-so' || b.loai === 'the-ten';
     choi.classList.toggle('kieu-man', man);
-    choi.classList.toggle('kieu-tro', !!TRO[b.loai] || b.loai === 'ket-ai');
+    choi.classList.toggle('kieu-tro', !!TRO[b.loai] || b.loai === 'ket-ai' || b.loai === 'ket-chuong');
     // Màn hồ sơ: điện thoại ẩn tranh; laptop để tranh cảnh đầu mờ phía sau
     var idCanh = man ? canhDau() : canhCuaBuoc(i);
     var c = M.canh[idCanh] || {};
@@ -705,7 +706,8 @@
   var ANH_VAT = {
     'so-nep': 'anh/vat/so-nep.webp', 'chau-nuoc': 'anh/vat/chau-nuoc.webp', 'khan': 'anh/vat/khan.webp',
     'so-cho': 'anh/vat/so-cho.webp', 'phong-bi': 'anh/vat/phong-bi.webp', 'tap-de': 'anh/vat/tap-de.webp',
-    'mu-vang-ma': 'anh/vat/mu-dung.webp', 'tui-ca': 'anh/vat/tui-ca.webp', 'tui-qua': 'anh/vat/tui-qua.webp', 'vang-ma': 'anh/vat/vang-ma.webp'
+    'mu-vang-ma': 'anh/vat/mu-dung.webp', 'tui-ca': 'anh/vat/tui-ca.webp', 'tui-qua': 'anh/vat/tui-qua.webp', 'vang-ma': 'anh/vat/vang-ma.webp',
+    'hop-cu': 'anh/vat/hop-cu.webp', 'giay-viec': 'anh/vat/giay-viec.webp', 'thuoc-go': 'anh/vat/thuoc-go.webp', 'giay-ghi-do': 'anh/vat/giay-ghi-do.webp'
   };
   function hinhVat(id) {
     return ANH_VAT[id] ? '<img class="anh-vat" src="' + ANH_VAT[id] + '" alt="" draggable="false">' : (HINH_VAT[id] || '');
@@ -1114,6 +1116,58 @@
     'chon-cho': function (b) { Tao.chonCho(moTro(), b, cbTro()); },
     'tha-ca': function (b) { Tao.thaCa(moTro(), b, cbTro()); },
     'hoa-vang': function (b) { Tao.hoaVang(moTro(), b, cbTro()); },
+    // Ải 6 Kết chương (ket-chuong.js)
+    'mo-hop': function (b) { KetChuong.moHop(moTro(), b, cbTro()); },
+
+    // Bà lật Sổ Nếp đếm từng Dấu Nếp (dấu hiện dần theo ải), rồi tổng dấu, tổng sao cả chương và lời bà
+    'dem-dau': function (b, the) {
+      var t = T(), D = C.dau, ai = ((NV().KH || {}).chuong1 || {}).ai || [], co = 0, sao = 0, i = buocDangVe;
+      for (var s = 1; s <= 5; s++) sao += t.sao[s] || 0;
+      var li = b.dau.map(function (d, k) {
+        var nhan = t.dau[d.loai].indexOf(d.ma) >= 0;
+        if (nhan) co++;
+        if (window.AmThanh) setTimeout(function () { if (buocDangVe === i) AmThanh.phat('tich'); }, 700 + k * 600);
+        return '<li style="--tre:' + (0.4 + k * 0.6).toFixed(1) + 's"' + (nhan ? '' : ' class="thieu"') + '>' + conDau(D[d.loai].ten, D[d.loai].mau, nhan) +
+          '<span>Ải ' + d.ai + (ai[d.ai] ? ' · ' + esc(ai[d.ai].ten) : '') + '</span></li>';
+      }).join('');
+      var tre = (0.6 + b.dau.length * 0.6).toFixed(1) + 's';
+      if (window.AmThanh) setTimeout(function () { if (buocDangVe === i) AmThanh.phat('chuong'); }, 900 + b.dau.length * 600);
+      the.innerHTML = '<div class="trang-so dem-dau"><p class="nhan-nho">' + esc(thay(C.soNep.cuaBan)) + '</p><h3>' + esc(b.tieuDe) + '</h3>' +
+        '<ol class="dd-dem">' + li + '</ol>' +
+        '<p class="dd-tong" style="--tre:' + tre + '"><span><b>' + co + '/' + b.dau.length + '</b>' + esc(b.nhanDau) + '</span>' +
+          '<span class="sao"><b>★ ' + sao + '/15</b>' + esc(b.nhanSao) + '</span></p>' +
+        '<p class="dd-ba" style="--tre:' + tre + '">' + esc(C.nhanVat.ba.ten) + ': “' + esc(thay(b.ba)) + '”</p></div>' +
+        '<button class="nut-do-lon" id="c-nut" type="button">' + esc(b.nut) + bt('mui-ten') + '</button>';
+      nhaySo(400);
+      $('c-nut').addEventListener('click', tiep);
+    },
+
+    // Màn hết chương: tổng dấu và sao, quà xong chương (một lần), vật ông để lại, thẻ nhá chương sau
+    'ket-chuong': function (b, the) {
+      var t = T(), kq = t.ketQua;
+      if (!kq || kq.so !== M.so) {
+        var them = TrangThai.xongAi(M.so, 0, 0, 0, b.xu || 0, b.kc || 0);
+        kq = t.ketQua = { so: M.so, sao: 0, xu: them.xu, kc: them.kc };
+        TrangThai.luu();
+      }
+      var sao = 0, dau = 0;
+      for (var s = 1; s <= 5; s++) sao += t.sao[s] || 0;
+      ['hieu', 'hoi', 'giu'].forEach(function (k) { dau += t.dau[k].length; });
+      var thuong = (kq.xu ? '<span>' + KhamPha.XU + '+' + kq.xu + ' xu</span>' : '') + (kq.kc ? '<span>' + KhamPha.KC + '+' + kq.kc + ' kim cương</span>' : '');
+      var vat = (b.vat || []).map(function (id) {
+        var v = t.tui.filter(function (o) { return o.id === id; })[0];
+        return v ? '<li>' + hinhVat(id) + '<span>' + esc(v.ten) + '</span></li>' : '';
+      }).join('');
+      the.innerHTML = '<div class="ket-ai ket-chuong"><p class="nhan-nho">' + esc(b.nhan) + '</p><h2>' + esc(b.ten) + '</h2>' +
+        '<div class="ka-khung"><div class="ka-trai"><p class="kch-chu">' + esc(thay(b.chu)) + '</p>' +
+          '<div class="kch-so"><div><b>' + dau + '</b><span>' + esc(b.nhanDau) + '</span></div><div><b>★ ' + sao + '/15</b><span>' + esc(b.nhanSao) + '</span></div></div>' +
+          (vat ? '<h3>' + esc(b.nhanTui) + '</h3><ul class="kch-vat">' + vat + '</ul>' : '') + '</div>' +
+        '<div class="ka-phai"><h3>' + esc(b.thuong) + '</h3>' +
+          (thuong ? '<p class="ka-thuong">' + thuong + '</p>' : '<p class="ka-thuong nho">' + esc(b.daNhanThuong) + '</p>') +
+          '<div class="hang-nut"><a class="nut-do-lon" id="c-sau" href="#kham-pha">' + esc(b.nutVe) + bt('mui-ten') + '</a>' +
+          '<a class="nut-phu" href="#kham-pha/c1">' + esc(b.nutDuong) + '</a></div></div></div>' +
+        (b.sapToi ? theSapToi(b.sapToi) : '') + '</div>';
+    },
 
     // Chờ hương tàn: khung nhỏ góc màn có hương cháy dần; bà kể chuyện ông Khôi, câu có "hop" thì máy quay lia tới hộp đồ cũ và hộp lóe sáng
     'huong-tan': function (b, the) {
@@ -1207,6 +1261,7 @@
       }
       var sau = M.so + 1, coSau = (K.choiDuoc || []).indexOf(sau) >= 0;
       var D = b.dau && C.dau[b.dau];
+      var soVoLe = oVoLe().filter(function (o) { return o.moc === M.so; }).length;
       var thuong = (kq.xu ? '<span>' + KhamPha.XU + '+' + kq.xu + ' xu</span>' : '') + (kq.kc ? '<span>' + KhamPha.KC + '+' + kq.kc + ' kim cương</span>' : '');
       the.innerHTML = '<div class="ket-ai"><p class="nhan-nho">Qua ải ' + M.so + '</p><h2>' + esc(C.soNep.cuaBan.replace('{ten}', 'bạn')) + '</h2>' +
         '<div class="ka-khung"><div class="ka-trai"><h3>' + esc(b.chuong) + '</h3><div class="ka-anh">' +
@@ -1215,10 +1270,12 @@
           (D ? '<div class="ka-dau">' + conDau(D.ten, D.mau, true) + '</div>' : '<div class="ka-dau ka-bia">' + hinhVat('so-nep') + '</div>') +
           (b.chamSao ? '<p class="ka-sao">' + esc(b.baKhen[3 - kq.sao] || '') + '</p>' + KhamPha.hangSao(kq.sao) : '') +
           (thuong ? '<p class="ka-thuong">' + thuong + '</p>' : '<p class="ka-thuong nho">' + esc(b.daNhanThuong) + '</p>') +
+          (soVoLe ? '<p class="ka-vo-le">' + esc(C.soNep.moVoLe.replace('{n}', soVoLe)) + '<button type="button" id="c-xem-vo-le">' + esc(C.soNep.xemVoLe) + '</button></p>' : '') +
           '<div class="hang-nut"><button type="button" class="nut-do-lon" id="c-sau">' + esc((coSau ? b.nutSau : b.nutVe).replace('{n}', sau)) + bt('mui-ten') + '</button>' +
           (coSau ? '<a class="nut-phu" href="#kham-pha/c1">' + esc(b.nutVe) + '</a>' : '') + '</div>' +
           (!coSau && sau < 7 && K.dangLam ? '<p class="ka-chua">' + esc(K.dangLam.replace('{n}', sau)) + '</p>' : '') +
         '</div></div>' + (b.sapToi ? theSapToi(b.sapToi) : '') + '</div>';
+      if (soVoLe) $('c-xem-vo-le').addEventListener('click', function () { moSo(true); });
       $('c-sau').addEventListener('click', function () {
         if (!coSau) { location.hash = '#kham-pha/c1'; return; }
         TrangThai.vaoAi(sau, 0);
@@ -1359,7 +1416,9 @@
   }
 
   // ---------- Sổ Nếp ----------
-  function moSo() {
+  function oVoLe() { return (NV().KH && NV().KH.thuVien && NV().KH.thuVien.the) || []; }
+  // toiVoLe: mở sổ rồi cuộn tới Góc vỡ lẽ (nút ở màn qua ải)
+  function moSo(toiVoLe) {
     var lop = $('so-lop-chung');
     if (!lop) return;
     var t = T(), p = t.player, S = C.soNep, D = C.dau;
@@ -1391,9 +1450,15 @@
         html += '<h3>' + esc(S.tuiDo) + '</h3><ul class="so-dong so-tui">' +
           t.tui.map(function (v) { var h = hinhVat(v.id); return '<li>' + (h ? '<span class="so-vat">' + h + '</span>' : '') + esc(v.ten) + '</li>'; }).join('') + '</ul>';
       }
-      var the9 = (NV().KH && NV().KH.thuVien && NV().KH.thuVien.the) || [];
-      html += '<h3>' + esc(S.gocVoLe) + ' · ' + t.manh.length + '/9</h3><p class="mo-ta">' + esc(S.gocVoLeMoTa) + '</p><div class="goc-vo-le">' +
-        the9.map(function (o) { return '<div>' + bt('khoa') + '<span>' + esc(S.moO.replace('{n}', o.moc)) + '</span></div>'; }).join('') + '</div>';
+      // Góc vỡ lẽ: qua ải nào thì ô của ải đó mở; chạm ô đã mở để lật xem "Thật ra"
+      var the9 = oVoLe(), daMo = the9.filter(function (o) { return t.moc.xong.indexOf(o.moc) >= 0; }).length;
+      html += '<h3 id="c-so-vo-le">' + esc(S.gocVoLe) + ' · ' + daMo + '/' + the9.length + '</h3><p class="mo-ta">' + esc(S.gocVoLeMoTa) + '</p><div class="goc-vo-le">' +
+        the9.map(function (o) {
+          if (t.moc.xong.indexOf(o.moc) < 0) return '<div>' + bt('khoa') + '<span>' + esc(S.moO.replace('{n}', o.moc)) + '</span></div>';
+          return '<button type="button" class="vl" aria-expanded="false"><small>' + esc(S.moO.replace('{n}', o.moc)) + '</small>' +
+            '<span class="vl-tuong"><b>' + esc(S.tuongLa) + ':</b> ' + esc(o.tuongLa) + '</span>' +
+            '<span class="vl-that"><b>' + esc(S.thatRa) + ':</b> ' + esc(thay(o.thatRa || '')) + '</span></button>';
+        }).join('') + '</div>';
       html += '</div>';
     }
     lop.innerHTML = html;
@@ -1402,7 +1467,16 @@
     var dong = function () { lop.hidden = true; lop.innerHTML = ''; if (veTruoc && veTruoc.focus) veTruoc.focus(); };
     $('c-dong-so').addEventListener('click', dong);
     $('c-dong-so').focus();
-    lop.onclick = function (e) { if (e.target === lop) dong(); };
+    lop.onclick = function (e) {
+      if (e.target === lop) { dong(); return; }
+      var o = e.target.closest('.vl');
+      if (!o) return;
+      var lat = !o.classList.contains('lat');
+      lop.querySelectorAll('.vl.lat').forEach(function (n) { n.classList.remove('lat'); n.setAttribute('aria-expanded', 'false'); });
+      o.classList.toggle('lat', lat);
+      o.setAttribute('aria-expanded', String(lat));
+    };
+    if (toiVoLe === true && $('c-so-vo-le')) $('c-so-vo-le').scrollIntoView({ block: 'start' });
     lop.onkeydown = function (e) { if (e.key === 'Escape') dong(); };
   }
 

@@ -725,41 +725,51 @@
       }
     ],
     "nhanTuongLa": "Tưởng là",
+    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, CHỜ DUYỆT (ô Bà Táo đứng giữa nên soát lại nguồn).",
     "the": [
       {
         "tuongLa": "Lọ hoa đặt bên tay trái mình",
+        "thatRa": "Đông bình tây quả tính theo hướng bàn thờ. Đứng nhìn vào thì lọ hoa ở bên phải, đĩa quả ở bên trái.",
         "moc": 1
       },
       {
         "tuongLa": "Tết phải giữ hương cháy liên tục",
+        "thatRa": "Đó là nếp riêng của một số nhà, không phải luật. Chỉ thắp hương khi có lễ và có người ở nhà trông, để tránh cháy.",
         "moc": 1
       },
       {
         "tuongLa": "“Hai ông một bà” chỉ là câu đùa",
+        "thatRa": "Ông Khang nói thật: bộ mũ gồm hai mũ ông, một mũ bà, đúng như truyện Táo Quân hai ông một bà.",
         "moc": 2
       },
       {
         "tuongLa": "Bà Táo đứng giữa cho cân đối",
+        "thatRa": "Mũ bà đặt giữa là theo truyện: Thị Nhi đứng giữa chồng cũ và chồng mới. Đây là chuyện tình nghĩa, không phải để cho cân.",
         "moc": 2
       },
       {
         "tuongLa": "Càng nhiều vàng mã càng thành tâm",
+        "thatRa": "Lòng thành nằm ở chỗ làm chu đáo. Nhà bà chỉ hóa bộ mũ và 3 xấp vàng mã: đủ lễ, ít khói, an toàn.",
         "moc": 2
       },
       {
         "tuongLa": "Ông Táo là một ông bếp",
+        "thatRa": "Táo Quân có ba vị, trông bếp lửa và việc cả nhà. Ngày 23 tháng Chạp các vị về trời kể chuyện nhà một năm.",
         "moc": 3
       },
       {
         "tuongLa": "Thần bếp thì bày lễ ở bếp",
+        "thatRa": "Nhiều nhà Bắc Bộ làm lễ ở bàn thờ gia tiên như nhà bà, cũng có nhà cúng ở bếp. Miễn là chỗ sạch và trang trọng.",
         "moc": 3
       },
       {
         "tuongLa": "Lễ cho đúng thì phải mời thầy, đọc sớ",
+        "thatRa": "Lễ trong nhà thì người nhà tự làm được: sắm lễ vừa đủ, thắp hương, khấn bằng lời của mình.",
         "moc": 4
       },
       {
         "tuongLa": "Thả cá chỉ để ông Táo có “ngựa”",
+        "thatRa": "Thả cá còn là phóng sinh: chọn cá khỏe, thả ở chỗ nước sạch, mang túi nilon về.",
         "moc": 5
       }
     ],
@@ -838,7 +848,9 @@
     ],
     "dangMo": "Đang mở",
     "khoa": "Mở sau Chương {n}",
-    "sapCo": "Chương này đang được viết. Xong Chương 1 trước nhé!"
+    "sapCo": "Chương này đang được viết. Xong Chương 1 trước nhé!",
+    "sapMo": "Sắp mở",
+    "sapMoChu": "Chương 2 đang được viết. Hẹn bạn sáng mùng Một ở chùa Đa!"
   },
   "chuong1": {
     "trangThai": "cho-duyet",
@@ -881,7 +893,8 @@
       2,
       3,
       4,
-      5
+      5,
+      6
     ],
     "dangLam": "Ải {n} đang được làm, có ở bản sau.",
     "chuaToi": "Qua Ải {n} trước đã nhé.",

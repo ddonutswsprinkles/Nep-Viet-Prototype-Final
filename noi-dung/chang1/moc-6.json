@@ -1,0 +1,205 @@
+{
+  "trangThai": "cho-duyet",
+  "so": 6,
+  "ten": "Kết chương",
+  "thoiGian": "Tối 23 tháng Chạp",
+  "ghiChu": "Kịch bản Ải 6 theo file Hướng dẫn cách chơi Chặng 01 (Mốc 6) và cách làm đã chốt 08/12: bữa cơm tối trên tranh gian nhà tối; bà đếm Dấu Nếp trên Sổ (dấu hiện dần, tổng dấu và sao cả chương); tay bà bó bột nên người chơi mở khóa hộp giúp bà, chạm xem 3 vật (thước có nút Lật, chữ khắc mờ để dành Chương 2), 3 vật vào Túi đồ; ba câu treo của cô Thu và bà; màn Hết chương nhá Chương 2, quà xong chương một lần 50 xu, 1 kim cương. Không chấm sao. Tranh: c1-gian-nha-toi, VAT-13 (hop-cu), VAT-14_01..03 (js/ket-chuong.js). Chờ VAT-13b (hộp đóng: thêm hop.anhDong), VAT-14_02b (mặt dưới thước: thêm anhDay), KC-01 (thẻ Chương 2: đổi sapToi.nen).",
+  "ghiChuCau": "Câu viết thêm (đề xuất, chờ duyệt): lời kể bữa cơm, câu của bố, câu bà nhờ mở khóa, chữ trên giấy ghi việc của ông (trừ hai dòng lấy từ file), mô tả 3 vật, câu của cô Thu, bố, bà khi xem từng vật, chữ màn Hết chương. Câu lấy từ file: 'Cháu đem Sổ Nếp lại đây.', 'Cháu hiểu nhà mình rồi đấy.', 'Bà mở hộp cho cháu.', 'Sửa cánh cửa nhà bác Cả', 'Đóng ghế cho Thu', chữ mảnh giấy ghi dở, ba câu cuối của cô Thu và bà.",
+  "canh": {
+    "bua-toi": {
+      "anh": "anh/nen/c1-gian-nha-toi.webp",
+      "ten": "Tối 23 · Gian nhà chính",
+      "khung": [50, 60, 1.1],
+      "hieuUng": ["bui"],
+      "amThanh": "toi"
+    }
+  },
+  "buoc": [
+    {
+      "loai": "nhiem-vu",
+      "canh": "bua-toi",
+      "nhan": "Chương 1 · Ải 6",
+      "tieuDe": "Kết chương",
+      "chu": "Tối 23 tháng Chạp. Bữa cơm sau một ngày dài, rồi bà có chuyện muốn nói.",
+      "nut": "Bắt đầu"
+    },
+    {
+      "loai": "ke",
+      "khung": [52, 82, 1.6],
+      "chu": "Cả nhà ngồi quanh mâm cơm tối. Ăn xong, mẹ dọn bát, Na ngồi tựa vai cô Thu."
+    },
+    {
+      "loai": "noi",
+      "ai": "bo",
+      "chu": "Hôm nay {ten} làm được khối việc đấy, mẹ nhỉ."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "khung": [50, 55, 1.2],
+      "chu": "Cháu đem Sổ Nếp lại đây."
+    },
+    {
+      "loai": "dem-dau",
+      "tieuDe": "Bà lật từng trang, đếm Dấu Nếp",
+      "dau": [
+        { "ma": "Q1", "loai": "hoi", "ai": 1 },
+        { "ma": "G1", "loai": "giu", "ai": 2 },
+        { "ma": "H1", "loai": "hieu", "ai": 3 },
+        { "ma": "H2", "loai": "hieu", "ai": 4 },
+        { "ma": "G2", "loai": "giu", "ai": 5 }
+      ],
+      "nhanDau": "Dấu Nếp",
+      "nhanSao": "sao cả chương",
+      "ba": "Cháu hiểu nhà mình rồi đấy.",
+      "nut": "Tiếp"
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "khung": [84, 32, 1.6],
+      "chu": "Bà mở hộp cho cháu."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Tay bà thế này, cháu mở khóa giúp bà nhé."
+    },
+    {
+      "loai": "cham",
+      "khung": [84, 30, 1.6],
+      "goiY": "Chạm vào chiếc hộp trên tủ",
+      "vat": {
+        "x": 91,
+        "y": 22,
+        "ten": "Chiếc hộp cũ trên tủ",
+        "moTa": "Bố nhấc chiếc hộp xuống, phủi lớp bụi trên nắp rồi đặt trước mặt bạn."
+      }
+    },
+    {
+      "loai": "mo-hop",
+      "nen": "anh/nen/c1-gian-nha-toi.webp",
+      "catDt": [26, 74],
+      "ai": "ba",
+      "hop": {
+        "anh": "anh/vat/hop-cu.webp",
+        "ten": "Hộp đồ cũ của ông",
+        "x": 50,
+        "y": 97,
+        "w": 30,
+        "khoa": [60, 62]
+      },
+      "vat": [
+        {
+          "id": "giay-viec",
+          "ten": "Giấy ghi việc của ông",
+          "anh": "anh/vat/giay-viec.webp",
+          "x": 34,
+          "y": 30,
+          "w": 15,
+          "moTa": "Mấy tờ giấy ông ghi việc trong tháng. Việc nào xong, ông gạch đi.",
+          "giay": {
+            "tieuDe": "Việc tháng Chạp",
+            "dong": [
+              { "chu": "Sửa cánh cửa nhà bác Cả", "gach": true },
+              { "chu": "Đóng ghế cho Thu", "gach": true },
+              { "chu": "Bào lại chân tủ bếp" },
+              { "chu": "Mua giấy bản, mực" }
+            ]
+          },
+          "ai": "thu",
+          "loi": "Cái ghế ấy cô vẫn ngồi đến giờ."
+        },
+        {
+          "id": "thuoc-go",
+          "ten": "Thước gỗ của ông",
+          "anh": "anh/vat/thuoc-go.webp",
+          "x": 50,
+          "y": 22,
+          "w": 18,
+          "lat": true,
+          "moTa": "Thước gỗ ông dùng mấy chục năm, nhẵn bóng chỗ tay cầm. Mặt dưới có mấy chữ khắc, mòn quá không đọc ra.",
+          "ai": "bo",
+          "loi": "Thước của ông đấy. Hồi bé bố hay lấy đi nghịch, bị ông mắng."
+        },
+        {
+          "id": "giay-ghi-do",
+          "ten": "Mảnh giấy ghi dở",
+          "anh": "anh/vat/giay-ghi-do.webp",
+          "x": 66,
+          "y": 30,
+          "w": 15,
+          "moTa": "Mảnh giấy rách mép. Chữ cuối bị nhòe, hết giấy.",
+          "giay": {
+            "dong": [
+              { "chu": "Mùng Một." },
+              { "chu": "Chùa Đa, gốc đa." },
+              { "chu": "Nhớ trả lại cho", "nhoe": "chữ bị nhòe, không đọc được" }
+            ]
+          },
+          "ai": "ba",
+          "loi": "Chữ ông đấy. Viết đến đấy thì hết giấy."
+        }
+      ],
+      "chu": {
+        "goiY": "Chạm vào ổ khóa đồng để mở hộp giúp bà",
+        "khoa": "Ổ khóa đồng của hộp",
+        "moXong": "Đấy, cháu xem đi.",
+        "goiYXem": "Chạm từng món để xem kỹ ({n}/{tong})",
+        "lat": "Lật thước",
+        "latLai": "Lật lại",
+        "dat": "Đặt lại vào hộp",
+        "xong": "Ba món của ông đã cất vào Túi đồ trong Sổ Nếp.",
+        "nutXong": "Tiếp"
+      }
+    },
+    {
+      "loai": "noi",
+      "ai": "thu",
+      "cam": "xuc-dong",
+      "chu": "Chùa Đa ở làng bên. Hồi bé cô đi với ông."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "nghiem",
+      "chu": "Mùng Một ông nào cũng đi chùa, về không kể. Bà cũng không hỏi."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Giờ bà muốn biết ông định trả lại cái gì, cho ai."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "cam": "cuoi",
+      "chu": "Mùng Một, cháu đi với cô Thu nhé."
+    },
+    {
+      "loai": "ket-chuong",
+      "nhan": "Hết Chương 1",
+      "ten": "Dấu nếp đầu xuân",
+      "chu": "Năm nay bạn phụ bà lo trọn lễ ông Công ông Táo: dọn bàn thờ, đi chợ, làm mâm, thắp hương, tiễn ông Táo về trời.",
+      "nhanDau": "Dấu Nếp đã nhận",
+      "nhanSao": "Sao cả chương",
+      "nhanTui": "Ông để lại cho bạn",
+      "vat": ["giay-viec", "thuoc-go", "giay-ghi-do"],
+      "thuong": "Quà xong chương",
+      "xu": 50,
+      "kc": 1,
+      "daNhanThuong": "Bạn đã nhận quà xong chương rồi.",
+      "nutVe": "Về bản đồ các chương",
+      "nutDuong": "Xem lại đường ải",
+      "sapToi": {
+        "nen": "anh/ban-do/dao-2.webp",
+        "nv": "anh/nv/thu-vui.webp",
+        "nhan": "Sắp tới · Chương 2",
+        "tieuDe": "Mùng Một, chùa Đa",
+        "chu": "Mùng Một. Chùa Đa, gốc đa. Ông định trả lại cái gì, cho ai?"
+      }
+    }
+  ]
+}

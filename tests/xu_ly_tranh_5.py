@@ -35,3 +35,13 @@ luu('QT-01.jpg', 'shop/co-hoi.webp', 80, 990)
 # Nhà · Tủ đồ: nhân vật không khăn và lớp khăn vàng, cùng khung 690×1520
 luu('NV-01_0.png', 'nv/mit-khong-khan.webp', 84, mode='RGBA')
 luu('NV-01_02.png', 'nv/lop-khan-vang.webp', 84, mode='RGBA')
+
+# Ải 6 Kết chương (tranh đợt 4): hộp đồ cũ VAT-13 và 3 vật trong hộp VAT-14_01..03, cắt sát phần có hình
+D4 = os.path.join(os.path.dirname(GOC), 'dot-4')
+for ten, ra, rong in (('VAT-13.png', 'vat/hop-cu.webp', 900), ('VAT-14_01.png', 'vat/giay-viec.webp', 800),
+                      ('VAT-14_02.png', 'vat/thuoc-go.webp', 800), ('VAT-14_03.png', 'vat/giay-ghi-do.webp', 800)):
+    im = Image.open(os.path.join(D4, ten)).convert('RGBA')
+    im = im.crop(im.getchannel('A').getbbox())
+    if im.width > rong: im = im.resize((rong, round(im.height * rong / im.width)), Image.LANCZOS)
+    im.save(os.path.join(WEB, ra), 'WEBP', quality=84, method=6)
+    print(f'{ra:34s} {im.size}  {os.path.getsize(os.path.join(WEB, ra)) // 1024} KB')

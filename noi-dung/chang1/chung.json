@@ -173,7 +173,11 @@
     "trangGhi": "Sổ ghi",
     "trong": "Sổ còn trắng. Mỗi ải bạn đi qua, sổ ghi thêm vài dòng.",
     "gocVoLe": "Góc vỡ lẽ",
-    "gocVoLeMoTa": "9 điều tưởng hiển nhiên. Mỗi ô mở khi bạn đi qua ải của nó.",
+    "gocVoLeMoTa": "9 điều tưởng hiển nhiên. Mỗi ô mở khi bạn đi qua ải của nó. Chạm ô đã mở để lật xem.",
+    "tuongLa": "Tưởng là",
+    "thatRa": "Thật ra",
+    "moVoLe": "Mở {n} ô Góc vỡ lẽ",
+    "xemVoLe": "Xem trong Sổ",
     "moO": "Ải {n}",
     "dong": "Đóng sổ",
     "tuiDo": "Túi đồ"

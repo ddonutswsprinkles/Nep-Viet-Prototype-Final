@@ -55,9 +55,9 @@
   function veVongNam(goc, KH, t) {
     var B = KH.banDo;
     var dao = B.dao.map(function (d) {
-      var mo = d.so === 1;
+      var mo = d.so === 1, sap = d.so === 2 && t.moc.xong.indexOf(6) >= 0;   // xong Chương 1 thì đảo Chương 2 báo "Sắp mở"
       var ten = '<span class="dao-ten"><b>' + esc(d.ten) + '</b><small>' + esc(d.ngay) + (d.chuong ? ' · ' + esc(d.chuong) : '') + '</small>' +
-        (mo ? '<em>' + esc(B.dangMo) + bt('mui-ten') + '</em>' : '<em class="khoa">' + bt('khoa') + esc(B.khoa.replace('{n}', d.so - 1)) + '</em>') + '</span>';
+        (mo ? '<em>' + esc(B.dangMo) + bt('mui-ten') + '</em>' : sap ? '<em>' + esc(B.sapMo) + '</em>' : '<em class="khoa">' + bt('khoa') + esc(B.khoa.replace('{n}', d.so - 1)) + '</em>') + '</span>';
       var kieu = 'left:' + d.x + '%;top:' + d.yb + '%;width:' + d.w + '%';
       var anh = '<img class="dao-anh" src="anh/ban-do/dao-' + d.so + '.webp" alt="" draggable="false">';
       return mo ? '<a class="dao mo" href="#kham-pha/c1" style="' + kieu + '"><i class="dao-diem"></i>' + anh + ten + '</a>'
@@ -78,7 +78,7 @@
       if (dai.clientWidth > cuon.clientWidth) cuon.scrollLeft = Math.max(0, dai.clientWidth * mo.x / 100 - cuon.clientWidth / 2);
     });
     goc.querySelectorAll('.dao.khoa').forEach(function (n) {
-      n.addEventListener('click', function () { NV().toast(B.sapCo); });
+      n.addEventListener('click', function () { NV().toast(n.getAttribute('data-dao') === '2' && t.moc.xong.indexOf(6) >= 0 ? B.sapMoChu : B.sapCo); });
     });
   }
 

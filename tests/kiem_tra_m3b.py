@@ -1,4 +1,5 @@
-# Kiểm tra M3b: chơi trọn Ải 0 → Ải 3 (mỗi trò có một lần chọn sai), sổ chợ, phong bì, điểm sáng ảnh mâm, bốn trò nấu, bày mâm, thẻ báo Ải 4.
+# Kiểm tra cả Chương 1: chơi trọn Ải 0 → Ải 6 (Ải 4–6 và Góc vỡ lẽ thêm sau).
+# Phần đầu (M3b): Ải 0 → Ải 3 (mỗi trò có một lần chọn sai), sổ chợ, phong bì, điểm sáng ảnh mâm, bốn trò nấu, bày mâm, thẻ báo Ải 4.
 # Chạy: python3 tests/kiem_tra_m3b.py [laptop|dt]
 import subprocess, sys, time, os, json
 GOC_WEB = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
@@ -323,6 +324,22 @@ def choi_hoa_vang(pg):
     pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
 
 
+def choi_mo_hop(pg):
+    pg.wait_for_timeout(700); chup(pg, 'mo-hop')
+    pg.click('.kc-khoa'); pg.wait_for_timeout(2200); chup(pg, 'mo-hop-mo')
+    vat = pg.locator('.kc-vat')
+    for k in range(vat.count()):
+        vat.nth(k).click(); pg.wait_for_timeout(500)
+        if k == 0: chup(pg, 'mo-hop-giay')
+        if pg.locator('.kc-lat').count():
+            pg.click('.kc-lat'); pg.wait_for_timeout(900); chup(pg, 'mo-hop-thuoc-lat')
+        if k == 2: chup(pg, 'mo-hop-giay-do')
+        pg.click('.kc-dat'); pg.wait_for_timeout(400)
+    pg.wait_for_timeout(3000); chup(pg, 'mo-hop-xong')
+    assert pg.locator('.tg-xong').is_visible(), 'mở hộp chưa xong'
+    pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
+
+
 def choi_ai(pg, ten_ai, gioi_han=140):
     canh_da = set()
     for _ in range(gioi_han):
@@ -332,7 +349,7 @@ def choi_ai(pg, ten_ai, gioi_han=140):
         if os.environ.get("GO"): print("   >", ten_ai, i, l)
         if canh not in canh_da:
             canh_da.add(canh); pg.wait_for_timeout(900); chup(pg, f'{ten_ai}-canh-{len(canh_da)}')
-        if l == 'ket-ai':
+        if l in ('ket-ai', 'ket-chuong'):
             pg.wait_for_timeout(1300); chup(pg, f'{ten_ai}-qua-ai'); return
         if l == 'mo-dau':
             pg.click('#c-nut')
@@ -342,6 +359,10 @@ def choi_ai(pg, ten_ai, gioi_han=140):
             pg.fill('#c-ten', 'Mít'); pg.click('#c-form button[type=submit]')
         elif l == 'the-ten':
             pg.click('#c-nut')
+        elif l == 'dem-dau':
+            pg.wait_for_timeout(4800); chup(pg, f'{ten_ai}-dem-dau'); pg.click('#c-nut')
+        elif l == 'mo-hop':
+            choi_mo_hop(pg)
         elif l in ('nhiem-vu', 'dau-go', 'tin-nhan', 'nhan'):
             pg.wait_for_timeout(300)
             if ten_ai in ('ai2', 'ai3'): chup(pg, f'{ten_ai}-{l}-{i}')
@@ -442,19 +463,24 @@ with sync_playwright() as p:
         pg.goto(URL + '?x=2#kham-pha/c1'); pg.wait_for_timeout(1200)
     chup(pg, 'duong-ai')
     pg.locator('.nhan-ai').click(); pg.wait_for_timeout(1200)
-    for so in range(BAT_DAU, 6):
+    for so in range(BAT_DAU, 7):
         choi_ai(pg, f'ai{so}')
         t = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay())"))
         print(f'Ải {so}: xu', t['xu'], 'kc', t['kc'], 'sao', t['sao'], 'loi', t['loi'], 'tui', [v['id'] for v in t['tui']], 'cho', t.get('cho'), 'dau', t['dau'])
-        if so < 5:
+        if so == 5:
+            print('   vỡ lẽ ở màn qua ải:', pg.locator('.ka-vo-le').text_content() if pg.locator('.ka-vo-le').count() else 'KHÔNG CÓ')
+        if so < 6:
             pg.click('#c-sau'); pg.wait_for_timeout(1500)
-    # màn qua Ải 4: thẻ báo Ải 5, rồi về bản đồ và mở Sổ Nếp
-    pg.locator('.ka-sap-toi').scroll_into_view_if_needed(); pg.wait_for_timeout(900); chup(pg, 'ai5-sap-toi')
-    pg.click('#c-sau'); pg.wait_for_timeout(1000)
-    chup(pg, 'duong-ai-sau-ai5')
+    # màn hết chương: thẻ nhá Chương 2, rồi về bản đồ các chương và mở Sổ Nếp (Góc vỡ lẽ)
+    pg.locator('.ka-sap-toi').scroll_into_view_if_needed(); pg.wait_for_timeout(900); chup(pg, 'het-chuong-sap-toi')
+    pg.click('#c-sau'); pg.wait_for_timeout(1500)
+    chup(pg, 'ban-do-sau-chuong-1')
+    pg.goto(URL + '?x=3#kham-pha/c1'); pg.wait_for_timeout(1500)
+    chup(pg, 'duong-ai-xong')
     pg.click('#kp-so'); pg.wait_for_timeout(400)
     chup(pg, 'so-nep')
-    pg.locator('.so-trang-cho').scroll_into_view_if_needed(); pg.wait_for_timeout(200); chup(pg, 'so-nep-so-cho')
+    pg.locator('.goc-vo-le').scroll_into_view_if_needed(); pg.locator('.goc-vo-le .vl').first.click(); pg.wait_for_timeout(400); chup(pg, 'so-nep-vo-le')
+    print('Góc vỡ lẽ mở:', pg.locator('.goc-vo-le .vl').count(), '/ 9')
     so = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay().so.map(d => d.chu))"))
     print('Sổ Nếp:', *so, sep='\n  ')
     tr.close()

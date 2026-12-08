@@ -7,7 +7,7 @@
     ban     : bản đang chơi (prototype chỉ có "bac")
     moc     : ải đang chơi (dang), bước đang đứng trong ải (buoc, -1 = từ đầu câu chuyện), các ải đã xong (xong)
     dau     : các Dấu Nếp đã nhận theo ba loại Hiểu, Hỏi, Giữ (mã như 'Q1')
-    manh    : mã các mảnh vỡ lẽ đã nhặt (tối đa 9)
+    manh    : (không dùng nữa) ô Góc vỡ lẽ nay mở theo ải đã qua (moc.xong)
     so      : các dòng trong Sổ Nếp {chu, nhan, moc}
     vat     : đồ nhặt được trên đường {id, ten}
     xu, kc  : số xu và kim cương
@@ -112,9 +112,10 @@
     nhatManh: function (ma) { var t = lay(); themKhongTrung(t.manh, ma); luu(); },
     // nhan: 'bia' | 'ca' | 'pho' | 'vung' | 'nha' | 'ngoai' | 'kiem'
     // Thưởng khi xong một ải: chỉ cộng phần tăng thêm so với lần tốt nhất trước đó
-    xongAi: function (so, sao, xuMoiSao, kcBaSao, xuCoDinh) {
+    // xuCoDinh, kcCoDinh: quà cố định chỉ nhận lần đầu xong (Ải 6 không chấm sao)
+    xongAi: function (so, sao, xuMoiSao, kcBaSao, xuCoDinh, kcCoDinh) {
       var t = lay(), cu = t.sao[so] || 0, them = { xu: 0, kc: 0, laLanDau: t.moc.xong.indexOf(so) < 0 };
-      if (xuCoDinh) { if (them.laLanDau) them.xu = xuCoDinh; }
+      if (xuCoDinh || kcCoDinh) { if (them.laLanDau) { them.xu = xuCoDinh || 0; them.kc = kcCoDinh || 0; } }
       else if (sao > cu) {
         them.xu = (sao - cu) * xuMoiSao;
         if (sao === 3) them.kc = kcBaSao;
