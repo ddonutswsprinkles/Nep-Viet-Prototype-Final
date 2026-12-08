@@ -646,6 +646,7 @@
         "so": 1,
         "ten": "Dấu nếp đầu xuân",
         "bai": [
+          "cam-nang-1",
           "ca-chep",
           "ngay-gio"
         ]
@@ -668,6 +669,16 @@
       }
     ],
     "bai": [
+      {
+        "id": "cam-nang-1",
+        "loai": "cam-nang",
+        "tep": "noi-dung/cam-nang/chang-1.json",
+        "ten": "Cẩm nang · Giữ lửa tiễn Táo",
+        "tieuDe": "Cẩm nang Chặng 1 · Giữ lửa tiễn Táo",
+        "anh": "anh/nen/c1-bep.webp",
+        "anhNho": "anh/thu-vien/cam-nang-1-nho.webp",
+        "moTaAnh": "Gian bếp nhà bà ở làng Nếp."
+      },
       {
         "id": "ca-chep",
         "ten": "Cá chép tiễn Táo Quân",
@@ -724,8 +735,26 @@
         "doan": []
       }
     ],
+    "camNang": {
+      "_ghiChu": "Chữ giao diện của cuốn cẩm nang (js/cam-nang.js). CHỜ DUYỆT (DUYET.md mục J).",
+      "nhanCuon": "10 trang · Mở cẩm nang",
+      "dangMo": "Đang mở cẩm nang…",
+      "loi": "Chưa mở được cẩm nang. Bạn tải lại trang nhé.",
+      "mucLuc": "Mục lục",
+      "trang": "Trang {n}/{tong}",
+      "truoc": "Trang trước",
+      "sau": "Trang sau",
+      "luuY": "Lưu ý",
+      "themKeHoach": "Thêm {n} việc vào Lập kế hoạch",
+      "daThemKeHoach": "Đã thêm {n} việc vào Lập kế hoạch, có nhắc trước 1 giờ.",
+      "daCoKeHoach": "Các việc này đã có trong Lập kế hoạch rồi.",
+      "saoChep": "Sao chép",
+      "daSaoChep": "Đã sao chép văn khấn.",
+      "khongSaoChep": "Chưa sao chép được. Bạn giữ chạm vào chữ để chọn nhé.",
+      "daDanh": "Đã chuẩn bị {n}/{tong} món"
+    },
     "nhanTuongLa": "Tưởng là",
-    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, ĐÃ DUYỆT 08/12 (ô Bà Táo đứng giữa nên soát lại nguồn).",
+    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, ĐÃ DUYỆT 08/12 (ô Bà Táo đứng giữa nên soát lại nguồn). Ô 4 và ô 6 sửa ngày 08/12 cho khớp Cẩm nang Chặng 1: CHỜ DUYỆT (DUYET.md mục K).",
     "the": [
       {
         "tuongLa": "Lọ hoa đặt bên tay trái mình",
@@ -744,7 +773,7 @@
       },
       {
         "tuongLa": "Bà Táo đứng giữa cho cân đối",
-        "thatRa": "Mũ bà đặt giữa là theo truyện: Thị Nhi đứng giữa chồng cũ và chồng mới. Đây là chuyện tình nghĩa, không phải để cho cân.",
+        "thatRa": "Cách xếp bộ mũ chưa thống nhất giữa các nguồn. Nhà nào theo nếp nhà nấy; không chắc thì hỏi người lớn tuổi trong nhà.",
         "moc": 2
       },
       {
@@ -754,7 +783,7 @@
       },
       {
         "tuongLa": "Ông Táo là một ông bếp",
-        "thatRa": "Táo Quân có ba vị, trông bếp lửa và việc cả nhà. Ngày 23 tháng Chạp các vị về trời kể chuyện nhà một năm.",
+        "thatRa": "Táo quân có ba vị, \"hai ông một bà\". Miền Bắc hay gọi là Thổ Công, Thổ Địa, Thổ Kỳ, trông bếp núc và đất đai trong nhà; có nơi kể theo truyện người vợ và hai người chồng cùng hóa thành Táo. Ngày 23 tháng Chạp các vị về trời báo chuyện nhà một năm.",
         "moc": 3
       },
       {

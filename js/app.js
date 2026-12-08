@@ -209,7 +209,7 @@
       '<p class="pi-ngay">' + esc(chuDuong(h)) + ' · ' + esc(chuAm(a)) + '</p>' +
       '<h3>' + esc(p.lichXua.tieuDe) + '</h3>' +
       '<p><b>Nên</b> ' + esc(p.lichXua.nen) + '.</p><p><b>Kiêng</b> ' + esc(p.lichXua.kieng) + '.</p>' +
-      '<div class="pi-chan"><span>' + (p.laMau ? 'Nội dung mẫu, chờ duyệt' : '') + '</span>' +
+      '<div class="pi-chan"><span></span>' +   // chữ Nên/Kiêng là mẫu cố định (laMau), chủ dự án chọn không ghi nhãn (08/12)
       '<a href="#lich">' + esc(p.nutXemThang) + bt('mui-ten') + '</a></div>' +
       '<div class="pi-cat"></div><div id="tc-ke-hoach"></div></article>';
 
@@ -427,11 +427,13 @@
   }
 
   // ---------- Thư viện: thư phòng (mockup 13) và trang đọc #thu-vien/<bài> (mockup 14) ----------
-  function veThuVien(phu) {
+  function veThuVien(phu, trang) {
     var T = KH.thuVien, el = $('v-thu-vien'), bai = {}, chuongCua = {}, t = TrangThai.lay();
     var xong = (t.moc && t.moc.xong) || [], daDoc = t.daDoc || [];
     T.bai.forEach(function (b) { bai[b.id] = b; });
     T.chuong.forEach(function (c) { c.bai.forEach(function (id) { chuongCua[id] = c; }); });
+    el.onclick = null;
+    if (phu && bai[phu] && bai[phu].loai === 'cam-nang' && window.CamNang) { CamNang.ve(el, bai[phu], T, chuongCua[phu], +trang || 1, dauKhu); return; }   // cuốn cẩm nang: #thu-vien/<cuốn>/<trang>
     if (phu && bai[phu]) { veBaiDoc(T, bai[phu], chuongCua[phu], el); return; }
     el.innerHTML = '<div class="chi-dt">' + dauKhu(T.nhan) + '</div><div class="tvt-dem">' +
       '<p class="tvt-keo rong-only">' + esc(T.nhan) + '</p><h1 class="tvt-tieu-de">' + esc(T.tieuDe) + '</h1>' +
@@ -440,11 +442,11 @@
       T.chuong.map(function (c) {
         return '<section class="tv-chuong"><h2>' + esc(T.tenChuong.replace('{so}', c.so).replace('{ten}', c.ten)) + '</h2><div class="tv-cuon-ds">' +
           c.bai.map(function (id) {
-            var b = bai[id], co = b && b.doan && b.doan.length;
+            var b = bai[id], co = b && (b.loai === 'cam-nang' || (b.doan && b.doan.length));
             if (!b) return '';
             var moi = c.so === 1 && b.ai != null && xong.indexOf(b.ai) >= 0 && daDoc.indexOf(b.id) < 0;   // qua ải liên quan mà chưa mở bài
             return '<a class="cuon' + (moi ? ' moi' : '') + '" href="#thu-vien/' + esc(b.id) + '"><img src="' + esc(b.anhNho || b.anh) + '" alt="" loading="lazy">' +
-              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(co ? T.moCuon : T.nhanDangViet) + '</em></span>' +
+              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(b.loai === 'cam-nang' ? T.camNang.nhanCuon : co ? T.moCuon : T.nhanDangViet) + '</em></span>' +
               (moi ? '<i class="cuon-moi">' + esc(T.nhanMoi) + '</i>' : '') + '</a>';
           }).join('') + '</div></section>';
       }).join('') + '</div>';
@@ -579,7 +581,7 @@
     if (choi) Choi.mo(); else Choi.dong();
     if (k === 'kham-pha' && KH) veKhamPha(duong[1]);
     if (k === 'nha' && KH) veNha(duong[1]);
-    if (k === 'thu-vien' && KH) veThuVien(duong[1]);
+    if (k === 'thu-vien' && KH) veThuVien(duong[1], duong[2]);
     if (k === 'shop' && KH) veShop(duong[1]);
     if (k === 'ke-hoach' && KH_KE) KeHoach.ve($('v-ke-hoach'), dauKhu(KH_KE.tieuDe));
     if (k === 'trang-chu') capNhatKeHoach();

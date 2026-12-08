@@ -1,0 +1,93 @@
+/* Cuốn cẩm nang trong Thư viện (js/cam-nang.js): mục lục, trang, các khối bảng, bước, lịch, ô đánh dấu, văn khấn, hỏi đáp */
+.cn-phu { margin: 4px 0 0; color: var(--muc2); font-size: 15px; }
+.cn-khung { display: grid; gap: 16px; margin-top: 14px; }
+
+/* Mục lục: điện thoại là dải chip cuộn ngang, laptop là cột trái dính khi cuộn */
+.cn-muc h2 { display: none; }
+.cn-muc ol { list-style: none; display: flex; gap: 8px; overflow-x: auto; margin: 0; padding: 2px 0 8px; scrollbar-width: none; }
+.cn-muc li { flex: none; }
+.cn-muc a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--vien-cuon);
+  color: var(--muc); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.cn-muc a span { font-weight: 700; color: var(--keo); }
+.cn-muc a[aria-current] { background: var(--xanh-dam); border-color: transparent; color: var(--tren-xanh-dam); }
+.cn-muc a[aria-current] span { color: inherit; }
+.cn-muc a:focus-visible { outline: 2px solid var(--keo); outline-offset: 2px; }
+
+.cn-trang { min-width: 0; max-width: 760px; }
+.cn-anh img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 14px; }
+.cn-so { margin: 14px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--keo); }
+.cn-trang > h2 { margin: 2px 0 14px; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; color: var(--muc); }
+.cn-h3 { margin: 18px 0 8px; font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 19px; color: var(--muc); }
+
+/* Bảng mục và nội dung */
+.cn-bang { display: grid; gap: 10px; margin: 0 0 16px; }
+.cn-dong { padding: 12px 14px; border-radius: 12px; background: var(--giay-cuon); }
+.cn-dong dt { margin-bottom: 4px; font-size: 14px; font-weight: 700; color: var(--keo); }
+.cn-dong dd { margin: 0; }
+.cn-dong p, .cn-dong li { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--muc); }
+.cn-dong ul { margin: 0; padding-left: 1.1em; }
+.cn-dong li + li { margin-top: 4px; }
+.cn-nen-tranh .cn-nen dt { color: #2f7a5f; }
+.cn-nen-tranh .cn-tranh dt { color: #aa2605; }
+.cn-nen-tranh .cn-nho { background: var(--xanh-dam); }
+.cn-nen-tranh .cn-nho dt, .cn-nen-tranh .cn-nho p { color: var(--tren-xanh-dam); }
+
+/* Các bước */
+.cn-buoc { margin: 0 0 16px; padding-left: 1.4em; }
+.cn-buoc li { margin: 4px 0; font-size: 16.5px; line-height: 1.6; color: var(--muc); }
+.cn-buoc li::marker { font-weight: 700; color: var(--keo); }
+.cn-buoc a { color: var(--keo); font-weight: 600; }
+
+/* Việc theo ngày giờ */
+.cn-lich { list-style: none; margin: 0 0 12px 6px; padding: 0; border-left: 2px solid var(--vien-cuon); }
+.cn-lich li { position: relative; padding: 0 0 14px 18px; }
+.cn-lich li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--keo); }
+.cn-lich b { display: block; font-size: 14px; color: var(--keo); }
+.cn-lich span { font-size: 16.5px; line-height: 1.55; color: var(--muc); }
+.cn-them-kh, .cn-chep { gap: 8px; min-height: 46px; border-radius: 999px; }
+.cn-them-kh .bt { width: 18px; height: 18px; }
+.cn-ngay23 { display: flex; align-items: center; gap: 10px; margin: 14px 0; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed var(--keo); font-weight: 600; color: var(--muc); }
+.cn-ngay23 .bt { flex: none; width: 22px; height: 22px; color: var(--keo); }
+
+/* Ô đánh dấu (danh sách đi chợ) */
+.cn-ds { margin: 0 0 16px; }
+.cn-ds-dem { margin: 0 0 8px; font-size: 14px; color: var(--muc2); }
+.cn-ds ul { list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; }
+.cn-ds button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--vien-cuon);
+  background: var(--giay-cuon); color: var(--muc); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.cn-ds i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--keo); font-style: normal; }
+.cn-ds [aria-checked="true"] i { background: var(--keo); }
+.cn-ds [aria-checked="true"] i::after { content: ""; width: 10px; height: 5px; margin-top: -3px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg); }
+.cn-ds [aria-checked="true"] { color: var(--muc2); text-decoration: line-through; }
+.cn-ds button:focus-visible { outline: 2px solid var(--keo); outline-offset: 2px; }
+
+/* Văn khấn */
+.cn-vk { margin: 0 0 18px; }
+.cn-vk-chu { padding: 16px 18px; border-radius: 12px; background: var(--giay-cuon); }
+.cn-vk-chu p { margin: 0 0 6px; font-family: "Lora", Georgia, serif; font-size: 17px; line-height: 1.7; color: var(--muc); }
+.cn-vk .cn-chep { margin-top: 10px; }
+
+/* Hỏi đáp */
+.cn-hd { margin: 0 0 16px; }
+.cn-hd details { border-bottom: 1px solid var(--vien-cuon); }
+.cn-hd summary { display: flex; align-items: center; min-height: 48px; padding: 10px 0; font-size: 16.5px; font-weight: 600; color: var(--muc); cursor: pointer; }
+.cn-hd details p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.6; color: var(--muc); }
+
+.cn-luu-y { margin: 4px 0 16px; padding: 10px 14px; border-left: 3px solid #e2b25a; border-radius: 0 10px 10px 0; background: rgba(226, 178, 90, .15); font-size: 15px; line-height: 1.55; color: var(--muc); }
+.cn-luu-y b { color: var(--keo); }
+.cn-choi { margin-top: 6px; }
+.cn-lat { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--vien-cuon); }
+.cn-lat .nut-xanh, .cn-lat .nut-phu { margin: 0; min-height: 48px; border-radius: 999px; text-decoration: none; }
+
+@media (min-width: 700px) {
+  .cn-dong { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; }
+  .cn-dong dt { margin: 0; }
+}
+@media (min-width: 900px) {
+  .cn-khung { grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .cn-muc { position: sticky; top: 16px; }
+  .cn-muc h2 { display: block; margin: 0 0 10px; font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 20px; color: var(--muc); }
+  .cn-muc ol { flex-direction: column; gap: 4px; overflow: visible; }
+  .cn-muc a { width: 100%; white-space: normal; border-radius: 10px; border-color: transparent; padding: 8px 12px; }
+  .cn-muc a:hover { background: var(--giay-cuon); }
+}

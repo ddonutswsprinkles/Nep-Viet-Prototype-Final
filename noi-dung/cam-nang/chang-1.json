@@ -1,0 +1,172 @@
+{
+  "trangThai": "da-duyet",
+  "_ghiChu": "Cẩm nang Chặng 1 (file nhóm gửi 08/12: Cẩm nang Chặng 1. Giữ lửa tiễn Táo.xlsx), chữ giữ nguyên của nhóm. Mỗi trang có khoi (khối): bang (mục và nội dung), buoc (các bước), lich (việc theo ngày giờ, nút thêm vào Lập kế hoạch), ngay23 (web tự tính ngày dương của 23 tháng Chạp), danh-sach (ô đánh dấu, lưu trên máy), van-khan (nút Sao chép), hoi-dap, luu-y. Phần Claude thêm, CHỜ DUYỆT (DUYET.md mục J): tranh minh họa từng trang, nút chơi ải (choi), giờ và tên ngắn khi thêm vào Lập kế hoạch (gio, tenKeHoach), câu ngày 23 tự tính, 'xem sheet 7' đổi thành 'xem trang 7'.",
+  "ten": "Cẩm nang Chặng 1 · Giữ lửa tiễn Táo",
+  "phuDe": "Bản miền Bắc",
+  "trang": [
+    {
+      "ten": "Thông tin chung",
+      "anh": "anh/nen/c1-gian-nha.webp",
+      "khoi": [
+        { "loai": "bang", "dong": [
+          { "muc": "Ngày", "chu": ["23 tháng Chạp (âm lịch), khoảng một tuần trước Tết."] },
+          { "muc": "Việc chính", "chu": ["Làm lễ tiễn Táo quân về trời báo cáo chuyện năm cũ của gia đình với Ngọc Hoàng."] },
+          { "muc": "Cần có", "chu": ["Mũ Táo, 3 con cá chép sống, hoa quả, hương, nước, vàng mã; nhiều nhà thêm mâm cỗ."] },
+          { "muc": "Giờ làm lễ", "chu": ["Thường làm buổi sáng, trước giờ Ngọ (trước 11-12 giờ trưa). Tùy nhà."] },
+          { "muc": "Sau lễ", "chu": ["Hóa vàng mã, thả cá xuống nước sạch."] },
+          { "muc": "Tinh thần", "chu": ["Dịp cả nhà dọn dẹp, sum họp và khép lại năm cũ. Lễ vừa đủ, thành tâm, không cần phô trương."] }
+        ] },
+        { "loai": "ngay23", "chu": "23 tháng Chạp sắp tới rơi vào {thu}, {ngay}." }
+      ]
+    },
+    {
+      "ten": "Ý nghĩa và sự tích",
+      "anh": "anh/nen/c1-bep.webp",
+      "khoi": [
+        { "loai": "bang", "dong": [
+          { "muc": "Táo quân là ai?", "chu": ["Dân gian gọi là \"ông Công ông Táo\", các vị thần cai quản bếp và nếp sinh hoạt của mỗi nhà. Miền Bắc hay nói \"hai ông một bà\": Thổ Công, Thổ Địa và Thổ Kỳ, trông nom việc bếp núc và đất đai trong nhà."] },
+          { "muc": "Sự tích quen thuộc", "chu": ["Chuyện kể về một người vợ bị chồng đuổi đi, sau đó lấy chồng khác. Người chồng cũ nghèo túng, đến xin ăn thì gặp lại vợ. Vì xấu hổ, ông chui vào bếp lửa và hóa thành Táo. Người vợ thương xót cũng nhảy vào theo, người chồng sau thấy vậy cũng vào cùng. Vì thế có ba vị trông coi bếp. Có nhiều dị bản, tùy vùng."] },
+          { "muc": "Vì sao có cá chép?", "chu": ["Cá chép là vật cưỡi đưa Táo quân lên trời, gắn với truyền thuyết \"cá chép vượt Vũ Môn hóa rồng\"."] },
+          { "muc": "Vì sao quan trọng?", "chu": ["Bếp là nơi giữ lửa, giữ bữa cơm, giữ sự đầm ấm của một nhà. Tiễn Táo quân cũng là cách nói lời cảm ơn năm cũ và xin năm mới bình an."] }
+        ] }
+      ]
+    },
+    {
+      "ten": "Việc cần làm theo ngày giờ",
+      "anh": "anh/nen/c1-san-truoc.webp",
+      "khoi": [
+        { "loai": "lich", "dong": [
+          { "luc": "Vài ngày trước 23", "viec": "Lau dọn bếp, thu dọn đồ cũ. Lên danh sách lễ.", "lech": -3, "gio": "09:00", "tenKeHoach": "Dọn bếp, lên danh sách lễ ông Táo" },
+          { "luc": "Ngày 22", "viec": "Đi chợ sắm lễ. Đặt cá chép sống, mũ Táo. Chuẩn bị hoa, hương, giấy tiền vàng mã.", "lech": -1, "gio": "08:00", "tenKeHoach": "Đi chợ sắm lễ, đặt cá chép và mũ Táo" },
+          { "luc": "Sáng sớm 23", "viec": "Lau bàn thờ, thay nước, chuẩn bị mâm lễ. Nấu cỗ nếu làm cỗ.", "lech": 0, "gio": "06:00", "tenKeHoach": "Lau bàn thờ, chuẩn bị mâm lễ" },
+          { "luc": "Sáng 23 (trước giờ Ngọ)", "viec": "Bày lễ, thắp hương, đọc văn khấn.", "lech": 0, "gio": "09:30", "tenKeHoach": "Bày lễ, thắp hương, khấn tiễn Táo quân" },
+          { "luc": "Khi hương cháy gần hết", "viec": "Hạ lễ, hóa vàng mã (kèm mũ Táo).", "lech": 0, "gio": "10:30", "tenKeHoach": "Hạ lễ, hóa vàng mã" },
+          { "luc": "Ngay sau đó", "viec": "Thả cá chép xuống ao, hồ, sông sạch.", "lech": 0, "gio": "11:00", "tenKeHoach": "Thả cá chép ở nước sạch" },
+          { "luc": "Cả ngày", "viec": "Cả nhà ăn cơm chung.", "lech": 0, "gio": "12:00", "tenKeHoach": "Cả nhà ăn cơm chung" }
+        ] },
+        { "loai": "luu-y", "chu": "Nhiều nguồn ghi có thể cúng từ sáng sớm, nên xong trước 12 giờ trưa. Một số nhà làm chiều 23 hoặc tối 22. Tùy nhà." },
+        { "loai": "ngay23", "chu": "Ngày dương lịch của 23 tháng Chạp sắp tới: {thu}, {ngay}." }
+      ]
+    },
+    {
+      "ten": "Dọn bàn thờ và gian bếp",
+      "anh": "anh/game/ban-tho-trong.webp",
+      "choi": 1,
+      "khoi": [
+        { "loai": "bang", "dong": [
+          { "muc": "Gian bếp", "chu": ["Lau sạch bếp, tủ, bát đĩa. Bỏ đồ hỏng.", "Bếp nên gọn gàng trước khi làm lễ."] },
+          { "muc": "Bàn thờ", "chu": ["Lau bằng khăn sạch, ẩm vừa. Lau nhẹ nhàng, không xịt dịch bừa bãi.", "Thay nước trên bàn thờ.", "Tro bát hương, đồ thờ: nên hỏi người lớn tuổi trong nhà. Nhiều nhà dọn kỹ vào khoảng 23 hoặc sau lễ tiễn Táo quân.", "Cắm hoa tươi, bày hoa quả sạch."] },
+          { "muc": "Mẹo", "chu": ["Chia việc: người lớn tuổi lo bàn thờ, người trẻ lo dọn bếp.", "Chụp ảnh bàn thờ trước khi dọn để bày lại đúng chỗ."] },
+          { "muc": "Lưu ý", "chu": ["Tùy nhà: chỗ để đồ, hướng đồ thờ, cách lau tro bát hương."] }
+        ] }
+      ]
+    },
+    {
+      "ten": "Lễ vật và danh sách đi chợ",
+      "anh": "anh/nen/c1-cho.webp",
+      "choi": 2,
+      "khoi": [
+        { "loai": "bang", "dong": [
+          { "muc": "Mũ Táo", "chu": ["3 mũ: 2 mũ nam (mũ cánh chuồn) và 1 mũ nữ (mũ không cánh)."] },
+          { "muc": "Cá chép", "chu": ["3 con, sống, khỏe, bơi tốt. Đựng trong chậu hoặc thau nước."] },
+          { "muc": "Hoa quả", "chu": ["Chọn quả tươi, nguyên vẹn."] },
+          { "muc": "Hương, nến", "chu": ["Nến tùy nhà."] },
+          { "muc": "Vàng mã", "chu": ["Ít và vừa đủ."] },
+          { "muc": "Nước, rượu hoặc trà", "chu": ["Nước sạch, rượu hoặc trà."] },
+          { "muc": "Trầu cau", "chu": ["Tùy nhà."] },
+          { "muc": "Cỗ mặn (nếu làm)", "chu": ["Xôi, gà luộc, giò chả, món canh, món xào, bát cơm, đĩa muối gạo. Tùy nhà có thể cúng chay hoặc chỉ lễ nhẹ."] },
+          { "muc": "Mẹo chọn cá", "chu": ["Mắt sáng, vảy đều, bơi khỏe. Mang về sớm, thay nước mát nếu trời lạnh."] }
+        ] },
+        { "loai": "danh-sach", "id": "di-cho", "tieuDe": "Danh sách mang đi chợ", "muc": [
+          { "id": "mu", "chu": "Mũ Táo (bộ 3)" },
+          { "id": "ca", "chu": "Cá chép sống x3 (có thể mua thêm 1 con dự phòng)" },
+          { "id": "hoa", "chu": "Hoa tươi" },
+          { "id": "qua", "chu": "Hoa quả" },
+          { "id": "huong", "chu": "Hương, vàng mã" },
+          { "id": "gao", "chu": "Gạo, muối" },
+          { "id": "co", "chu": "Nguyên liệu nấu cỗ" },
+          { "id": "tui", "chu": "Túi nước hoặc thau để chở cá" }
+        ] }
+      ]
+    },
+    {
+      "ten": "Bày lễ và thứ tự làm lễ",
+      "anh": "anh/game/ban-tho-du-le.webp",
+      "choi": 4,
+      "khoi": [
+        { "loai": "bang", "dong": [
+          { "muc": "Bày lễ (gợi ý)", "chu": ["Bàn thờ hoặc bàn lễ gọn gàng, bày hoa quả, nước, hương.", "Mũ Táo đặt gọn, nhiều nhà đặt mũ trên mâm lễ cùng giấy tiền.", "Cá chép đặt trong chậu nước cạnh bàn lễ.", "Cỗ mặn (nếu có) bày chung."] }
+        ] },
+        { "loai": "buoc", "tieuDe": "Thứ tự làm lễ", "muc": [
+          { "chu": "Rửa tay, chỉnh trang gọn gàng." },
+          { "chu": "Bày lễ xong, kiểm lại lễ vật." },
+          { "chu": "Thắp hương." },
+          { "chu": "Chủ lễ đọc văn khấn (xem trang 7).", "toiTrang": 7 },
+          { "chu": "Cả nhà đứng lặng, vái." },
+          { "chu": "Chờ hương cháy gần hết." },
+          { "chu": "Hạ lễ, mang vàng mã đi hóa." },
+          { "chu": "Mang cá đi thả." },
+          { "chu": "Cả nhà ăn cơm chung." }
+        ] }
+      ]
+    },
+    {
+      "ten": "Văn khấn",
+      "anh": "anh/game/bat-huong-gan.webp",
+      "choi": 4,
+      "khoi": [
+        { "loai": "van-khan", "ban": [
+          { "ten": "Bản gọn nói bằng lời mình", "dong": ["Hôm nay là ngày 23 tháng Chạp. Cả nhà con thành tâm sắm lễ, tiễn các ngài về trời. Con xin các ngài thương tình, bỏ qua lỗi lầm trong năm, phù hộ gia đình bình an, khỏe mạnh, làm ăn thuận lợi. Con xin kính tiễn các ngài."] },
+          { "ten": "Bản đủ theo khung truyền thống (tham khảo)", "dong": [
+            "Nam mô A Di Đà Phật (3 lần).",
+            "Con kính lạy Hoàng thiên Hậu thổ, chư vị Tôn thần.",
+            "Con kính lạy ngài Đông trù Tư mệnh Táo phủ Thần quân.",
+            "Tín chủ con là: ______, ngụ tại: ______.",
+            "Hôm nay là ngày 23 tháng Chạp năm ______. Tín chủ con thành tâm sắm lễ, hương hoa trà quả, mũ áo, vàng mã, dâng lên trước án.",
+            "Kính xin các ngài chứng giám, xá tội cho gia đình, đưa tâu việc năm cũ, ban phúc lành cho năm mới.",
+            "Cúi xin các ngài thương xót, độ trì cho cả nhà bình an. Tín chủ con xin kính tiễn."
+          ] }
+        ] },
+        { "loai": "luu-y", "chu": "Văn khấn mỗi nhà, mỗi vùng có thể khác. Nên nhờ người am hiểu đọc lại trước khi đăng." }
+      ]
+    },
+    {
+      "ten": "Hóa vàng và thả cá",
+      "anh": "anh/game/ao-ben-nam.webp",
+      "choi": 5,
+      "khoi": [
+        { "loai": "bang", "dong": [
+          { "muc": "Hóa vàng", "chu": ["Chờ hương cháy gần hết rồi mới hạ lễ.", "Hóa ở nơi rộng, thoáng, an toàn: sân gạch, lò hóa vàng, chậu kim loại.", "Hóa từng ít một, không chất đống. Có sẵn nước hoặc cát để dập.", "Tránh nơi gần cây khô, nhà dễ cháy.", "Chờ cháy hết rồi mới rời đi."] },
+          { "muc": "Thả cá", "chu": ["Thả ở ao, hồ, sông nước trong, đủ rộng. Tránh nơi nước đục hoặc bẩn.", "Đổ cá ra khỏi túi nilon, mang túi về. Không vứt túi xuống nước.", "Thả nhẹ nhàng, để cá tự bơi đi.", "Không thả ở nơi cấm hoặc nơi có biển cấm."] },
+          { "muc": "Vì sao nên cẩn thận", "chu": ["Thả cá là việc thiện. Nếu để lại rác hoặc làm cá chết thì mất ý nghĩa."] }
+        ] }
+      ]
+    },
+    {
+      "ten": "Nên và nên tránh",
+      "anh": "anh/nen/c1-gian-nha-toi.webp",
+      "khoi": [
+        { "loai": "bang", "kieu": "nen-tranh", "dong": [
+          { "muc": "Nên", "kieu": "nen", "chu": ["Làm lễ thành tâm, vừa sức.", "Cả nhà cùng tham gia. Trẻ nhỏ có thể phụ việc nhẹ.", "Giữ gọn gàng, sạch sẽ.", "Hóa vàng an toàn, thả cá đúng chỗ."] },
+          { "muc": "Nên tránh", "kieu": "tranh", "chu": ["Chạy theo lễ to, mua nhiều vàng mã vượt khả năng.", "Để lửa không người trông.", "Vứt túi nilon xuống nước.", "Mua cá yếu, bị thương.", "Cãi nhau, to tiếng trong lúc làm lễ."] },
+          { "muc": "Nhớ", "kieu": "nho", "chu": ["Làm lễ nhiều hay ít không quan trọng bằng lòng thành và sự an toàn."] }
+        ] }
+      ]
+    },
+    {
+      "ten": "Hỏi nhanh đáp gọn",
+      "anh": "anh/nen/c1-duong-lang.webp",
+      "khoi": [
+        { "loai": "hoi-dap", "muc": [
+          { "hoi": "Nhà không có bàn thờ, có làm được không?", "dap": "Được. Có thể bày lễ đơn giản ở nơi trang trọng, giữ lòng thành." },
+          { "hoi": "Nhà ở chung cư, không có sân hóa vàng?", "dap": "Hỏi ban quản lý. Nhiều nơi có khu hóa vàng chung. Có thể làm lễ gọn, giảm vàng mã." },
+          { "hoi": "Không mua được cá sống?", "dap": "Có thể nhờ người thân hoặc đặt trước. Hỏi người lớn tuổi về cách thay thế nếu thật sự không có." },
+          { "hoi": "Cúng sau giờ trưa có sao không?", "dap": "Nhiều nhà vẫn làm. Quy tắc \"trước giờ Ngọ\" là phổ biến nhưng tùy nhà." },
+          { "hoi": "Mũ Táo xếp thế nào?", "dap": "Chưa thống nhất giữa các nguồn. Hỏi người lớn tuổi trong gia đình." },
+          { "hoi": "Người ăn chay thì sao?", "dap": "Có thể cúng hoa quả, hương, nước, xôi chay." },
+          { "hoi": "Việc tiếp theo sau 23 tháng Chạp?", "dap": "Cả nhà bắt đầu chuẩn bị cho đêm giao thừa." }
+        ] }
+      ]
+    }
+  ]
+}
