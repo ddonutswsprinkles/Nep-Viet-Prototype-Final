@@ -25,7 +25,7 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 | Phần | Tình trạng | Còn thiếu |
 |---|---|---|
-| Game Chương 1 (7 ải: 0–6) | **Đang làm lại theo cốt truyện mới** (bản thiết kế Chặng 1 của nhóm, chốt 14/12). Đợt 1 xong (14/12): hệ thống chung, Ải 0 (giao việc mới, Hòa khí), Ải 1 Bàn thờ Na đã dọn, Ải 2 Sạp hàng mã. Đợt 2 xong (14/12): Ải 3 Mâm cho ông Táo, Ải 4 Thầy cúng đến muộn. Đợt 3 xong (14/12): Ải 5 Ao không như mọi năm, Ải 6 Sổ tay Nếp; **chơi trọn Ải 0–6** | Chữ Claude viết đợt 2, 3 chờ duyệt (DUYET.md mục O, P) |
+| Game Chương 1 (7 ải: 0–6) | **Đang làm lại theo cốt truyện mới** (bản thiết kế Chặng 1 của nhóm, chốt 14/12). Đợt 1 xong (14/12): hệ thống chung, Ải 0 (giao việc mới, Hòa khí), Ải 1 Bàn thờ Na đã dọn, Ải 2 Sạp hàng mã. Đợt 2 xong (14/12): Ải 3 Mâm cho ông Táo, Ải 4 Thầy cúng đến muộn. Đợt 3 xong (14/12): Ải 5 Ao không như mọi năm, Ải 6 Sổ tay Nếp; **chơi trọn Ải 0–6** | Chữ đã duyệt hết (A–P, 14/12) |
 | Chương 2–7 | Chỉ có đảo khóa trên bản đồ vòng năm | Kịch bản, tranh, trò chơi: chưa bắt đầu |
 | Sổ Nếp | Chạy: 16 dấu (Hiểu 5, Hỏi 5, Giữ 6), dòng ghi có nhãn phạm vi (Cả nước, Phổ biến, Tùy vùng, Nhà mình, Đã kiểm, Các nguồn khác nhau), Túi đồ, Góc vỡ lẽ 10 thẻ (mở khi lật thẻ ở cuối ải; hiện Tưởng là, Bạn đã chọn, Hóa ra, nguồn) | Sổ tay 4 tab (đợt 3) |
 | Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới; banner sự kiện Khai ấn đền Trần thay thẻ Chương 1 (chạm hiện thẻ Sắp mở, nút sang quà Cờ hội); ô Lịch âm "D-N tới ông Táo" (08/12); thẻ Sắp mở có nút Nhắc tôi (file .ics đêm 14 tháng Giêng, báo trước 1 ngày và 2 giờ); nút chat ẩn khi đang cuộn trang | Làm sự kiện đền Trần thật (chưa có đặc tả) |
@@ -53,7 +53,7 @@ Làm theo bản thiết kế "Chặng 1 · Dấu nếp đầu xuân" của nhóm
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
-1. Chờ duyệt chữ mục O, P; nhóm đối chiếu phần diễn đạt lại bài VOV, VnExpress (O8, O11).
+1. Chữ mục O, P đã duyệt (14/12). Nhóm nên đối chiếu phần diễn đạt lại bài VOV, VnExpress (O8, O11) khi có dịp.
 2. (Đã xong 14/12, giữ để tra) Đợt 3: Ải 5 Ao không như mọi năm (hóa vàng trước, ao đục, 3 chỗ thả mới, cá chết, thẻ Ngoài đời), Ải 6 Sổ tay Nếp (đếm 16 dấu theo 3 loại, danh hiệu, lời kết theo Hòa khí, hộp của ông giữ nguyên, Sổ tay 4 tab trong Thư viện), rà cả chương, mở lại `choiDuoc` đủ 0–6.
 3. Chương 2 "Mùng Một, chùa Đa": khóa, chờ chủ dự án.
 

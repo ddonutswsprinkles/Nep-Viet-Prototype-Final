@@ -1,6 +1,6 @@
 # Nếp Việt · Chữ chờ duyệt
 
-Đã duyệt hết đến 14/12/2026 (A–N). Dưới đây là phần viết thêm sau đó. Trả lời "Duyệt hết" hoặc "Duyệt hết trừ M3: sửa thành …".
+Đã duyệt hết đến 14/12/2026 (A–P). Dưới đây là phần viết thêm sau đó. Trả lời "Duyệt hết" hoặc "Duyệt hết trừ M3: sửa thành …".
 
 ## M. Bày đồ trong phòng (Nhà · tab Phòng) · ĐÃ DUYỆT 14/12
 
@@ -27,7 +27,7 @@ Lời thoại, 6 chỗ bàn thờ, 10 món ở sạp, câu Na hỏi, 10 thẻ v�
 - **N9** Ải 2, mặt trước thẻ 3: "Mua bộ mũ “hàng lỗi”: 2 mũ có cánh, 1 mũ không cánh." / "Mua bộ ba mũ giống hệt nhau." / "Mua cả bộ ba mũ giống nhau lẫn bộ “hàng lỗi”." / "Mua bộ tượng trưng một mũ." / "Chưa mua bộ mũ nào."; màn qua ải: "Túi đồ lễ đã về nhà. Đúng hay thừa, bà mở túi ra mới biết.", "Bà sẽ mở túi và đóng Dấu ở đầu Ải 3".
 - **N10** Nhân vật mới anh Tú: "Con trai ông Khang, trông sạp hàng mã". Tên ải trên bản đồ lấy từ bảng 7 mốc của bản thiết kế; mô tả ngắn: "Video của Na và ảnh của nhà nói khác nhau", "Sổ chợ nhòe, anh Tú món nào cũng khen", "Bày ở đâu, mâm gì", "Đợi thầy hay ai khấn", "Thả ở đâu, cá chết xử lý sao", "Bà đếm Dấu, mở hộp của ông".
 
-## O. Chương 1 làm lại · đợt 2 (Ải 3–4, 14/12)
+## O. Chương 1 làm lại · đợt 2 (Ải 3–4, 14/12) · ĐÃ DUYỆT 14/12
 
 Lời thoại chính, 5 câu nói, 6 ý khấn, lời nhận xét và các thẻ vỡ lẽ lấy nguyên văn bản thiết kế của nhóm. Dưới đây là chữ Claude viết thêm.
 
@@ -44,7 +44,7 @@ Lời thoại chính, 5 câu nói, 6 ý khấn, lời nhận xét và các thẻ
 - **O11** Ải 4, điện thoại cô Thu: bài VnExpress "Nghi thức cúng ông Táo", diễn đạt lại: "Nhà nghiên cứu Phạm Đình Hải: lễ Táo quân không mời thầy, không cần sớ. Chủ nhà tự khấn bằng lời của mình, vì Táo quân là thần trong nhà."
 - **O12** Ải 4: lúc hương cháy, nếu đợi thầy thì phụ đề ghi "Thầy khấn: “…”"; bà giải thích câu Na hỏi: "Táo quân là thần trong nhà. Lễ Táo xưa nay chủ nhà tự khấn bằng lời của mình, không cần thầy, không cần sớ."; mặt trước thẻ 8 ("Đợi thầy cúng đến 1 giờ chiều mới làm lễ." / "Để bà khấn dù bà đang đau tay." / "Tự khấn bằng lời của mình." / "Để bác Cả khấn ngay theo sách, gọi báo thầy.") và thẻ 9 ("Chọn câu xin phát tài, thi đỗ trong lời khấn." / "Lời khấn có nhận lỗi, cảm ơn, mong điều tốt." / "Lời khấn thiếu câu nhận lỗi hoặc câu cảm ơn."); lời dưới Dấu Ải 4 (Hỏi "Tách được điều cả nước giống nhau, điều tùy vùng, tin chưa có căn cứ.", Hỏi "Hỏi bà trước khi chốt.", Hiểu "Lời khấn đúng ý nghĩa lễ Táo: nhận lỗi, cảm ơn, mong điều tốt." và câu khi thiếu); màn qua ải "Lễ đã xong. Ông Táo nghe lời của chính nhà mình.", bà khen "Biết hỏi, biết chọn, cả nhà vẫn vui. Giỏi lắm!"
 
-## P. Chương 1 làm lại · đợt 3 (Ải 5–6 và Sổ tay, 14/12)
+## P. Chương 1 làm lại · đợt 3 (Ải 5–6 và Sổ tay, 14/12) · ĐÃ DUYỆT 14/12
 
 Lời thoại chính, 3 chỗ thả, 3 tin "Ngoài đời", lời kết của bà, danh hiệu, sự thật 10 món, 11 mục Biết thêm lấy nguyên văn bản thiết kế của nhóm. Dưới đây là chữ Claude viết thêm.
 
