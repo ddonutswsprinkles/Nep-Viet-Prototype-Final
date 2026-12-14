@@ -1,4 +1,4 @@
-# Nếp Việt · prototype (Chương 1: Ải 0–6 chơi trọn)
+# Nếp Việt · prototype (Chương 1 đang làm lại: Ải 0–2 chơi được, Ải 3–6 sắp có)
 
 ## Cấu trúc thư mục
 
@@ -162,10 +162,14 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 - `"loai": "ket-chuong"`: màn Hết chương. `xu`, `kc` là quà xong chương, chỉ nhận lần đầu. `vat` là các vật hiện trong mục "Ông để lại cho bạn". `sapToi` là thẻ nhá chương sau. `voLe` là dòng đếm ô Góc vỡ lẽ đã mở, kèm nút xem trong Sổ.
 - Chữ trên giấy dùng phông Patrick Hand (Google Fonts); máy không tải được phông thì hiện phông viết tay có sẵn.
 
+### Chương 1 bản làm lại (14/12)
+
+Ải 1 và Ải 2 làm theo bản thiết kế Chặng 1 của nhóm. Trò nằm ở `js/nep-moi.js`, dữ liệu trong `moc-1.json` (bước `kiem-ban-tho`: tọa độ bàn thờ Na dọn `na`, đúng nếp `dung`, đồ thêm `them`, 6 chỗ `cho`) và `moc-2.json` (bước `sap-hang`: 10 món `mon`, 10 chỗ đặt `cho`, tranh, ông Khang, anh Tú). Câu Na hỏi là bước `na-hoi` (đáp án đúng có `"dung": true`), thẻ vỡ lẽ là `lat-the` (mặt trước lấy theo lựa chọn đã lưu, ví dụ `"theo": "m1.v.4"`), bà đóng Dấu là `cham-dau` (điều kiện ở `NepMoi.cham` trong `js/nep-moi.js`). Mở khóa ải: `khu.json` → `chuong1.choiDuoc`.
+
 ### Góc vỡ lẽ
 
-- 9 ô ở `noi-dung/khu.json` → `thuVien.the`: `tuongLa` (điều tưởng là), `thatRa` (thật ra), `moc` (qua ải số mấy thì mở).
-- Ô tự mở theo các ải đã qua. Màn qua ải ghi "Mở N ô Góc vỡ lẽ" (chữ ở `chung.json` → `soNep.moVoLe`). Trong Sổ, chạm ô đã mở để lật.
+- 10 thẻ ở `noi-dung/khu.json` → `thuVien.the`: `ma` (số thẻ), `moc` (ải lật thẻ), `tuongLa`, `thatRa` (hóa ra), `nguon` (tên và link).
+- Ô mở khi người chơi lật thẻ ở cuối ải (bước `lat-the`, kể cả khi bấm Bỏ qua). Màn qua ải ghi "Mở N ô Góc vỡ lẽ". Trong Sổ, chạm ô đã mở để lật: hiện Hóa ra, Bạn đã chọn và nguồn.
 
 ### Âm thanh
 

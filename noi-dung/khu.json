@@ -755,52 +755,155 @@
       "daDanh": "Đã chuẩn bị {n}/{tong} món"
     },
     "nhanTuongLa": "Tưởng là",
-    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (9 ô, mở khi qua ải moc). tuongLa lấy từ mockup; thatRa do Claude viết, ĐÃ DUYỆT 08/12 (ô Bà Táo đứng giữa nên soát lại nguồn). Ô 4 và ô 6 sửa ngày 08/12 cho khớp Cẩm nang Chặng 1, đã duyệt.",
+    "_ghiChuThe": "Góc vỡ lẽ trong Sổ Nếp (10 thẻ, bản làm lại 14/12): lấy nguyên văn mục “10 điều người chơi tưởng hiển nhiên” trong bản thiết kế Chặng 1 của nhóm, kèm nguồn. ma: số thẻ; moc: ải lật thẻ; ô mở khi người chơi lật thẻ ở cuối ải (TrangThai c1.voLe).",
     "the": [
       {
-        "tuongLa": "Lọ hoa đặt bên tay trái mình",
-        "thatRa": "Đông bình tây quả tính theo hướng bàn thờ. Đứng nhìn vào thì lọ hoa ở bên phải, đĩa quả ở bên trái.",
-        "moc": 1
+        "ma": 1,
+        "moc": 1,
+        "tuongLa": "Lọ hoa đặt bên tay trái mình, vì “đông bình tây quả”",
+        "thatRa": "“Đông” tính từ trong bàn thờ nhìn ra, và chỉ là quy ước. Đứng nhìn vào thì lọ hoa ở bên phải.",
+        "nguon": [
+          {
+            "ten": "VTC News",
+            "url": "https://vtcnews.vn/doi-hac-tren-ban-tho-nen-quay-vao-nhau-hay-quay-ra-ngoai-ar844756.html"
+          },
+          {
+            "ten": "Báo Văn hóa",
+            "url": "https://baovanhoa.vn/thong-tin-huu-ich/loi-khuyen-voi-nhung-gia-dinh-chi-bay-mot-lo-hoa-tren-ban-tho-231001.html"
+          }
+        ]
       },
       {
+        "ma": 2,
+        "moc": 1,
         "tuongLa": "Tết phải giữ hương cháy liên tục",
-        "thatRa": "Đó là nếp riêng của một số nhà, không phải luật. Chỉ thắp hương khi có lễ và có người ở nhà trông, để tránh cháy.",
-        "moc": 1
+        "thatRa": "Chuyên gia cho rằng không cần. Thắp vào những thời khắc chính là đủ, lại tránh được cháy.",
+        "nguon": [
+          {
+            "ten": "VOH",
+            "url": "https://voh.com.vn/thuong-thuc/thap-huong-ngay-tet-514764.html"
+          }
+        ]
       },
       {
-        "tuongLa": "“Hai ông một bà” chỉ là câu đùa",
-        "thatRa": "Ông Khang nói thật: bộ mũ gồm hai mũ ông, một mũ bà, đúng như truyện Táo Quân hai ông một bà.",
-        "moc": 2
+        "ma": 3,
+        "moc": 2,
+        "tuongLa": "Ba ông Táo thì ba mũ giống nhau",
+        "thatRa": "Táo quân là hai ông một bà. Mũ ông có hai cánh chuồn, mũ bà không có. Trên tranh thờ, bà đứng giữa, ứng với quẻ Ly.",
+        "nguon": [
+          {
+            "ten": "VTC News",
+            "url": "https://vtcnews.vn/vi-sao-ong-tao-khong-mac-quan-ar594176.html"
+          },
+          {
+            "ten": "Báo Đầu tư",
+            "url": "https://baodautu.vn/cach-chuan-bi-mam-co-cung-ngay-ong-cong-ong-tao-d39163.html"
+          },
+          {
+            "ten": "Viet Bao",
+            "url": "https://vietbao.vn/le-cung-ong-cong-ong-tao-khap-ca-nuoc-581602.html"
+          }
+        ]
       },
       {
-        "tuongLa": "Bà Táo đứng giữa cho cân đối",
-        "thatRa": "Cách xếp bộ mũ chưa thống nhất giữa các nguồn. Nhà nào theo nếp nhà nấy; không chắc thì hỏi người lớn tuổi trong nhà.",
-        "moc": 2
+        "ma": 4,
+        "moc": 2,
+        "tuongLa": "Cúng gì cũng nên có tiền tiêu cho các cụ",
+        "thatRa": "Táo quân là thần, không phải vong hồn. Nhà nghiên cứu Trịnh Sinh cho rằng đốt tiền âm phủ khi cúng ông Táo là sai ý nghĩa.",
+        "nguon": [
+          {
+            "ten": "Viet Bao, nhà nghiên cứu Trịnh Sinh",
+            "url": "https://vietbao.vn/index%2Ephp/print-581322.html"
+          }
+        ]
       },
       {
-        "tuongLa": "Càng nhiều vàng mã càng thành tâm",
-        "thatRa": "Lòng thành nằm ở chỗ làm chu đáo. Nhà bà chỉ hóa bộ mũ và 3 xấp vàng mã: đủ lễ, ít khói, an toàn.",
-        "moc": 2
+        "ma": 5,
+        "moc": 2,
+        "tuongLa": "Càng nhiều hàng mã, ông Táo đi càng nhanh",
+        "thatRa": "Ô tô, điện thoại bằng giấy không nằm trong phong tục truyền thống. Xưa người ta chỉ đốt rất ít vàng mã.",
+        "nguon": [
+          {
+            "ten": "Hoatieu",
+            "url": "https://hoatieu.vn/tai-lieu/vang-ma-cung-ong-tao-206001"
+          },
+          {
+            "ten": "VTC News",
+            "url": "https://vtcnews.vn/dot-vang-ma-cau-xin-than-thanh-su-ngu-muoi-kech-com-tham-lam-chi-suy-nghi-cho-ban-than-ar296524.html"
+          }
+        ]
       },
       {
-        "tuongLa": "Ông Táo là một ông bếp",
-        "thatRa": "Táo quân có ba vị, \"hai ông một bà\". Miền Bắc hay gọi là Thổ Công, Thổ Địa, Thổ Kỳ, trông bếp núc và đất đai trong nhà; có nơi kể theo truyện người vợ và hai người chồng cùng hóa thành Táo. Ngày 23 tháng Chạp các vị về trời báo chuyện nhà một năm.",
-        "moc": 3
-      },
-      {
+        "ma": 6,
+        "moc": 3,
         "tuongLa": "Thần bếp thì bày lễ ở bếp",
-        "thatRa": "Nhiều nhà Bắc Bộ làm lễ ở bàn thờ gia tiên như nhà bà, cũng có nhà cúng ở bếp. Miễn là chỗ sạch và trang trọng.",
-        "moc": 3
+        "thatRa": "Nhiều chuyên gia khuyên bày ở bàn thờ gia tiên, vì bếp là chỗ đun nấu, chưa đủ trang nghiêm. Không cần lập ban thờ Táo riêng.",
+        "nguon": [
+          {
+            "ten": "VOV",
+            "url": "https://vov.vn/doi-song/cung-ong-cong-ong-tao-nhung-luu-y-cac-gia-dinh-can-biet-474641.vov"
+          },
+          {
+            "ten": "Viet Bao",
+            "url": "https://vietbao.vn/khi-cung-ong-cong-ong-tao-can-kieng-ky-gi-de-gap-may-man-ca-nam-581322.html"
+          }
+        ]
       },
       {
-        "tuongLa": "Lễ cho đúng thì phải mời thầy, đọc sớ",
-        "thatRa": "Lễ trong nhà thì người nhà tự làm được: sắm lễ vừa đủ, thắp hương, khấn bằng lời của mình.",
-        "moc": 4
+        "ma": 7,
+        "moc": 3,
+        "tuongLa": "Mâm cúng ông Táo phải là cỗ mặn thật to",
+        "thatRa": "Thường chỉ cần trà, bánh, kẹo, để Táo quân “ngọt giọng” khi tâu với Ngọc Hoàng. Cỗ mặn không bắt buộc.",
+        "nguon": [
+          {
+            "ten": "VOV",
+            "url": "https://vov.vn/doi-song/cung-ong-cong-ong-tao-nhung-luu-y-cac-gia-dinh-can-biet-474641.vov"
+          }
+        ]
       },
       {
+        "ma": 8,
+        "moc": 4,
+        "tuongLa": "Lễ cho đúng phải mời thầy, đọc sớ",
+        "thatRa": "Lễ Táo quân xưa nay chủ nhà tự khấn Nôm, không cần sớ, vì Táo quân là thần trong nhà.",
+        "nguon": [
+          {
+            "ten": "VnExpress, nhà nghiên cứu Phạm Đình Hải",
+            "url": "https://vnexpress.net/nghi-thuc-cung-ong-tao-4707266.html"
+          }
+        ]
+      },
+      {
+        "ma": 9,
+        "moc": 4,
+        "tuongLa": "Cúng ông Táo là để xin tài lộc",
+        "thatRa": "Lễ Táo là dịp kiểm điểm cuối năm: nhận lỗi, cảm ơn, cầu Táo quân tâu điều tốt. Có nhà nghiên cứu cho rằng cầu phát tài là không đúng ý nghĩa lễ này.",
+        "nguon": [
+          {
+            "ten": "VnExpress, nhà nghiên cứu Phạm Đình Hải",
+            "url": "https://vnexpress.net/nghi-thuc-cung-ong-tao-4707266.html"
+          },
+          {
+            "ten": "Viet Bao",
+            "url": "https://vietbao.vn/khi-cung-ong-cong-ong-tao-can-kieng-ky-gi-de-gap-may-man-ca-nam-581322.html"
+          }
+        ]
+      },
+      {
+        "ma": 10,
+        "moc": 5,
         "tuongLa": "Thả cá chỉ để ông Táo có “ngựa”",
-        "thatRa": "Thả cá còn là phóng sinh: chọn cá khỏe, thả ở chỗ nước sạch, mang túi nilon về.",
-        "moc": 5
+        "thatRa": "Còn một lớp nghĩa nữa là phóng sinh, và lớp này chỉ thành khi cá sống. Cá thả xuống hồ nước mặn có thể chết sau 15 phút.",
+        "nguon": [
+          {
+            "ten": "VTC News",
+            "url": "https://vtcnews.vn/cach-cung-ong-cong-ong-tao-o-3-mien-khac-nhau-the-nao-ar593013.html"
+          },
+          {
+            "ten": "Tiền Phong",
+            "url": "https://tienphong.vn/hau-het-ca-chep-chet-ngua-bung-sau-15-phut-tha-xuong-ho-post1819859.html"
+          }
+        ]
       }
     ],
     "moO": "Mở ở Mốc {n}"
@@ -893,40 +996,36 @@
         "moTa": "Về làng, gặp Na, nhận Sổ Nếp"
       },
       {
-        "ten": "Dọn bàn thờ",
-        "moTa": "Xem ảnh năm ngoái, dọn 7 món"
+        "ten": "Bàn thờ Na đã dọn",
+        "moTa": "Video của Na và ảnh của nhà nói khác nhau"
       },
       {
-        "ten": "Sắm lễ",
-        "moTa": "Đi chợ theo sổ chợ của bà"
+        "ten": "Sạp hàng mã",
+        "moTa": "Sổ chợ nhòe, anh Tú món nào cũng khen"
       },
       {
-        "ten": "Làm mâm",
-        "moTa": "Nấu và bày mâm cùng mẹ"
+        "ten": "Mâm cho ông Táo",
+        "moTa": "Bày ở đâu, mâm gì"
       },
       {
-        "ten": "Làm lễ",
-        "moTa": "Bác Cả đến, thắp hương thay bà"
+        "ten": "Thầy cúng đến muộn",
+        "moTa": "Đợi thầy hay ai khấn"
       },
       {
-        "ten": "Tiễn ông Táo",
-        "moTa": "Thả cá, hóa vàng"
+        "ten": "Ao không như mọi năm",
+        "moTa": "Thả ở đâu, cá chết xử lý sao"
       },
       {
-        "ten": "Kết chương",
-        "moTa": "Bà đếm dấu, mở hộp đồ cũ"
+        "ten": "Sổ tay Nếp",
+        "moTa": "Bà đếm Dấu, mở hộp của ông"
       }
     ],
     "choiDuoc": [
       0,
       1,
-      2,
-      3,
-      4,
-      5,
-      6
+      2
     ],
-    "dangLam": "Ải {n} đang được làm, có ở bản sau.",
+    "dangLam": "Ải {n} đang làm lại, có ở bản sau.",
     "chuaToi": "Qua Ải {n} trước đã nhé.",
     "choiLai": "Chơi lại",
     "choiTiep": "Chơi tiếp",

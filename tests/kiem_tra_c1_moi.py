@@ -1,0 +1,166 @@
+# Kiểm tra Chương 1 bản làm lại (đợt 1, 14/12): Ải 0 từ đầu (hồ sơ, Hòa khí, giao việc mới) → Ải 1 (kiểm bàn thờ Na đã dọn)
+# → Ải 2 (sạp hàng mã), Sổ Nếp (dấu, Góc vỡ lẽ 10 thẻ), bản đồ (Ải 3–6 khóa "đang làm lại"). Chỉ chụp các màn chính.
+# Chạy: python3 tests/kiem_tra_c1_moi.py [laptop|dt]
+import subprocess, sys, time, os, json
+GOC_WEB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from playwright.sync_api import sync_playwright
+
+may = sys.argv[1] if len(sys.argv) > 1 else 'dt'
+thu_muc = GOC_WEB + f'/tests/anh-chup/c1-moi/{may}'
+os.makedirs(thu_muc, exist_ok=True)
+for f in os.listdir(thu_muc): os.remove(os.path.join(thu_muc, f))
+cong = '8791' if may == 'laptop' else '8792'
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', cong, '--directory', GOC_WEB], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+URL = f'http://localhost:{cong}/'
+loi = []
+dem = [0]
+
+
+def chup(pg, ten):
+    dem[0] += 1
+    pg.screenshot(path=f'{thu_muc}/{dem[0]:02d}-{ten}.png')
+
+
+def loai(pg):
+    lop = pg.evaluate("(document.getElementById('c-the')||{}).className || ''")
+    l = [c for c in lop.split() if c.startswith('loai-')]
+    return l[0][5:] if l else '?'
+
+
+def buoc_so(pg):
+    return pg.evaluate("TrangThai.lay().moc.buoc")
+
+
+def choi_kiem(pg):
+    pg.wait_for_timeout(500); chup(pg, 'ai1-ban-tho-bui')
+    if may == 'laptop':   # vuốt thật để lau, có kéo qua bát hương
+        r = pg.locator('.nm-bui').bounding_box()
+        bh = pg.locator('.nm-mon[data-id="bat-huong"]').bounding_box()
+        pg.mouse.move(bh['x'] + bh['width'] / 2, bh['y'] + bh['height'] / 2); pg.mouse.down()
+        for k in range(1, 60):
+            x = r['x'] + r['width'] * (0.1 + 0.8 * ((k % 10) / 10)); y = r['y'] + r['height'] * (0.3 + 0.05 * (k // 10))
+            pg.mouse.move(x, y, steps=2)
+            if not pg.locator('.nm-bui').count(): break
+        pg.mouse.up(); pg.wait_for_timeout(700)
+    else:
+        pg.click('.nm-lau'); pg.wait_for_timeout(700)
+    assert pg.locator('.nm-diem').count() == 6, 'phải có 6 điểm kiểm'
+    DAP = {'1': 'giu', '2': 'giu', '3': 'sua', '4': 'sua', '5': 'bo', '6': 'sua'}
+    for id_, v in DAP.items():
+        pg.locator(f'.nm-diem[data-cho="{id_}"]').click(); pg.wait_for_timeout(250)
+        if id_ in ('6', '1'): pg.click('.nm-hoi'); pg.wait_for_timeout(200)
+        if id_ == '4': chup(pg, 'ai1-the-cho')
+        pg.click(f'.nm-v[data-v="{v}"]'); pg.wait_for_timeout(120)
+        pg.click('.nm-phu .nm-dong'); pg.wait_for_timeout(150)
+    chup(pg, 'ai1-da-kiem-du')
+    pg.click('.nm-album'); pg.wait_for_timeout(300); pg.locator('.nm-anh').nth(1).click(); pg.wait_for_timeout(400); chup(pg, 'ai1-album-loa'); pg.click('.xa-dong')
+    pg.click('.nm-nho'); pg.wait_for_timeout(3000); chup(pg, 'ai1-ba-xem-lai')
+    pg.wait_for_timeout(7000); chup(pg, 'ai1-ket-qua')
+    pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
+
+
+def choi_sap(pg):
+    pg.wait_for_timeout(600); chup(pg, 'ai2-sap')
+    def mon(id_): pg.click(f'.nm-hang[data-id="{id_}"]'); pg.wait_for_timeout(250)
+    mon('B'); chup(pg, 'ai2-the-mon'); pg.click('.nm-them'); pg.wait_for_timeout(200); chup(pg, 'ai2-hoi-mau'); pg.click('.nm-hoi-them [data-c="1"]'); pg.wait_for_timeout(150); pg.click('.nm-phu .nm-dong')
+    mon('D'); pg.click('.nm-them'); pg.wait_for_timeout(150); pg.click('.nm-phu .nm-dong')
+    mon('F'); pg.click('.nm-them'); pg.wait_for_timeout(150); pg.click('.nm-hoi-them [data-c="1"]'); pg.wait_for_timeout(150); pg.click('.nm-phu .nm-dong')
+    mon('G'); pg.click('.nm-hoi-khang'); pg.wait_for_timeout(250); chup(pg, 'ai2-hoi-khang'); pg.click('.nm-phu .nm-dong')
+    pg.click('.nm-khang'); pg.wait_for_timeout(300)
+    pg.click('.nm-tranh'); pg.wait_for_timeout(500); chup(pg, 'ai2-tranh'); pg.click('.nm-phu .nm-dong')
+    pg.click('.nm-gio'); pg.wait_for_timeout(250); chup(pg, 'ai2-gio'); pg.click('.nm-phu .nm-dong')
+    pg.click('.nm-tra'); pg.wait_for_timeout(500); chup(pg, 'ai2-tra-tien')
+    pg.click('.tg-nut-xong'); pg.wait_for_timeout(400)
+
+
+def choi_ai(pg, ten_ai, gioi_han=140):
+    for _ in range(gioi_han):
+        l = loai(pg)
+        i = buoc_so(pg)
+        if os.environ.get("GO"): print("   >", ten_ai, i, l)
+        if l == 'ket-ai':
+            pg.wait_for_timeout(1300); chup(pg, f'{ten_ai}-qua-ai'); return
+        if l in ('mo-dau', 'avatar', 'the-ten', 'nhiem-vu', 'dau-go', 'tin-nhan', 'nhan', 'album'):
+            pg.wait_for_timeout(300)
+            if l == 'album' or (l == 'nhiem-vu' and ten_ai == 'ai0'): chup(pg, f'{ten_ai}-{l}')
+            pg.click('#c-nut')
+            if l == 'nhan': pg.wait_for_timeout(1100)
+        elif l == 'ho-so':
+            pg.fill('#c-ten', 'Mít'); pg.click('#c-form button[type=submit]')
+        elif l == 'hoa-khi':
+            pg.wait_for_timeout(500); chup(pg, 'ai0-hoa-khi'); pg.click('#c-nut')
+        elif l == 'kiem-ban-tho':
+            choi_kiem(pg)
+        elif l == 'sap-hang':
+            choi_sap(pg)
+        elif l == 'na-hoi':
+            dung = pg.locator('.na-hoi .nut-chon').filter(has_text='quy ước' if ten_ai == 'ai1' else 'quẻ Ly')
+            dung.click(); pg.wait_for_timeout(1500); chup(pg, f'{ten_ai}-na-hoi')
+            pg.click('#c-tiep'); pg.wait_for_timeout(100); pg.click('#c-tiep'); pg.wait_for_timeout(200)
+        elif l == 'lat-the':
+            pg.click('.the-lat'); pg.wait_for_timeout(500); chup(pg, f'{ten_ai}-lat-the-{i}')
+            pg.click('#c-nut'); pg.wait_for_timeout(300)
+        elif l == 'cham-dau':
+            pg.wait_for_timeout(1300); chup(pg, f'{ten_ai}-cham-dau'); pg.click('#c-nut')
+        elif l == 'chon':
+            pg.locator('.nut-chon').first.click()
+            pg.wait_for_timeout(200); pg.click('#c-tiep'); pg.click('#c-tiep'); pg.wait_for_timeout(150); pg.click('#c-tiep'); pg.click('#c-tiep')
+        else:
+            nut_di = pg.locator('#c-nut-di')
+            if l == 'di' and not nut_di.is_visible():
+                pg.wait_for_timeout(500); continue
+            if nut_di.is_visible():
+                pg.wait_for_timeout(250)
+                if pg.locator('#c-dau-sang').count():
+                    pg.locator('#c-dau-sang').click(force=True); pg.wait_for_timeout(1600)
+                    pg.locator('#c-san').click(position={'x': 30, 'y': 200}); pg.wait_for_timeout(200)
+                    if buoc_so(pg) == i: pg.locator('#c-san').click(position={'x': 30, 'y': 200})
+                else:
+                    try: nut_di.click(timeout=1500)
+                    except Exception: pass
+                    pg.wait_for_timeout(2600)
+            elif pg.locator('#c-dau-sang').count():
+                pg.locator('#c-dau-sang').click(force=True); pg.wait_for_timeout(300); pg.click('#c-tiep'); pg.click('#c-tiep')
+            elif pg.locator('#c-tiep').count():
+                pg.click('#c-tiep'); pg.wait_for_timeout(60)
+                if buoc_so(pg) == i and loai(pg) == l: pg.click('#c-tiep')
+            else:
+                raise Exception(f'Không biết làm gì ở bước {i} ({l})')
+        pg.wait_for_timeout(250)
+    raise Exception('quá nhiều bước')
+
+
+with sync_playwright() as p:
+    tr = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    if may == 'laptop':
+        pg = tr.new_page(viewport={'width': 1440, 'height': 900})
+    else:
+        pg = tr.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+    pg.on('pageerror', lambda e: loi.append('JS ' + str(e)))
+    pg.on('console', lambda m: loi.append('console ' + m.text) if m.type == 'error' and 'fonts' not in m.text else None)
+    pg.on('response', lambda r: loi.append(f'{r.status} {r.url}') if r.status >= 400 and 'favicon' not in r.url else None)
+    pg.goto(URL + '#kham-pha'); pg.wait_for_timeout(300)
+    # bản lưu cũ (v2) phải được đổi sang v3: giữ hồ sơ và xu, xóa tiến độ chương
+    pg.evaluate("localStorage.setItem('nepviet.choi.v1', JSON.stringify({v: 2, player: null, xu: 77, doDo: ['khan-vang'], moc: {dang: 5, buoc: 3, xong: [0,1,2,3,4]}, dau: {hieu: ['H1'], hoi: [], giu: []}, so: [{chu: 'cũ', nhan: 'nha', moc: 1}], tui: [], sao: {1: 3}, loi: {}}))")
+    pg.evaluate("sessionStorage.setItem('nepviet.moCong','1')")
+    pg.goto(URL + '?x=1#kham-pha/c1'); pg.wait_for_timeout(1200)
+    t = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay())"))
+    assert t['v'] == 3 and t['xu'] == 77 and t['moc']['xong'] == [] and t['doDo'] == ['khan-vang'] and not t['so'], t
+    pg.locator('.nhan-ai').click(); pg.wait_for_timeout(1200)
+    for so in range(0, 3):
+        choi_ai(pg, f'ai{so}')
+        t = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay())"))
+        print(f'Ải {so}: xu', t['xu'], 'sao', t['sao'], 'dau', t['dau'], 'c1', json.dumps(t['c1'], ensure_ascii=False)[:400])
+        if so < 2:
+            pg.click('#c-sau'); pg.wait_for_timeout(1500)
+    assert 'Ải 3 đang làm lại' in pg.locator('.ka-chua').text_content(), 'Ải 3 phải báo đang làm lại'
+    pg.click('#c-sau'); pg.wait_for_timeout(1500); chup(pg, 'ban-do')
+    pg.click('#kp-so'); pg.wait_for_timeout(400); chup(pg, 'so-nep')
+    pg.locator('.goc-vo-le').scroll_into_view_if_needed(); pg.locator('.goc-vo-le .vl').first.click(); pg.wait_for_timeout(400); chup(pg, 'so-nep-vo-le')
+    print('Góc vỡ lẽ mở:', pg.locator('.goc-vo-le .vl').count(), '/ 10')
+    so = json.loads(pg.evaluate("JSON.stringify(TrangThai.lay().so.map(d => d.nhan + ' | ' + d.chu))"))
+    print('Sổ Nếp:', *so, sep='\n  ')
+    tr.close()
+srv.terminate()
+print('LỖI:' if loi else 'không có lỗi', *loi, sep='\n')

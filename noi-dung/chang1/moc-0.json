@@ -425,13 +425,22 @@
     {
       "loai": "dau-go",
       "tieuDe": "Sổ Nếp và Dấu Nếp",
-      "moTa": "Chạm vật hoặc nói chuyện để thêm bằng chứng vào Sổ Nếp. Chọn cách làm đúng để nhận Dấu Nếp.",
+      "moTa": "Mỗi ải có tối đa ba Dấu, bà đóng ở cuối ải chứ không chấm từng thao tác. Không ai bị trượt: thiếu dấu nào thì chơi lại ải đó.",
       "nut": "Con nhớ rồi ạ"
     },
     {
       "loai": "ghi-so",
       "nhan": "bia",
       "chu": "Sổ của {ten}, quê nội {queNoi}"
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Nhà đông người, mỗi người một ý. Làm sao cho đúng mà cả nhà vẫn vui."
+    },
+    {
+      "loai": "hoa-khi",
+      "nut": "Con hiểu rồi ạ"
     },
     {
       "loai": "ke",
@@ -467,24 +476,23 @@
       "loai": "noi",
       "ai": "ba",
       "cam": "nghiem",
-      "chu": "Mai là hăm ba. Việc đầu tiên là dọn bàn thờ cho sạch, chiều nay làm luôn."
+      "chu": "Mai là hăm ba. Chiều nay dọn bàn thờ nhé."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "chu": "Em dọn giúp từ trưa rồi! Em làm theo video, chuẩn luôn."
     },
     {
       "loai": "noi",
       "ai": "ba",
-      "chu": "Cô Thu có chụp ảnh bàn thờ năm ngoái. Cháu xem ảnh rồi hãy dọn."
-    },
-    {
-      "loai": "noi",
-      "ai": "ba",
-      "cam": "cuoi",
-      "chu": "Khăn lau để ở bàn, hỏi mẹ lấy nước."
+      "chu": "Thế cháu kiểm lại xem có đúng nếp nhà mình không. Bà mệt, chỉ trả lời cháu được dăm câu thôi."
     },
     {
       "loai": "nhiem-vu",
       "nhan": "Việc tiếp theo",
-      "tieuDe": "Ải 1 · Dọn bàn thờ",
-      "chu": "Dọn bàn thờ cho sạch. Xem lại ảnh năm ngoái trước khi lau.",
+      "tieuDe": "Ải 1 · Kiểm lại bàn thờ",
+      "chu": "Kiểm lại bàn thờ Na đã dọn. Bà chỉ trả lời được 3 câu.",
       "nut": "Nhận việc"
     },
     {

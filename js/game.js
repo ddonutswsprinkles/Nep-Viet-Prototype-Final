@@ -72,6 +72,7 @@
           '<a class="nut-icon" href="#kham-pha/c1" aria-label="' + esc(C.thanhTren.tamNghi) + '">' + bt('ve') + '</a>' +
           '<div class="choi-ten"><span>Chương 1 · Ải ' + M.so + '</span><b>' + esc(M.ten) + '</b></div>' +
           (M.dongHo ? '<span class="choi-gio" id="c-gio" title="' + esc(C.thanhTren.gio) + '"></span>' : '') +
+          '<span class="choi-hk" id="c-hk" hidden></span>' +
           (window.AmThanh ? '<button class="nut-icon" id="c-am" type="button"></button>' : '') +
           '<button class="nut-icon" id="c-mo-so" type="button" aria-label="' + esc(C.thanhTren.moSo) + '">' + bt('so') + '</button>' +
         '</header>' +
@@ -83,6 +84,7 @@
         '<div class="the-choi" id="c-the"></div>' +
       '</div>';
     canhDangHien = null; lopHien = null; nguoiHien = null; DI = null;
+    veHoaKhi();
     $('c-mo-so').addEventListener('click', moSo);
     if ($('c-am')) {
       veNutAm();
@@ -99,6 +101,20 @@
       theoDoiCo = new ResizeObserver(function () { datKhung(khungHien, true); });
       theoDoiCo.observe($('c-san'));
     }
+  }
+
+  // ---------- Thanh Hòa khí (Chương 1 bản làm lại): 3 nấc, hiện sau khi bà giới thiệu ở Ải 0 ----------
+  function chamHoaKhi(n) {
+    return '<span class="hk-cham" aria-hidden="true">' + [0, 1, 2].map(function (i) { return '<i' + (i < n ? '' : ' class="tat"') + '></i>'; }).join('') + '</span>';
+  }
+  function veHoaKhi(moi) {
+    var el = $('c-hk'), s = TrangThai.c1();
+    if (!el || !C.hoaKhi) return;
+    el.hidden = !s.biet;
+    el.innerHTML = '<small>' + esc(C.hoaKhi.ten) + '</small>' + chamHoaKhi(s.hk);
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', C.hoaKhi.nac.replace('{n}', s.hk));
+    if (moi) { el.classList.remove('moi'); void el.offsetWidth; el.classList.add('moi'); }
   }
 
   // ---------- Cảnh và máy quay ----------
@@ -588,10 +604,10 @@
   }
 
   // Thẻ đặt giữa màn (giao việc, nhận đồ, album…) thay vì hộp thoại dưới đáy
-  var GIUA = { 'mo-dau': 1, 'tin-nhan': 1, 'nhan': 1, 'album': 1, 'dau-go': 1, 'dong-dau': 1, 'nhiem-vu': 1, 'anh-moi': 1, 'dem-dau': 1 };
+  var GIUA = { 'hoa-khi': 1, 'lat-the': 1, 'cham-dau': 1, 'mo-dau': 1, 'tin-nhan': 1, 'nhan': 1, 'album': 1, 'dau-go': 1, 'dong-dau': 1, 'nhiem-vu': 1, 'anh-moi': 1, 'dem-dau': 1 };
   // Bước là trò chơi phủ kín sân khấu (ẩn thẻ hộp thoại)
   var TRO = { 'don-ban-tho': 1, 'chon-do': 1, 'chon-ca': 1, 'nau': 1, 'bay-mam': 1, 'kiem-le': 1, 'thap-huong': 1, 'khan': 1, 'cam-huong': 1,
-    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1, 'mo-hop': 1 };
+    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1, 'mo-hop': 1, 'kiem-ban-tho': 1, 'sap-hang': 1 };
 
   function veBuoc() {
     var t = T(), i = t.moc.buoc, b = M.buoc[i];
@@ -707,7 +723,7 @@
     'so-nep': 'anh/vat/so-nep.webp', 'chau-nuoc': 'anh/vat/chau-nuoc.webp', 'khan': 'anh/vat/khan.webp',
     'so-cho': 'anh/vat/so-cho.webp', 'phong-bi': 'anh/vat/phong-bi.webp', 'tap-de': 'anh/vat/tap-de.webp',
     'mu-vang-ma': 'anh/vat/mu-dung.webp', 'tui-ca': 'anh/vat/tui-ca.webp', 'tui-qua': 'anh/vat/tui-qua.webp', 'vang-ma': 'anh/vat/vang-ma.webp',
-    'hop-cu': 'anh/vat/hop-cu.webp', 'giay-viec': 'anh/vat/giay-viec.webp', 'thuoc-go': 'anh/vat/thuoc-go.webp', 'giay-ghi-do': 'anh/vat/giay-ghi-do.webp'
+    'hop-cu': 'anh/vat/hop-cu.webp', 'tui-le': 'anh/vat/vang-ma.webp', 'giay-viec': 'anh/vat/giay-viec.webp', 'thuoc-go': 'anh/vat/thuoc-go.webp', 'giay-ghi-do': 'anh/vat/giay-ghi-do.webp'
   };
   function hinhVat(id) {
     return ANH_VAT[id] ? '<img class="anh-vat" src="' + ANH_VAT[id] + '" alt="" draggable="false">' : (HINH_VAT[id] || '');
@@ -1253,25 +1269,113 @@
       $('c-nut').addEventListener('click', tiep);
     },
 
+    // ---------- Chương 1 bản làm lại: trò ở nep-moi.js, thẻ ở đây ----------
+    'kiem-ban-tho': function (b) { NepMoi.kiemBanTho(moTro(), b, cbTro()); },
+    'sap-hang': function (b) { NepMoi.sapHang(moTro(), b, cbTro()); },
+
+    // Bà giới thiệu thanh Hòa khí (Ải 0): từ đây thanh nằm ở góc trên suốt chương
+    'hoa-khi': function (b, the) {
+      var s = TrangThai.c1(), K = C.hoaKhi;
+      s.biet = true; TrangThai.luu(); veHoaKhi(true);
+      the.innerHTML = '<div class="nhiem-vu the-hoa-khi"><p class="nhan-nho">' + esc(K.nhan) + '</p><h3>' + esc(K.ten) + '</h3>' + chamHoaKhi(s.hk) +
+        '<p>' + esc(K.moTa) + '</p></div><button class="nut-do-lon" id="c-nut" type="button">' + esc(b.nut) + bt('mui-ten') + '</button>';
+      $('c-nut').addEventListener('click', tiep);
+    },
+
+    // Na hỏi "vì sao" cuối ải: chọn 1 trong 3 đáp án (xáo thứ tự). Đúng hay sai bà đều giải thích rồi đi tiếp.
+    'na-hoi': function (b, the) {
+      var s = TrangThai.c1(), thu = NepMoi.xao(b.dap.map(function (d, k) { return k; }));
+      the.classList.add('hop-thoai');
+      the.innerHTML = theTen('na') + '<p class="loi">' + esc(thay(b.cau)) + '</p><div class="lua-chon na-hoi">' + thu.map(function (k) {
+        return '<button type="button" class="nut-chon" data-k="' + k + '">' + esc(thay(b.dap[k].chu)) + '</button>';
+      }).join('') + '</div>' + chanThe(false);
+      var dau = the.querySelector('.nut-chon');
+      if (dau) dau.focus({ preventScroll: true });
+      the.onclick = function (e) {
+        var n = e.target.closest('.nut-chon');
+        if (!n || n.disabled || !the.contains(n)) return;
+        e.stopPropagation();
+        var dung = !!b.dap[+n.getAttribute('data-k')].dung;
+        s.na[M.so] = dung; TrangThai.luu();
+        the.querySelectorAll('.nut-chon').forEach(function (x) {
+          x.disabled = true;
+          if (b.dap[+x.getAttribute('data-k')].dung) x.classList.add('dung'); else if (x === n) x.classList.add('sai');
+        });
+        if (dung && window.AmThanh) AmThanh.phat('dung');
+        setTimeout(function () { datNguoi('ba', dung ? 'cuoi' : null); loiCho(the, 'ba', thay(b.giai)); }, 1100);
+      };
+    },
+
+    // Lật thẻ vỡ lẽ: mặt trước là lựa chọn của người chơi (b.the[].theo: đường dẫn trong TrangThai.c1()), mặt sau là sự thật và nguồn.
+    // Thẻ vào Góc vỡ lẽ ngay khi hiện, kể cả khi bấm Bỏ qua.
+    'lat-the': function (b, the) {
+      var s = TrangThai.c1(), V = C.voLe, ds = oVoLe(), k = 0;
+      function giaTri(duong) { return String(duong || '').split('.').reduce(function (o, p) { return o == null ? o : o[p]; }, s); }
+      function ve() {
+        var x = b.the[k], o = ds.filter(function (d) { return d.ma === x.ma; })[0] || {}, chon = x.chon[giaTri(x.theo)] || x.chon.mac || '';
+        var cuoi = k === b.the.length - 1;
+        TrangThai.moVoLe(x.ma, chon);
+        var mo = Object.keys(s.voLe).length;
+        the.innerHTML = '<p class="nhan-nho">' + esc(V.nhan) + ' · ' + esc(C.soNep.moO.replace('{n}', o.moc)) + '</p>' +
+          '<button type="button" class="the-lat" aria-pressed="false"><span class="tl-truoc"><small>' + esc(V.banChon) + '</small><b>' + esc(chon) + '</b>' +
+            '<em>' + esc(V.chamLat) + '</em></span><span class="tl-sau"><small>' + esc(V.hoaRa) + '</small><b>' + esc(o.thatRa || '') + '</b>' +
+            '<em>' + esc(V.daThem.replace('{n}', mo).replace('{tong}', ds.length)) + '</em></span></button>' +
+          '<p class="tl-nguon" hidden>' + esc(V.nguon) + ': ' + (o.nguon || []).map(function (n) {
+            return '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.ten) + '</a>';
+          }).join(', ') + '</p>' +
+          '<button class="nut-do-lon" id="c-nut" type="button">' + esc(V.boQua) + bt('mui-ten') + '</button>';
+        var lat = the.querySelector('.the-lat'), nut = $('c-nut');
+        lat.addEventListener('click', function (e) {
+          e.stopPropagation();
+          lat.setAttribute('aria-pressed', String(lat.getAttribute('aria-pressed') !== 'true'));
+          the.querySelector('.tl-nguon').hidden = false;
+          nut.innerHTML = esc(cuoi ? V.tiep : V.theSau) + bt('mui-ten');
+          if (window.AmThanh) AmThanh.phat('tich');
+        });
+        nut.addEventListener('click', function (e) { e.stopPropagation(); if (cuoi) tiep(); else { k++; ve(); } });
+        lat.focus({ preventScroll: true });
+      }
+      ve();
+    },
+
+    // Bà đóng Dấu cuối ải theo lựa chọn của người chơi (NepMoi.cham). Sổ Nếp ghi các dòng có nhãn phạm vi.
+    'cham-dau': function (b, the) {
+      var co = NepMoi.cham(M.so, TrangThai.c1()).map(function (d) { return d.ma; });
+      b.dau.forEach(function (d) { if (co.indexOf(d.ma) >= 0) TrangThai.nhanDau(d.loai, d.ma); });
+      b.ghi.forEach(function (g) { TrangThai.ghiSo(thay(g.chu), g.nhan, M.so); });
+      the.innerHTML = '<div class="trang-so cham-dau"><p class="nhan-nho">' + esc(C.soNep.tieuDe) + ' · ' + esc(b.nhan) + '</p><h3>' + esc(b.tieuDe) + '</h3>' +
+        '<ul class="cd-dau">' + b.dau.map(function (d) {
+          var D = C.dau[d.loai], c = co.indexOf(d.ma) >= 0;
+          return '<li class="' + (c ? 'co' : 'chua') + '">' + conDau(D.ten, D.mau, c) + '<div><b>Dấu ' + esc(D.ten) + '</b><span>' + esc(c ? d.co : d.thieu) + '</span></div></li>';
+        }).join('') + '</ul><ul class="so-dong cd-ghi">' + b.ghi.map(function (g) {
+          return '<li><span class="nhan-so ns-' + esc(g.nhan) + '">' + esc(C.nhanSo[g.nhan] || g.nhan) + '</span>' + esc(thay(g.chu)) + '</li>';
+        }).join('') + '</ul></div>' +
+        '<button class="nut-do-lon" id="c-nut" type="button">' + esc(b.nut) + bt('mui-ten') + '</button>';
+      if (co.length && window.AmThanh) AmThanh.phat('dung');
+      nhaySo(600);
+      $('c-nut').addEventListener('click', tiep);
+    },
+
     // Màn qua ải (theo mockup màn 11): dấu đã nhận, bà khen mấy sao, xu và kim cương
     'ket-ai': function (b, the) {
       var t = T(), K = (NV().KH && NV().KH.chuong1) || {};
       var kq = t.ketQua;
       if (!kq || kq.so !== M.so) {
-        var sao = b.chamSao ? TrangThai.saoTheoLoi(M.so) : 0;
+        var sao = b.chamSao ? (b.maDau ? Math.max(1, Math.round(3 * b.maDau.filter(coDau).length / b.maDau.length)) : TrangThai.saoTheoLoi(M.so)) : 0;
         var them = TrangThai.xongAi(M.so, sao, b.xuMoiSao || 0, b.kcBaSao || 0, b.xuCoDinh || 0);
         kq = t.ketQua = { so: M.so, sao: sao, xu: them.xu, kc: them.kc };
         TrangThai.luu();
       }
       var sau = M.so + 1, coSau = (K.choiDuoc || []).indexOf(sau) >= 0;
       var D = b.dau && C.dau[b.dau];
-      var soVoLe = oVoLe().filter(function (o) { return o.moc === M.so; }).length;
+      var vl = TrangThai.c1().voLe, soVoLe = oVoLe().filter(function (o) { return o.moc === M.so && vl[o.ma] != null; }).length;
       var thuong = (kq.xu ? '<span>' + KhamPha.XU + '+' + kq.xu + ' xu</span>' : '') + (kq.kc ? '<span>' + KhamPha.KC + '+' + kq.kc + ' kim cương</span>' : '');
       the.innerHTML = '<div class="ket-ai"><p class="nhan-nho">Qua ải ' + M.so + '</p><h2>' + esc(C.soNep.cuaBan.replace('{ten}', 'bạn')) + '</h2>' +
         '<div class="ka-khung"><div class="ka-trai"><h3>' + esc(b.chuong) + '</h3><div class="ka-anh">' +
           '<img src="' + esc(b.anh) + '" alt="">' + '</div><p>' + esc(thay(b.chu)) + '</p></div>' +
-        '<div class="ka-phai"><h3>' + esc(D ? b.daNhan : b.chuaDau) + '</h3>' +
-          (D ? '<div class="ka-dau">' + conDau(D.ten, D.mau, true) + '</div>' : '<div class="ka-dau ka-bia">' + hinhVat('so-nep') + '</div>') +
+        '<div class="ka-phai"><h3>' + esc(b.maDau || D ? b.daNhan : b.choDau || b.chuaDau) + '</h3>' +
+          (b.maDau ? '<div class="ka-dau ka-nhieu">' + b.maDau.map(function (ma) { var D2 = C.dau[LOAI_DAU[ma.charAt(0)]]; return conDau(D2.ten, D2.mau, coDau(ma)); }).join('') + '</div>' :
+            D ? '<div class="ka-dau">' + conDau(D.ten, D.mau, true) + '</div>' : '<div class="ka-dau ka-bia">' + hinhVat(b.choDau ? 'tui-le' : 'so-nep') + '</div>') +
           (b.chamSao ? '<p class="ka-sao">' + esc(b.baKhen[3 - kq.sao] || '') + '</p>' + KhamPha.hangSao(kq.sao) : '') +
           (thuong ? '<p class="ka-thuong">' + thuong + '</p>' : '<p class="ka-thuong nho">' + esc(b.daNhanThuong) + '</p>') +
           linkCamNang(b) +
@@ -1288,6 +1392,9 @@
       });
     }
   };
+
+  var LOAI_DAU = { H: 'hieu', Q: 'hoi', G: 'giu' };
+  function coDau(ma) { var d = T().dau; return ['hieu', 'hoi', 'giu'].some(function (k) { return d[k].indexOf(ma) >= 0; }); }
 
   function nhaySo(cho) {
     setTimeout(function () { var nut = $('c-mo-so'); if (!nut) return; nut.classList.remove('nhay'); void nut.offsetWidth; nut.classList.add('nhay'); }, cho || 0);
@@ -1324,6 +1431,7 @@
       if (da.indexOf(d.id) >= 0) return;
       da.push(d.id);
       TrangThai.ghiSo(thay(d.ghi), d.nhan || 'nha', M.so);
+      if (d.manh) TrangThai.nhatManh(d.manh);
       if (da.length === diem.length && a.tong) TrangThai.ghiSo(thay(a.tong), 'nha', M.so);
       TrangThai.luu();
       NV().toast(C.daGhiSo.replace('{chu}', thay(da.length === diem.length && a.tong ? a.tong : d.ghi)));
@@ -1405,7 +1513,14 @@
         nhaySo(300);
         return truoc;
       },
-      xong: function () { tiep(); }
+      xong: function () { tiep(); },
+      // Chương 1 bản làm lại (nep-moi.js)
+      c1: function () { return TrangThai.c1(); },
+      luu: function () { TrangThai.luu(); },
+      ghiSo: function (chu, nhan) { var c = thay(chu); TrangThai.ghiSo(c, nhan, M.so); NV().toast(C.daGhiSo.replace('{chu}', c)); nhaySo(0); },
+      nhanTui: function (id, ten) { TrangThai.nhanTui(id, ten); nhaySo(300); },
+      matHoaKhi: function (n) { var con = TrangThai.matHoaKhi(n); veHoaKhi(true); NV().toast(C.hoaKhi.mat); return con; },
+      xemAnh: function (a, sau) { moAnh(a, '', sau, true); }
     };
   }
   // Màn qua ải: liên kết sang trang cẩm nang liên quan (bước có "camNang": số trang)
@@ -1459,7 +1574,7 @@
         return '<li><span class="nhan-so ns-' + esc(d.nhan) + '">' + esc(C.nhanSo[d.nhan] || d.nhan) + '</span>' + esc(d.chu) + '</li>';
       }).join('') + '</ul>' : '<p class="mo-ta">' + esc(S.trong) + '</p>';
       // Trang sổ chợ của bà (nhận ở cuối Ải 1): dòng đã mua được gạch, kèm số tiền còn trong phong bì
-      if (t.tui.some(function (v) { return v.id === 'so-cho'; }) || (t.cho && t.cho.da.length)) {
+      if (t.cho && t.cho.da.length) {
         var ch = choHienTai();
         html += '<div class="so-trang-cho">' + TroNho.giaySoCho({ C: C, cho: choHienTai }) +
           '<p class="so-phong-bi">' + hinhVat('phong-bi') + '<span>' + esc(C.soCho.phongBi) + ' · ' + esc(C.soCho.con.replace('{tien}', TroNho.tien(ch.con))) + '</span></p></div>';
@@ -1471,14 +1586,16 @@
             return '<li>' + (xem ? '<button type="button" class="so-xem-vat" data-vat="' + esc(v.id) + '">' + trong + '<em>' + esc(S.nutXem) + '</em></button>' : trong) + '</li>';
           }).join('') + '</ul>';
       }
-      // Góc vỡ lẽ: qua ải nào thì ô của ải đó mở; chạm ô đã mở để lật xem "Thật ra"
-      var the9 = oVoLe(), daMo = the9.filter(function (o) { return t.moc.xong.indexOf(o.moc) >= 0; }).length;
-      html += '<h3 id="c-so-vo-le">' + esc(S.gocVoLe) + ' · ' + daMo + '/' + the9.length + '</h3><p class="mo-ta">' + esc(S.gocVoLeMoTa) + '</p><div class="goc-vo-le">' +
-        the9.map(function (o) {
-          if (t.moc.xong.indexOf(o.moc) < 0) return '<div>' + bt('khoa') + '<span>' + esc(S.moO.replace('{n}', o.moc)) + '</span></div>';
+      // Góc vỡ lẽ: thẻ nào đã lật ở cuối ải thì ô đó mở; chạm ô đã mở để lật xem "Hóa ra" và nguồn
+      var the10 = oVoLe(), vl = TrangThai.c1().voLe, daMo = the10.filter(function (o) { return vl[o.ma] != null; }).length;
+      html += '<h3 id="c-so-vo-le">' + esc(S.gocVoLe) + ' · ' + daMo + '/' + the10.length + '</h3><p class="mo-ta">' + esc(S.gocVoLeMoTa) + '</p><div class="goc-vo-le">' +
+        the10.map(function (o) {
+          if (vl[o.ma] == null) return '<div>' + bt('khoa') + '<span>' + esc(S.moO.replace('{n}', o.moc)) + '</span></div>';
           return '<button type="button" class="vl" aria-expanded="false"><small>' + esc(S.moO.replace('{n}', o.moc)) + '</small>' +
             '<span class="vl-tuong"><b>' + esc(S.tuongLa) + ':</b> ' + esc(o.tuongLa) + '</span>' +
-            '<span class="vl-that"><b>' + esc(S.thatRa) + ':</b> ' + esc(thay(o.thatRa || '')) + '</span></button>';
+            (vl[o.ma] ? '<span class="vl-chon"><b>' + esc(S.banChon) + ':</b> ' + esc(vl[o.ma]) + '</span>' : '') +
+            '<span class="vl-that"><b>' + esc(S.hoaRa) + ':</b> ' + esc(o.thatRa) +
+              '<small>' + esc(S.nguon) + ': ' + esc((o.nguon || []).map(function (n) { return n.ten; }).join(', ')) + '</small></span></button>';
         }).join('') + '</div>';
       html += '</div>';
     }

@@ -56,8 +56,10 @@
   var TEN_ANH = { 'nam-ngoai': 'Bàn thờ Tết năm ngoái', 'hai-nam': 'Bàn thờ Tết hai năm trước', 'ong-khoi': 'Ông Khôi đứng cạnh bàn thờ, bút chì cài túi áo',
     'mam-nam-ngoai': 'Mâm cúng ông Táo năm ngoái: xôi gấc, gà luộc ở giữa, giò bên trái, canh bên phải, chén nước phía trước',
     'mam-hai-nam': 'Mâm cúng ông Táo hai năm trước, bày y hệt năm ngoái' };
+  // kieu có thể kèm biến thể sau dấu ~ (bản làm lại Ải 1): 'nam-ngoai~can' chụp cận mất hai bên, 'hai-nam~loa' lóa đèn, 'ong-khoi~o' ảnh cũ ố một góc
   function anh(kieu, nho) {
-    return '<div class="anh-chup kieu-' + esc(kieu) + (nho ? ' nho' : '') + '"><img src="anh/album/' + esc(kieu) + '.webp" alt="' + esc(TEN_ANH[kieu] || '') + '"' +
+    var p = String(kieu).split('~'), tep = p[0];
+    return '<div class="anh-chup kieu-' + esc(tep) + (p[1] ? ' bien-' + esc(p[1]) : '') + (nho ? ' nho' : '') + '"><img src="anh/album/' + esc(tep) + '.webp" alt="' + esc(TEN_ANH[tep] || '') + '"' +
       (nho ? ' loading="lazy"' : '') + ' draggable="false"></div>';
   }
 

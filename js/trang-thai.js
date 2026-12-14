@@ -26,7 +26,7 @@
 
   function moi() {
     return {
-      v: 2,
+      v: 3,
       player: null,
       ban: 'bac',
       moc: { dang: 0, buoc: 0, xong: [] },
@@ -42,9 +42,15 @@
       doDo: [],
       dienMao: null,
       nhaBay: [],
-      daDoc: []
+      daDoc: [],
+      c1: c1Moi()
     };
   }
+  // Chương 1 bản làm lại (14/12): hk Hòa khí 0–3, biet đã giới thiệu Hòa khí, m1…m6 lựa chọn từng ải,
+  // na[so] trả lời đúng câu "vì sao" của Na, voLe[ma] chữ mặt trước của thẻ vỡ lẽ đã lật
+  function c1Moi() { return { hk: 3, biet: false, na: {}, voLe: {} }; }
+  // Khóa tiến độ Chương 1 cũ: đổi sang bản làm lại thì xóa các khóa này, giữ hồ sơ, avatar, xu, đồ đã mua, Nhà
+  var KHOA_CHUONG = ['moc', 'dau', 'manh', 'so', 'vat', 'sao', 'loi', 'tui', 'cho', 'ketQua', 'loiTro', 'daDiem', 'daXemAnh', 'chon'];
 
   var tt = null;
 
@@ -54,8 +60,15 @@
       if (s) {
         var d = JSON.parse(s);
         var m = moi();
-        if (d && d.v === 2) {
+        if (d && d.v === 3) {
           Object.keys(m).forEach(function (k) { if (d[k] === undefined) d[k] = m[k]; });
+          return d;
+        }
+        // Bản lưu v2 (Chương 1 cốt truyện cũ): xóa tiến độ chương, giữ phần còn lại
+        if (d && d.v === 2) {
+          KHOA_CHUONG.forEach(function (k) { delete d[k]; });
+          Object.keys(m).forEach(function (k) { if (d[k] === undefined) d[k] = m[k]; });
+          d.v = 3;
           return d;
         }
         // Bản lưu cũ (v1, câu chuyện 8 mốc): giữ hồ sơ và avatar, tiến độ chơi lại theo kịch bản mới
@@ -134,6 +147,11 @@
       for (var i = 0; i < t.tui.length; i++) if (t.tui[i].id === id) return;
       t.tui.push({ id: id, ten: ten }); luu();
     },
+    c1: function () { var t = lay(); if (!t.c1) t.c1 = c1Moi(); return t.c1; },
+    // Thẻ vỡ lẽ đã lật (mã 1–10), chu: lựa chọn của người chơi ở mặt trước
+    moVoLe: function (ma, chu) { var c = this.c1(); c.voLe[ma] = chu || ''; luu(); },
+    // Mất n nấc Hòa khí (không dưới 0). Trả về số nấc còn lại.
+    matHoaKhi: function (n) { var c = this.c1(); c.hk = Math.max(0, c.hk - (n || 1)); luu(); return c.hk; },
     ghiSo: function (chu, nhan, moc) {
       var t = lay();
       for (var i = 0; i < t.so.length; i++) if (t.so[i].chu === chu && t.so[i].moc === moc) return;

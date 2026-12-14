@@ -1,40 +1,17 @@
 {
-  "trangThai": "da-duyet",
+  "trangThai": "cho-duyet",
   "so": 1,
-  "ten": "Dọn bàn thờ",
+  "ten": "Bàn thờ Na đã dọn",
   "thoiGian": "Chiều 22 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 1 theo file Hướng dẫn cách chơi Chặng 01. Ảnh album là ALB-01..03, trò dọn dùng NEN-06 và VAT-01 (js/ban-tho.js), khớp đáp án: ảnh ở giữa, bát hương trước ảnh, nến hai bên, hoa phải, quả trái (người đứng nhìn; tranh NEN-06, ALB-01, 02 đã lật ngang 08/12 cho đúng đông bình tây quả), nước phía trước, bút chì cạnh chân khung ảnh. Sao tính theo số lần đặt sai: 0 lần 3 sao, 1–2 lần 2 sao, nhiều hơn 1 sao.",
+  "ghiChu": "Bản làm lại 14/12 theo bản thiết kế Chặng 1 của nhóm (Mốc 1). Lời thoại, 6 chỗ, câu Na hỏi lấy nguyên văn bản thiết kế; câu do Claude viết ghi ở DUYET.md mục N. Bàn thờ ghép từ ban-tho-trong.webp và các vật rời (tọa độ % khung 1680×877, x giữa món, y đáy món, w bề ngang %, r rộng chia cao); na: bàn thờ Na đã dọn, dung: sau khi bà xem lại, them: chỉ có ở bản Na dọn. cho: 6 điểm kiểm, x y là tâm điểm sáng. Dấu chấm ở js/nep-moi.js (NepMoi.cham).",
   "canh": {
     "gian-nha-chinh": {
       "anh": "anh/nen/c1-gian-nha.webp",
       "ten": "Gian nhà chính",
-      "khung": [
-        50,
-        50,
-        1
-      ],
-      "hieuUng": [
-        "bui"
-      ],
-      "khoi": [
-        47.5,
-        28
-      ],
+      "khung": [50, 50, 1],
+      "hieuUng": ["bui"],
+      "khoi": [47.5, 28],
       "amThanh": "nha"
-    },
-    "bua-toi": {
-      "anh": "anh/nen/c1-gian-nha-toi.webp",
-      "ten": "Bữa cơm tối",
-      "khung": [
-        50,
-        50,
-        1
-      ],
-      "khoi": [
-        47.5,
-        28
-      ],
-      "amThanh": "toi"
     }
   },
   "buoc": [
@@ -42,198 +19,174 @@
       "loai": "nhiem-vu",
       "canh": "gian-nha-chinh",
       "nhan": "Chương 1 · Ải 1",
-      "tieuDe": "Dọn bàn thờ",
-      "chu": "Chiều 22 tháng Chạp. Dọn bàn thờ cho sạch. Xem lại ảnh năm ngoái trước khi lau.",
+      "tieuDe": "Bàn thờ Na đã dọn",
+      "chu": "Chiều 22 tháng Chạp. Kiểm lại bàn thờ Na đã dọn. Bà chỉ trả lời được 3 câu.",
       "nut": "Bắt đầu"
     },
     {
       "loai": "ke",
-      "chu": "Mẹ Mai bưng ra một chậu nước ấm, vắt chiếc khăn lên thành chậu.",
-      "nguoi": "me"
+      "nguoi": "na",
+      "chu": "Na đứng cạnh bàn thờ, tay cầm điện thoại đang mở video."
     },
     {
       "loai": "noi",
-      "ai": "me",
-      "chu": "Xem ảnh cô Thu gửi trước đã con. Mẹ không nhớ hết chỗ để đâu, nhưng ảnh thì nhớ.",
-      "cam": "nhac"
+      "ai": "na",
+      "chu": "Video bảo “đông bình tây quả”, nhìn vào thì hoa bên trái, quả bên phải. Em đổi lại hết rồi!"
     },
     {
-      "loai": "nhan",
-      "ai": "me",
-      "nhan": "Mẹ đưa cho bạn",
-      "vat": [
-        {
-          "id": "chau-nuoc",
-          "ten": "Chậu nước ấm"
-        },
-        {
-          "id": "khan",
-          "ten": "Khăn lau"
-        }
-      ],
-      "nut": "Cầm lấy"
+      "loai": "ke",
+      "nguoi": null,
+      "chu": "Cô Thu gọi vọng từ sân."
+    },
+    {
+      "loai": "noi",
+      "ai": "thu",
+      "chu": "Cô cắm thêm bó hương to đấy, Tết phải để hương cháy liên tục cho ấm nhà."
     },
     {
       "loai": "album",
       "nhom": "Nhà họ Lê",
       "nhomTat": "Lê",
       "thanhVien": "6 thành viên",
-      "tinTruoc": [
-        {
-          "tu": "Bé Na",
-          "chu": "Anh chị về chưa? Em ra đầu làng đón nha!"
-        }
-      ],
+      "tinTruoc": [{ "tu": "Bé Na", "chu": "Bàn thờ em dọn xong rồi nha, chuẩn video luôn!" }],
       "tu": "Cô Thu",
       "tenAlbum": "Album · Bàn thờ các năm",
       "anh": [
-        {
-          "id": "nam-ngoai",
-          "ten": "Năm ngoái",
-          "kieu": "nam-ngoai",
-          "moTa": "Tết năm ngoái, chụp thẳng cả bàn thờ."
-        },
-        {
-          "id": "hai-nam",
-          "ten": "Hai năm trước",
-          "kieu": "hai-nam",
-          "moTa": "Hai năm trước. Bày y như năm ngoái."
-        },
-        {
-          "id": "ong-khoi",
-          "ten": "Ảnh cũ có ông Khôi",
-          "kieu": "ong-khoi",
-          "moTa": "Ông Khôi đứng cạnh bàn thờ, bút chì cài ở túi áo. Ông hay ghi chép."
-        }
+        { "id": "nam-ngoai", "ten": "Năm ngoái", "kieu": "nam-ngoai~can", "moTa": "Năm ngoái, chụp cận ảnh ông và bát hương. Hai bên bị cắt mất." },
+        { "id": "hai-nam", "ten": "Hai năm trước", "kieu": "hai-nam~loa", "moTa": "Hai năm trước, ảnh bị lóa đèn." },
+        { "id": "ong-khoi", "ten": "Ảnh cũ có ông Khôi", "kieu": "ong-khoi~o", "moTa": "Ông Khôi đứng cạnh bàn thờ. Ảnh cũ đã ố một góc.",
+          "diem": [{ "id": "lo-hoa", "x": 93, "y": 36, "ten": "Lọ hoa bên phải", "ghi": "Ảnh cũ có ông: đứng nhìn vào, lọ hoa ở bên phải bàn thờ.", "nhan": "nha", "manh": "m1-anh-cu" }] }
       ],
-      "chuThich": "Bàn thờ nhà mình, mọi năm đều như vậy.",
-      "canXem": "nam-ngoai",
-      "nhacXem": "Mở ảnh “Năm ngoái” để xem kỹ từng món đặt ở đâu.",
-      "daXem": "Nhớ chỗ từng món chưa? Lúc dọn vẫn mở lại được ảnh bằng nút Xem ảnh.",
-      "nut": "Đi dọn bàn thờ"
+      "chuThich": "Bàn thờ nhà mình các năm.",
+      "daXem": "Ảnh không đủ để chép. Ra kiểm bàn thờ, lúc nào cần thì mở lại album.",
+      "nhacXem": "",
+      "nut": "Ra kiểm bàn thờ"
     },
     {
-      "loai": "don-ban-tho",
-      "anhMau": {
-        "id": "nam-ngoai",
-        "ten": "Ảnh năm ngoái",
-        "kieu": "nam-ngoai"
-      },
-      "chuThichAnh": "Bàn thờ nhà mình, mọi năm đều như vậy.",
+      "loai": "kiem-ban-tho",
+      "nen": "anh/game/ban-tho-trong.webp",
+      "ty": 1.9156,
+      "catDt": [5, 97],
+      "luot": 3,
+      "tuSuy": ["1", "2", "3"],
+      "na": [
+        { "id": "anh", "anh": "anh/vat/anh-ong.webp", "x": 50, "y": 67.7, "w": 22.8, "r": 0.829 },
+        { "id": "nen-1", "anh": "anh/vat/nen.webp", "x": 67.1, "y": 71.5, "w": 7.5, "r": 0.481 },
+        { "id": "nen-2", "anh": "anh/vat/nen.webp", "x": 32.1, "y": 71.5, "w": 7.5, "r": 0.481 },
+        { "id": "lo-hoa", "anh": "anh/vat/lo-hoa.webp", "x": 16, "y": 70.8, "w": 18.4, "r": 0.764 },
+        { "id": "dia-qua", "anh": "anh/vat/dia-qua.webp", "x": 83, "y": 71.5, "w": 18, "r": 1.132 },
+        { "id": "bat-huong", "anh": "anh/vat/bat-huong.webp", "x": 41.5, "y": 71.5, "w": 10.75, "r": 0.831 },
+        { "id": "chen-nuoc", "anh": "anh/vat/chen-nuoc.webp", "x": 41.5, "y": 76.2, "w": 4.9, "r": 1.005 },
+        { "id": "but-chi", "anh": "anh/vat/but-chi.webp", "x": 61, "y": 69.2, "w": 7.2, "r": 1.082 }
+      ],
+      "them": [
+        { "id": "bo-huong", "anh": "anh/vat/bo-huong-to.webp", "x": 41.5, "y": 55, "w": 6.5, "r": 0.4286, "z": 700 },
+        { "id": "thung-rac", "anh": "anh/vat/thung-rac.webp", "x": 93, "y": 99, "w": 7.5, "r": 0.7018 },
+        { "id": "chan-huong", "anh": "anh/vat/chan-huong.webp", "x": 84.5, "y": 98, "w": 9, "r": 1.6 }
+      ],
+      "dung": [
+        { "id": "anh", "anh": "anh/vat/anh-ong.webp", "x": 50, "y": 67.7, "w": 22.8, "r": 0.829 },
+        { "id": "nen-1", "anh": "anh/vat/nen.webp", "x": 67.1, "y": 71.5, "w": 7.5, "r": 0.481 },
+        { "id": "nen-2", "anh": "anh/vat/nen.webp", "x": 32.1, "y": 71.5, "w": 7.5, "r": 0.481 },
+        { "id": "lo-hoa", "anh": "anh/vat/lo-hoa.webp", "x": 84.3, "y": 70.8, "w": 18.4, "r": 0.764 },
+        { "id": "dia-qua", "anh": "anh/vat/dia-qua.webp", "x": 16, "y": 71.5, "w": 16.35, "r": 1.132 },
+        { "id": "bat-huong", "anh": "anh/vat/bat-huong.webp", "x": 50, "y": 71.5, "w": 10.75, "r": 0.831 },
+        { "id": "chen-nuoc", "anh": "anh/vat/chen-nuoc.webp", "x": 50, "y": 76.2, "w": 4.9, "r": 1.005 },
+        { "id": "but-chi", "anh": "anh/vat/but-chi.webp", "x": 38.9, "y": 69.2, "w": 7.2, "r": 1.082 }
+      ],
+      "cho": [
+        { "id": "1", "x": 56, "y": 24, "moTa": "Ảnh ông Khôi ở giữa, đặt cao, phía sau bát hương.", "dap": "giu",
+          "ba": "Ảnh để thế là đúng rồi.", "viSao": "Đã đúng." },
+        { "id": "2", "x": 30.5, "y": 52, "moTa": "Đôi chân nến hai bên bát hương.", "dap": "giu",
+          "ba": "Nến hai bên, đúng rồi cháu.", "viSao": "Đã đúng." },
+        { "id": "3", "x": 43, "y": 64, "moTa": "Bát hương bị đẩy lệch sang một bên để lấy chỗ đặt đĩa quả to.", "dap": "sua",
+          "ba": "Bát hương phải ở chính giữa, trước ảnh ông.", "viSao": "Bát hương ở chính giữa, trước ảnh: nguồn nào cũng giống." },
+        { "id": "4", "x": 16, "y": 47, "moTa": "Lọ hoa Na chuyển sang bên tay trái người đứng nhìn, đĩa quả sang phải, “theo video”.", "dap": "sua",
+          "ba": "Ông bà nhìn từ trong ra con ạ. Bên trái ông bà mới là phía đông.",
+          "viSao": "Video áp ngược quy tắc. “Đông bình tây quả” tính từ trong bàn thờ nhìn ra, nên đứng nhìn vào thì hoa ở bên phải. Ảnh cũ có ông cũng thấy hoa ở bên phải." },
+        { "id": "5", "x": 41.5, "y": 34, "moTa": "Bó hương to cô Thu cắm, “Tết phải cháy liên tục”.", "dap": "bo",
+          "ba": "Thắp lúc làm lễ là đủ. Để cháy cả ngày, lỡ cháy nhà thì sao.", "viSao": "Chuyên gia cho rằng không cần giữ hương cháy liên tục, lại dễ gây cháy." },
+        { "id": "6", "x": 86, "y": 88, "moTa": "Bó chân hương vừa rút, Na để cạnh thùng rác.", "dap": "sua",
+          "ba": "Nhà mình gói chân hương vào giấy, hóa cùng vàng mã.", "viSao": "Chân hương xử lý cẩn trọng theo nếp nhà, không để chung với rác." }
+      ],
+      "anhAlbum": [
+        { "id": "nam-ngoai", "ten": "Năm ngoái", "kieu": "nam-ngoai~can", "moTa": "Năm ngoái, chụp cận ảnh ông và bát hương. Hai bên bị cắt mất." },
+        { "id": "hai-nam", "ten": "Hai năm trước", "kieu": "hai-nam~loa", "moTa": "Hai năm trước, ảnh bị lóa đèn." },
+        { "id": "ong-khoi", "ten": "Ảnh cũ có ông Khôi", "kieu": "ong-khoi~o", "moTa": "Ông Khôi đứng cạnh bàn thờ. Ảnh cũ đã ố một góc.",
+          "diem": [{ "id": "lo-hoa", "x": 93, "y": 36, "ten": "Lọ hoa bên phải", "ghi": "Ảnh cũ có ông: đứng nhìn vào, lọ hoa ở bên phải bàn thờ.", "nhan": "nha", "manh": "m1-anh-cu" }] }
+      ],
       "chu": {
-        "nhac": "Chạm từng món trên bàn thờ để nhấc xuống khay.",
-        "lau": "Vuốt qua lại trên món đồ ở khay để lau sạch bụi.",
-        "dat": "Kéo món đã sạch đặt lại lên bàn thờ, đúng chỗ như ảnh năm ngoái. Hoặc chạm món, rồi chạm chỗ muốn đặt.",
-        "dem": "Đã đặt {n}/{tong}",
-        "xemAnh": "Xem ảnh",
-        "khay": "Khay",
-        "tenMe": "Mẹ Mai",
-        "sai": "Hình như chưa giống ảnh, con xem lại thử?",
-        "xong": "Bàn thờ sạch bong, món nào cũng đúng chỗ như ảnh.",
-        "nutXong": "Mời bà xem"
+        "album": "Album",
+        "chonAnh": "Chọn ảnh để xem",
+        "luot": "Bà còn trả lời được: {n} câu",
+        "hetLuot": "Phần còn lại phải tự suy luận.",
+        "dem": "Đã kiểm {n}/{tong} chỗ",
+        "nhoBa": "Nhờ bà xem lại",
+        "lau": "Vuốt qua lại trên bàn thờ để lau bụi.",
+        "nutLau": "Lau một lượt",
+        "kiem": "Chạm từng điểm sáng: giữ nguyên, sửa lại hay bỏ đi? Bà chưa nói đúng sai đâu.",
+        "cho": "Chỗ {n}",
+        "giu": "Giữ nguyên",
+        "sua": "Sửa lại",
+        "bo": "Bỏ đi",
+        "hoiBa": "Hỏi bà · còn {n} câu",
+        "dongCho": "Xong chỗ này",
+        "dong": "Đóng",
+        "baBat": "Nhà mình không nhấc bát hương, lau tại chỗ thôi cháu.",
+        "ghiBat": "Có hướng dẫn bảo lau bát hương, có hướng dẫn bảo không di chuyển. Nhà mình không nhấc.",
+        "baXem": "Bà xem lại cả bàn thờ",
+        "dungX": "Đúng {n}/{tong} chỗ",
+        "phiLuot": "Bạn đã dùng lượt hỏi cho chỗ tự suy luận được. Lần sau hãy để dành lượt cho chỗ chỉ nhà mình biết.",
+        "nutXong": "Tiếp"
       }
     },
     {
-      "loai": "ke",
-      "canh": "gian-nha-chinh",
-      "chu": "Bà nhìn bàn thờ một lúc lâu, rồi gật đầu.",
-      "nguoi": "ba",
-      "boTui": [
-        "chau-nuoc",
-        "khan"
+      "loai": "na-hoi",
+      "nguoi": "na",
+      "cam": "ngac-nhien",
+      "cau": "Nhà mình đâu có quay về hướng nam, sao vẫn gọi là phía đông?",
+      "dap": [
+        { "chu": "Vì “đông” là quy ước: bên trái của bàn thờ khi nhìn từ trong ra", "dung": true },
+        { "chu": "Vì phải xoay bàn thờ về hướng nam mới đúng" },
+        { "chu": "Vì nhà không quay hướng nam thì không cần lọ hoa" }
+      ],
+      "giai": "Bàn thờ ngày xưa thường đặt giữa nhà, quay về hướng nam, nên bên trái ông bà trùng với phía đông. Quy ước còn lại, hướng nhà thì đã đổi."
+    },
+    {
+      "loai": "lat-the",
+      "the": [
+        { "ma": 1, "theo": "m1.v.4", "chon": { "sua": "Đưa lọ hoa về bên phải, không làm theo video của Na.", "giu": "Giữ nguyên lọ hoa ở bên trái, như video của Na.", "bo": "Bỏ lọ hoa khỏi bàn thờ." } },
+        { "ma": 2, "theo": "m1.v.5", "chon": { "bo": "Bỏ bó hương to cô Thu cắm.", "giu": "Giữ bó hương to cho cháy liên tục.", "sua": "Sửa lại bó hương to cho gọn." } }
       ]
     },
     {
-      "loai": "noi",
-      "ai": "ba",
-      "chu": "Đúng rồi. Giống như ông còn đây.",
-      "cam": "cuoi"
-    },
-    {
-      "loai": "dong-dau",
-      "dau": "hoi",
-      "ma": "Q1",
-      "nhan": "Ải 1 · Dọn bàn thờ",
-      "tieuDe": "Bà đóng Dấu Hỏi",
-      "ghi": {
-        "nhan": "nha",
-        "chu": "Bàn thờ nhà họ Lê: ảnh ở giữa, bát hương trước ảnh, nến hai bên, đứng nhìn vào thì hoa bên phải, quả bên trái, nước phía trước. Cây bút chì của ông Khôi luôn để cạnh khung ảnh."
-      },
-      "nut": "Tiếp"
-    },
-    {
-      "loai": "ke",
-      "canh": "bua-toi",
-      "chu": "Tối. Cô Thu về tới, vừa kịp bữa cơm."
-    },
-    {
-      "loai": "noi",
-      "ai": "thu",
-      "chu": "Bàn thờ dọn rồi à? Đúng ảnh cô chụp luôn nhỉ!"
-    },
-    {
-      "loai": "noi",
-      "ai": "thu",
-      "chu": "Năm nào cô cũng chụp lại một tấm. Ở Hà Nội nhớ nhà thì mở ra xem.",
-      "cam": "xuc-dong"
-    },
-    {
-      "loai": "ke",
-      "chu": "Cả nhà ăn cơm. Xong bữa, bà rút trong Sổ chợ ra một tờ giấy gấp, chữ viết tay đã ngả vàng."
-    },
-    {
-      "loai": "noi",
-      "ai": "ba",
-      "chu": "Mai ra chợ theo tờ này.",
-      "cam": "nghiem"
-    },
-    {
-      "loai": "noi",
-      "ai": "me",
-      "chu": "Mẹ đưa vừa đủ theo sổ của bà."
-    },
-    {
-      "loai": "nhan",
-      "nhan": "Bạn nhận được",
-      "vat": [
-        {
-          "id": "so-cho",
-          "ten": "Tờ Sổ chợ của bà",
-          "moTa": "Giấy gấp, chữ viết tay, ngả vàng"
-        },
-        {
-          "id": "phong-bi",
-          "ten": "Phong bì của mẹ",
-          "moTa": "Tiền vừa đủ theo sổ của bà"
-        }
+      "loai": "cham-dau",
+      "nhan": "Ải 1 · Bàn thờ Na đã dọn",
+      "tieuDe": "Bà đóng Dấu",
+      "dau": [
+        { "loai": "hieu", "ma": "H1", "co": "Không tin ngay video, hiểu vì sao hoa ở bên phải.", "thieu": "Sửa lọ hoa mà không cần hỏi bà, và trả lời đúng câu của Na." },
+        { "loai": "hoi", "ma": "Q1", "co": "Hỏi bà đúng chỗ chỉ nhà mình biết: chân hương.", "thieu": "Để dành lượt hỏi bà cho chỗ chỉ nhà mình biết." },
+        { "loai": "giu", "ma": "G1", "co": "Bỏ bó hương cháy cả ngày.", "thieu": "Thắp hương lúc làm lễ là đủ, để cháy cả ngày dễ cháy nhà." }
       ],
-      "nut": "Cất vào túi"
-    },
-    {
-      "loai": "noi",
-      "ai": "na",
-      "chu": "Mai em dẫn đi sớm, chợ đông lắm."
-    },
-    {
-      "loai": "ghi-so",
-      "nhan": "nha",
-      "chu": "Thêm trang: Sổ chợ của bà"
+      "ghi": [
+        { "nhan": "ca", "chu": "Bát hương ở chính giữa, trước ảnh" },
+        { "nhan": "pho", "chu": "Đông bình tây quả: tính từ trong bàn thờ nhìn ra" },
+        { "nhan": "nha", "chu": "Không nhấc bát hương khi lau; chân hương gói lại, hóa cùng vàng mã" },
+        { "nhan": "kiem", "chu": "“Tết phải giữ hương cháy liên tục”: không cần" }
+      ],
+      "nut": "Tiếp"
     },
     {
       "loai": "ket-ai",
       "camNang": 4,
-      "dau": "hoi",
+      "maDau": ["H1", "Q1", "G1"],
       "chamSao": true,
       "xuMoiSao": 20,
       "kcBaSao": 1,
       "chuong": "Dấu nếp đầu xuân",
-      "chu": "Bàn thờ nhà họ Lê, đúng như ảnh năm ngoái.",
-      "daNhan": "Đã nhận dấu",
-      "baKhen": [
-        "Bà khen: Khéo tay lắm, giống hệt ảnh!",
-        "Bà khen: Được rồi. Lần sau nhìn ảnh kỹ hơn nhé.",
-        "Bà khen: Cố lên. Xem ảnh nhiều lần cũng được mà."
-      ],
+      "chu": "Bàn thờ đã về đúng nếp nhà.",
+      "daNhan": "Dấu của ải này",
+      "baKhen": ["Bà khen: Không tin ngay video, biết hỏi đúng chỗ. Giỏi lắm!", "Bà khen: Được rồi. Thiếu dấu nào thì chơi lại ải này nhé.", "Bà khen: Không sao. Hiểu thì mới giữ được, mình làm lại."],
       "nutSau": "Sang Ải {n}",
       "nutVe": "Về bản đồ",
       "daNhanThuong": "Lần này chưa vượt số sao cũ, nên chưa có thêm xu.",

@@ -1,4 +1,4 @@
-# Nếp Việt · Tiến độ và bàn giao (cập nhật 08/12/2026)
+# Nếp Việt · Tiến độ và bàn giao (cập nhật 14/12/2026)
 
 File này để mở một cuộc trò chuyện mới với Claude mà không phải kể lại từ đầu. Chat mới: tải repo về, đọc file này và `HUONG-DAN.md`, rồi làm tiếp phần "Việc tiếp theo".
 
@@ -25,9 +25,9 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 
 | Phần | Tình trạng | Còn thiếu |
 |---|---|---|
-| Game Chương 1 (7 ải: 0–6) | **Xong, chơi trọn Ải 0–6, đủ tranh** (08/12); kiểm tra tự động cả chương chạy qua trên laptop và điện thoại; chữ đã duyệt | |
+| Game Chương 1 (7 ải: 0–6) | **Đang làm lại theo cốt truyện mới** (bản thiết kế Chặng 1 của nhóm, chốt 14/12). Đợt 1 xong (14/12): hệ thống chung, Ải 0 (giao việc mới, Hòa khí), Ải 1 Bàn thờ Na đã dọn, Ải 2 Sạp hàng mã. Ải 3–6 khóa "đang làm lại" | Đợt 2: Ải 3, Ải 4. Đợt 3: Ải 5, Ải 6, Sổ tay 4 tab, rà cả chương. Đủ 22 ảnh (đợt 7). Chữ Claude viết chờ duyệt (DUYET.md mục N) |
 | Chương 2–7 | Chỉ có đảo khóa trên bản đồ vòng năm | Kịch bản, tranh, trò chơi: chưa bắt đầu |
-| Sổ Nếp | Chạy: dấu, dòng ghi, sổ chợ, Túi đồ (3 vật của ông có nút Xem kỹ, thước lật được), Góc vỡ lẽ 9 ô (qua ải nào mở ô của ải đó, chạm để lật xem "Thật ra") | |
+| Sổ Nếp | Chạy: 16 dấu (Hiểu 5, Hỏi 5, Giữ 6), dòng ghi có nhãn phạm vi (Cả nước, Phổ biến, Tùy vùng, Nhà mình, Đã kiểm, Các nguồn khác nhau), Túi đồ, Góc vỡ lẽ 10 thẻ (mở khi lật thẻ ở cuối ải; hiện Tưởng là, Bạn đã chọn, Hóa ra, nguồn) | Sổ tay 4 tab (đợt 3) |
 | Trang chủ | Xong: bản đồ điện thoại và laptop, post-it ngày âm, 8 ô Tiện ích, logo mới; banner sự kiện Khai ấn đền Trần thay thẻ Chương 1 (chạm hiện thẻ Sắp mở, nút sang quà Cờ hội); ô Lịch âm "D-N tới ông Táo" (08/12); thẻ Sắp mở có nút Nhắc tôi (file .ics đêm 14 tháng Giêng, báo trước 1 ngày và 2 giờ); nút chat ẩn khi đang cuộn trang | Làm sự kiện đền Trần thật (chưa có đặc tả) |
 | Tiện ích | Chạy 5/8: Lịch âm, Gieo quẻ, Lập kế hoạch; Văn khấn và Mâm lễ mở trang 7, trang 5 của Cẩm nang Chặng 1 (08/12) | 3 ô "Sắp có" (M5): Kiêng kỵ, Truyền thuyết, Hồ sơ huyền học |
 | Thư viện | Xong theo mockup 13, 14 (08/12): thư phòng, 3 chương, 6 cuộn thư, trang đọc; cuốn Cẩm nang Chặng 1 "Giữ lửa tiễn Táo" 10 trang ở đầu Chương 1 (mục lục, lật trang, ô đánh dấu đi chợ, thêm việc vào Lập kế hoạch, sao chép văn khấn, hỏi đáp); nhãn "Mới" khi qua ải liên quan, nút chơi ải liên quan | Chữ 5 bài (nhóm gửi). Ảnh gốc TV-01, TV-02_01..06 đã lắp (08/12) |
@@ -38,20 +38,21 @@ File này để mở một cuộc trò chuyện mới với Claude mà không ph
 | Hỏi Nếp Việt (chat AI) | Chạy (08/12): nút tròn ở mọi trang trừ lúc chơi game, hộp chat nhỏ có 3 câu gợi ý. Trên trang artifacts Claude trả lời (người xem bấm đồng ý lần đầu); trên GitHub Pages trả lời bằng 15 câu soạn sẵn (8 câu Claude viết, 7 câu Hỏi nhanh đáp gọn của cẩm nang) kèm link bản có AI | |
 | Âm thanh | Âm tạm tạo bằng Web Audio | Bản thu thật nếu nhóm có |
 
-### Game Chương 1 "Dấu nếp đầu xuân" đã chơi được
+### Game Chương 1 "Dấu nếp đầu xuân" bản làm lại (14/12)
 
-- Ải 0 Nhập vai: avatar, hồ sơ, cảnh đi bộ ở cổng làng, nhận Sổ Nếp.
-- Ải 1 Dọn bàn thờ: album ảnh, trò lau và đặt lại 8 món, Dấu Hỏi Q1.
-- Ải 2 Sắm lễ: chợ làng đi bộ cùng Na; chọn bộ mũ, chọn 3 cá khỏe, chọn 3 loại quả; sổ chợ gạch món, phong bì trừ tiền; Hỏi Na 5 xu; Dấu Giữ G1.
-- Ải 3 Làm mâm: điểm sáng trên ảnh mâm, 4 trò nấu (luộc gà có nắp nồi, gà vàng dần khi chín), bày mâm, ảnh mâm đăng nhóm gia đình; Dấu Hiểu H1.
-- Ải 4 Làm lễ: đón bác Cả (2 nét mặt), bảng kiểm 7 ô (2 ô bẫy) trên tranh bàn thờ NEN-15, thắp nến và châm hương, khấn trong đầu, cắm hương theo thứ tự cả nhà, chờ hương tàn và bà kể chuyện ông Khôi, đồng hồ 10:30→11:00; Dấu Hiểu H2; nhận vàng mã.
-- Ải 5 Tiễn ông Táo (08/12): mẹ đưa túi cá trong bếp; bố và Na đi bộ dọc bờ ao (tranh NEN-17b); chọn bến trên tranh ao NEN-17 (xem ảnh cận cảnh từng chỗ); thả cá trên NEN-19 (kéo túi sát mặt nước, vuốt chậm để nghiêng, cá tự bơi ra, bỏ túi vào thùng rác); chọn chỗ hóa ở sân sau; hóa bộ mũ rồi 3 xấp vàng mã trong chậu sắt (lửa bùng rồi nhỏ dần, tro đọng lại), dội xô nước cho tắt; bà "Ông Táo về trời nhẹ nhàng rồi."; Dấu Giữ G2. Túi cá, vàng mã rời Túi đồ.
-- Ải 6 Kết chương (08/12): bữa cơm tối 23 (`c1-gian-nha-toi`); bà đếm Dấu Nếp trên Sổ (5 dấu đóng lần lượt, tổng dấu, tổng sao cả chương, "Cháu hiểu nhà mình rồi đấy."); chạm hộp trên tủ, tay bà bó bột nên người chơi mở khóa giúp; 3 vật nổi lên, chạm xem cận cảnh (giấy ghi việc chữ tay web viết, thước có nút Lật thấy chữ khắc mờ, mảnh giấy ghi dở nhòe cuối); 3 vật vào Túi đồ, Sổ ghi một dòng; ba câu treo của cô Thu và bà; màn Hết chương (tổng dấu, sao, 3 vật, quà 50 xu + 1 kim cương một lần, thẻ nhá Chương 2). Màn Hết chương có dòng "Góc vỡ lẽ: đã mở N/9 ô" và nút Xem trong Sổ. Không chấm sao. Xong chương thì đảo Mùng Một trên bản đồ các chương hiện "Sắp mở".
+Làm theo bản thiết kế "Chặng 1 · Dấu nếp đầu xuân" của nhóm (trang artifacts nhóm gửi 14/12): người chơi không chép ảnh hay sổ mà tự phân biệt điều cả nước giống nhau, điều khác theo vùng, nếp riêng của nhà; hỏi đúng người; tỉnh táo trước người bán. Đúng sai chỉ báo ở cuối ải. Ba loại Dấu chấm ở cuối ải (16 dấu cả chặng). Thanh Hòa khí 3 nấc (mất nấc khi làm đúng mà gạt người nhà đi; chỉ đổi lời thoại, không làm thua). Na hỏi "vì sao" cuối mỗi ải. Thẻ vỡ lẽ lật ở cuối ải, vào Góc vỡ lẽ.
+
+- Ải 0 Nhập vai: giữ bản cũ; thêm bà giới thiệu Hòa khí (thanh hiện ở góc trên từ đây), giao việc mới "Kiểm lại bàn thờ Na đã dọn · Bà chỉ trả lời được 3 câu".
+- Ải 1 Bàn thờ Na đã dọn: Na khoe video, cô Thu cắm bó hương; album 3 ảnh không đủ để chép (năm ngoái chụp cận, hai năm trước lóa đèn, ảnh cũ có ông ố một góc, điểm sáng lọ hoa bên phải là mảnh vỡ lẽ); lau bụi (vuốt, kéo bát hương thì bật về và bà nhắc); kiểm 6 chỗ (Giữ nguyên, Sửa lại, Bỏ đi, nhãn số xáo mỗi lần), 3 lượt hỏi bà; bà xem lại từng chỗ, bàn thờ tự về đúng nếp; Na hỏi; lật thẻ 1, 2; bà đóng Dấu H1 Q1 G1; sao theo số dấu.
+- Ải 2 Sạp hàng mã: sổ chợ nhòe, bố đã mua cá; anh Tú bán, ông Khang ngồi góc sạp; 10 món (xáo chỗ), giỏ không giới hạn tiền, vàng mã 1 hay 5 tập, mũ đỏ hay vàng (gấp đôi); tranh Táo quân trên vách phóng to; hỏi ông Khang 1 lần (hiện câu anh Tú và câu ông Khang cạnh nhau); trả tiền không báo đúng sai; Na hỏi; lật thẻ 3; 40 xu. Dấu Ải 2 (H2 Q2 G2) bà đóng khi mở túi ở đầu Ải 3.
+- Ải 3–6: khóa trên đường ải ("Ải N đang làm lại, có ở bản sau"). Kịch bản cũ còn trong `moc-3..6.json` cho tới khi làm lại.
+- Tiến độ lưu bản cũ (v2) tự đổi sang v3: xóa tiến độ Chương 1, giữ hồ sơ, avatar, xu, kim cương, đồ đã mua, Nhà.
 
 ## 4. Việc tiếp theo (theo thứ tự)
 
-1. Chương 2 "Mùng Một, chùa Đa": chưa có đặc tả. Mở đầu nối từ câu hỏi treo (ông định trả lại cái gì, cho ai) và 3 vật trong Túi đồ.
-2. Đố nhanh hằng ngày (mốc M5, làm cùng tiện ích Kiêng kỵ). Âm thanh: đang là âm tạm; nhóm thu tiếng thật thì thay.
+1. Đợt 2 Chương 1 làm lại: Ải 3 Mâm cho ông Táo (bà mở túi, đóng Dấu Ải 2, lật thẻ 4, 5; bày ở đâu; nói lý do với mẹ; bài báo trên điện thoại cô Thu; chốt mâm có lối thứ ba), Ải 4 Thầy cúng đến muộn (đồng hồ, xếp 5 câu vào 3 ô, hỏi bà, điện thoại cô Thu, chốt ai khấn, chọn 3/6 ý khấn, giữ cảnh thắp hương). Theo bản thiết kế của nhóm và các chỗ vênh đã chốt ở mục 7.
+2. Đợt 3: Ải 5 Ao không như mọi năm (hóa vàng trước, ao đục, 3 chỗ thả mới, cá chết, thẻ Ngoài đời), Ải 6 Sổ tay Nếp (đếm 16 dấu theo 3 loại, danh hiệu, lời kết theo Hòa khí, hộp của ông giữ nguyên, Sổ tay 4 tab trong Thư viện), rà cả chương, mở lại `choiDuoc` đủ 0–6.
+3. Chương 2 "Mùng Một, chùa Đa": khóa, chờ chủ dự án.
 
 ## 5. Ảnh cần nhóm vẽ và gửi lại
 
@@ -112,11 +113,16 @@ Khổ ghi dưới đây gấp đôi khổ trên mockup 1440px để nét trên m
 - Bàn thờ trong album (Ải 1) và bàn thờ thật: dùng NEN-06 và 8 món VAT-01; NEN-04 nhìn xa giữ nguyên.
 - Đông bình tây quả (chốt 08/12): người đứng nhìn vào thấy lọ hoa bên phải, đĩa quả bên trái. Tranh nhóm vẽ ngược nên web lật ngang NEN-06 (`ban-tho-trong`), ALB-01, 02 (`nam-ngoai`, `hai-nam`), NEN-15 (`ban-tho-du-le`, lật trong `tests/xu_ly_tranh_bo_sung.py`) và bút chì; tọa độ Ải 1 (`js/ban-tho.js`) và Ải 4 (`js/le-cung.js`) đã soi gương theo. Ảnh ông Khôi ALB-03 và NEN-04 giữ nguyên.
 
+- Chương 1 làm lại (chốt 14/12): ải nào xong thì thay ngay, ải chưa làm khóa "đang làm lại"; chỉ miền Bắc, sống cùng gia đình (Trung, Nam vẫn "sắp mở", chưa hỏi ở trọ); chờ đủ 22 ảnh mới làm (đã đủ 14/12, `tranh-goc/dot-7/`); điện thoại cô Thu và thẻ "Ngoài đời" giữ tên báo, tên nhà nghiên cứu thật, diễn đạt lại, có link nguồn.
+- Các chỗ vênh trong bản thiết kế, chốt theo đề xuất của Claude (14/12): Ải 1 mảnh vỡ lẽ là ảnh cũ có ông (lọ hoa bên phải), giữ điều kiện chấm; Ải 1 Dấu Hỏi chỉ khi hỏi ở chỗ chân hương, có câu nhắc để dành lượt; Ải 2 bỏ phong bì, chỉ hiện tổng tiền; Ải 2 màn qua ải ghi "Bà sẽ mở túi và đóng Dấu ở đầu Ải 3", vẫn cộng xu; Ải 3 thiếu áo hia thì bà nhắc (câu chờ duyệt); Ải 3 thêm câu mẹ đề xuất lễ ngọt (chờ duyệt); Ải 4 thẻ cầm lịch đổi thành bác Cả; Ải 4 "Hỏi bà trước khi chốt" ở bước xếp thẻ; Ải 5 hồ là "chùa làng Nếp", khác chùa Đa; Ải 5 đồ "Tránh" kéo được vào chậu nhưng bố chặn lại và nhắc.
+
 ## 8. Kỹ thuật cần biết
+
+- Chương 1 làm lại: trò ở `js/nep-moi.js` (`NepMoi.kiemBanTho`, `NepMoi.sapHang`, quy tắc chấm Dấu `NepMoi.cham`), CSS `css/nep-moi.css`. Bước mới trong `game.js`: `kiem-ban-tho`, `sap-hang` (trò), `hoa-khi`, `na-hoi`, `lat-the`, `cham-dau`; `ket-ai` thêm `maDau` (sao theo số dấu) và `choDau` (chưa đóng dấu). Trạng thái chương ở `TrangThai.c1()`: `hk` Hòa khí, `biet`, `na[so]`, `voLe[ma]`, `m1`, `m2`… Thẻ vỡ lẽ ở `khu.json` → `thuVien.the` (10 thẻ có nguồn). Ảnh album có biến thể `kieu~can|loa|o` (`BanTho.anh`). Kiểm tra: `python3 tests/kiem_tra_c1_moi.py dt` hoặc `laptop` (Ải 0 → 2, Sổ Nếp, bản đồ). `tests/kiem_tra_m3b.py` là kiểm tra của cốt truyện cũ, không còn chạy với Ải 1–2 mới.
 
 - `js/game.js`: chạy kịch bản `noi-dung/chang1/moc-N.json`. Mỗi bước có `loai`; danh sách loại ở đầu file. Cảnh đi lại (`kieu: "di"`), máy quay `khung: [x, y, z]`.
 - `js/ban-tho.js` (dọn bàn thờ, bày mâm), `js/tro-nho.js` (đi chợ, nấu), `js/le-cung.js` (Ải 4), `js/tien-tao.js` (Ải 5: chọn chỗ, thả cá, hóa vàng), `js/ket-chuong.js` + `css/ket-chuong.css` (Ải 6 mở hộp; màn đếm dấu, Hết chương, Góc vỡ lẽ vẽ trong `game.js`), `js/kham-pha.js` (bản đồ), `js/lich.js`, `js/ke-hoach.js`, `js/gieo-que.js`, `js/am-thanh.js`, `js/trang-thai.js` (lưu tiến độ: `TrangThai.lay()`).
-- Mở khóa ải trên đường ải: `noi-dung/khu.json` → `chuong1.choiDuoc` (đang `[0,1,2,3,4,5,6]`).
+- Mở khóa ải trên đường ải: `noi-dung/khu.json` → `chuong1.choiDuoc` (đang `[0,1,2]`, Ải 3–6 đang làm lại).
 - Kiểm tra tự động (Playwright + Chrome): `python3 tests/kiem_tra_m3b.py laptop` hoặc `dt` chơi trọn Ải 0–6, rồi xem bản đồ các chương và Góc vỡ lẽ (mỗi máy khoảng 5 phút). Thêm `START=5` để nhảy thẳng tới Ải 5. Ảnh chụp lưu ở `tests/anh-chup/` (không đưa lên repo). Lỗi bình thường khi chạy trong máy không có mạng: tải font Google, favicon 404.
 - Nhà · Phòng: `js/nha-phong.js`, `css/nha-phong.css`, chỗ đặt và chữ ở `khu.json` → `nha.phong.bay`. Kiểm tra: `python3 tests/kiem_tra_nha_phong.py laptop` hoặc `dt`. Tiếng sáo diều: `AmThanh.phatNgay('sao')` (phát được ngoài game). Lưu file chung: `KeHoach.luuFile(ten, du, loai)`.
 - Cẩm nang trong Thư viện: `js/cam-nang.js`, `css/cam-nang.css`, nội dung `noi-dung/cam-nang/`. Kiểm tra: `python3 tests/kiem_tra_cam_nang.py laptop` hoặc `dt`. Ô đánh dấu lưu ở localStorage `nepviet.camnang`.
