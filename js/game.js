@@ -103,6 +103,41 @@
     }
   }
 
+  // ---------- Màn hình điện thoại giả (Chương 1 làm lại): vuốt tới cuối thì tính là đã đọc ----------
+  // D: { luu (đường dẫn đặt true khi đọc tới cuối), nut, ung (tên ứng dụng), tin [{tu, chu}] (tin nhắn trước bài), bao, tieuDe, ghiChu,
+  //      doan [đoạn], nguon {ten, url}, cuoi {ai, chu} (câu người nhà nói khi đọc xong), dong }
+  function moDienThoai(D, sau) {
+    var nen = document.createElement('div');
+    nen.className = 'dt-gia';
+    nen.setAttribute('role', 'dialog');
+    nen.setAttribute('aria-modal', 'true');
+    nen.setAttribute('aria-label', D.nut);
+    var nv = D.cuoi ? C.nhanVat[D.cuoi.ai] : null;
+    nen.innerHTML = '<div class="dt-khung"><p class="dt-ung">' + esc(D.ung || '') + '</p><div class="dt-cuon" tabindex="0">' +
+      (D.tin || []).map(function (m) { return '<div class="dt-tin"><b>' + esc(m.tu) + '</b><p>' + esc(thay(m.chu)) + '</p></div>'; }).join('') +
+      '<article class="dt-bai"><p class="dt-bao">' + esc(D.bao || '') + '</p><h3>' + esc(D.tieuDe || '') + '</h3>' +
+      (D.ghiChu ? '<p class="dt-ghi">' + esc(D.ghiChu) + '</p>' : '') +
+      (D.doan || []).map(function (d) { return '<p>' + esc(thay(d)) + '</p>'; }).join('') +
+      (D.nguon ? '<p class="dt-nguon">' + esc(C.voLe.nguon) + ': <a href="' + esc(D.nguon.url) + '" target="_blank" rel="noopener">' + esc(D.nguon.ten) + '</a></p>' : '') +
+      '<span class="dt-het" aria-hidden="true"></span></article></div>' +
+      (D.cuoi ? '<p class="dt-cuoi" hidden><span class="ten-nv" style="background:' + esc(nv.mau) + '">' + esc(nv.ten) + '</span>' + esc(thay(D.cuoi.chu)) + '</p>' : '') +
+      '<button type="button" class="nut-do-lon dt-dong">' + esc(D.dong) + '</button></div>';
+    $('c-choi').appendChild(nen);
+    var cuon = nen.querySelector('.dt-cuon');
+    function kiem() {
+      if (cuon.scrollTop + cuon.clientHeight < cuon.scrollHeight - 12) return;
+      if (!layDuong(D.luu)) { datDuong(D.luu, true); if (window.AmThanh) AmThanh.phat('tich'); }
+      var c = nen.querySelector('.dt-cuoi'); if (c) c.hidden = false;
+    }
+    cuon.addEventListener('scroll', kiem);
+    setTimeout(kiem, 50);
+    function dong() { nen.remove(); if (sau) sau(); }
+    nen.querySelector('.dt-dong').addEventListener('click', function (e) { e.stopPropagation(); dong(); });
+    nen.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === nen) dong(); });
+    nen.addEventListener('keydown', function (e) { if (e.key === 'Escape') dong(); });
+    cuon.focus({ preventScroll: true });
+  }
+
   // ---------- Thanh Hòa khí (Chương 1 bản làm lại): 3 nấc, hiện sau khi bà giới thiệu ở Ải 0 ----------
   function chamHoaKhi(n) {
     return '<span class="hk-cham" aria-hidden="true">' + [0, 1, 2].map(function (i) { return '<i' + (i < n ? '' : ' class="tat"') + '></i>'; }).join('') + '</span>';
@@ -607,10 +642,26 @@
   var GIUA = { 'hoa-khi': 1, 'lat-the': 1, 'cham-dau': 1, 'mo-dau': 1, 'tin-nhan': 1, 'nhan': 1, 'album': 1, 'dau-go': 1, 'dong-dau': 1, 'nhiem-vu': 1, 'anh-moi': 1, 'dem-dau': 1 };
   // Bước là trò chơi phủ kín sân khấu (ẩn thẻ hộp thoại)
   var TRO = { 'don-ban-tho': 1, 'chon-do': 1, 'chon-ca': 1, 'nau': 1, 'bay-mam': 1, 'kiem-le': 1, 'thap-huong': 1, 'khan': 1, 'cam-huong': 1,
-    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1, 'mo-hop': 1, 'kiem-ban-tho': 1, 'sap-hang': 1 };
+    'chon-cho': 1, 'tha-ca': 1, 'hoa-vang': 1, 'mo-hop': 1, 'kiem-ban-tho': 1, 'sap-hang': 1, 'mo-tui': 1, 'xep-o': 1 };
+
+  // Đường dẫn trong TrangThai.c1() (Chương 1 làm lại), ví dụ 'm3.noi'
+  function layDuong(duong) { return String(duong || '').split('.').reduce(function (o, p) { return o == null ? o : o[p]; }, TrangThai.c1()); }
+  function datDuong(duong, gt) {
+    var p = String(duong).split('.'), o = TrangThai.c1();
+    for (var k = 0; k < p.length - 1; k++) { if (o[p[k]] == null || typeof o[p[k]] !== 'object') o[p[k]] = {}; o = o[p[k]]; }
+    o[p[p.length - 1]] = gt; TrangThai.luu();
+  }
+  // b.neu: { duong, la } (giá trị hoặc danh sách giá trị) hoặc { duong, khong }: không thỏa thì bỏ qua bước
+  function dungNeu(n) {
+    var v = layDuong(n.duong);
+    if (n.la !== undefined) return [].concat(n.la).indexOf(v) >= 0;
+    if (n.khong !== undefined) return [].concat(n.khong).indexOf(v) < 0;
+    return !!v;
+  }
 
   function veBuoc() {
     var t = T(), i = t.moc.buoc, b = M.buoc[i];
+    while (b.neu && !dungNeu(b.neu) && i < M.buoc.length - 1) { i = ++t.moc.buoc; b = M.buoc[i]; TrangThai.luu(); }
     var the = $('c-the'), choi = $('c-choi');
     choTiep = null;
     if (dangGo) { dangGo.dung(); }
@@ -1191,6 +1242,14 @@
 
     // Chờ hương tàn: khung nhỏ góc màn có hương cháy dần; bà kể chuyện ông Khôi, câu có "hop" thì máy quay lia tới hộp đồ cũ và hộp lóe sáng
     'huong-tan': function (b, the) {
+      var K = b.khanTheo;
+      if (K) {                                            // Chương 1 làm lại: 3 câu khấn đã chọn hiện trước, người khấn theo cách làm lễ đã chốt
+        var aiKhan = K.aiMap[layDuong(K.ai)], cau = (layDuong(K.luu) || []).map(function (id) {
+          var c = K.lua.filter(function (x) { return x.id === id; })[0] || {};
+          return { ai: aiKhan === undefined ? null : aiKhan, chu: (aiKhan ? '' : K.thay) + '“' + (c.chu || '') + '”' };
+        });
+        b = Object.assign({}, b, { loi: cau.concat(b.loi) });
+      }
       var pip = Le.pipHuong(b.soNen || 6, b.giay || 10, thay(b.dangChay));
       $('c-san').appendChild(pip);
       var tan = false, i = 0, khungGoc = khungHien;
@@ -1208,10 +1267,11 @@
           datKhung(khungHien = l.hop, false, 1, 1.6);
           vatLop().innerHTML = '<span class="diem-vat hop-loe" style="left:' + b.hopO[0] + '%;top:' + b.hopO[1] + '%" aria-hidden="true"><i></i></span>';
         } else {
-          datNguoi([b.ai || 'ba']);
+          var ai = l.ai !== undefined ? l.ai : (b.ai || 'ba');
+          datNguoi([ai && ai !== 'toi' ? ai : null]);
           if (khungHien !== khungGoc) { vatLop().innerHTML = ''; datKhung(khungHien = khungGoc, false, 1, 1.4); }
         }
-        loiCho(the, b.ai || 'ba', thay(l.chu), function () {
+        loiCho(the, l.ai !== undefined ? l.ai : (b.ai || 'ba'), thay(l.chu), function () {
           i++;
           if (i < b.loi.length) { hienLoi(); return; }
           if (tan) { ketThuc(); return; }
@@ -1272,6 +1332,78 @@
     // ---------- Chương 1 bản làm lại: trò ở nep-moi.js, thẻ ở đây ----------
     'kiem-ban-tho': function (b) { NepMoi.kiemBanTho(moTro(), b, cbTro()); },
     'sap-hang': function (b) { NepMoi.sapHang(moTro(), b, cbTro()); },
+    'mo-tui': function (b) { NepMoi.moTui(moTro(), b, cbTro()); },
+    'xep-o': function (b) { NepMoi.xepO(moTro(), b, cbTro()); },
+
+    // Lựa chọn có hệ quả: lưu vào TrangThai.c1() theo b.luu; mỗi lựa chọn có thể khóa (khoa: đường dẫn phải đúng), mất nấc Hòa khí (hk: số
+    // hoặc {neu, co, khong}), đặt giờ (gio, lưu vào b.luuGio), các câu đáp (loi: mảng hoặc {neu, co, khong}). b.noiChon: người chơi nói câu đã chọn.
+    // b.dienThoai: nút mở màn hình điện thoại giả, vuốt tới cuối thì đặt b.dienThoai.luu = true (thường để mở lối thứ ba).
+    'chon-moi': function (b, the) {
+      function theoNeu(x) { return x && x.neu ? (layDuong(x.neu) ? x.co : x.khong) : x; }
+      function ve() {
+        var D = b.dienThoai, da = D && layDuong(D.luu);
+        the.classList.add('hop-thoai');
+        the.innerHTML = theTen('toi') + '<p class="goi-y-chon">' + esc(thay(b.goiY || C.chonLoi)) + '</p>' +
+          (D ? '<button type="button" class="nut-dien-thoai' + (da ? ' da' : '') + '" id="c-dt">' + bt('hoi') + esc(D.nut) + '</button>' : '') +
+          '<div class="lua-chon chon-moi">' + b.lua.map(function (c, k) {
+            var khoa = c.khoa && !layDuong(c.khoa);
+            return '<button type="button" class="nut-chon' + (c.khoa ? ' loi-ba' : '') + '" data-k="' + k + '"' + (khoa ? ' disabled' : '') + '>' +
+              (khoa ? bt('khoa') + esc(c.khoaChu || C.loiBaKhoa || '') : esc(thay(c.chu))) + '</button>';
+          }).join('') + '</div>' + chanThe(false);
+        var dau = the.querySelector('.nut-chon:not([disabled])');
+        if (dau) dau.focus({ preventScroll: true });
+        if (D) $('c-dt').addEventListener('click', function (e) { e.stopPropagation(); moDienThoai(D, ve); });
+      }
+      the.onclick = function (e) {
+        var n = e.target.closest('.nut-chon');
+        if (!n || n.disabled || !the.contains(n) || !the.querySelector('.chon-moi')) return;
+        e.stopPropagation();
+        var c = b.lua[+n.getAttribute('data-k')], hk = theoNeu(c.hk) || 0, loi = (theoNeu(c.loi) || []).slice();
+        datDuong(b.luu, c.id);
+        if (c.gio) { datDuong(b.luuGio, c.gio); datGio(c.gio); }
+        if (c.ghi) { TrangThai.ghiSo(thay(c.ghi.chu), c.ghi.nhan, M.so); nhaySo(0); }
+        if (hk) { TrangThai.matHoaKhi(hk); veHoaKhi(true); NV().toast(C.hoaKhi.mat); }
+        if (b.noiChon) loi.unshift({ ai: 'toi', chu: c.chu });
+        (function noiTiep(k) {
+          if (k >= loi.length) { tiep(); return; }
+          var l = loi[k];
+          if (l.ai && l.ai !== 'toi') datNguoi(l.ai, l.cam); else if (l.ai === null) datNguoi([null]);
+          loiCho(the, l.ai || null, thay(l.chu), function () { noiTiep(k + 1); });
+        })(0);
+      };
+      ve();
+    },
+
+    // Chọn đúng n câu (mặc định 3) rồi bấm Chốt: lưu danh sách id vào b.luu, hiện lời nhận xét (b.ket[kieu] theo NepMoi.kieuChon), chạm để đi tiếp
+    'chon-nhieu': function (b, the) {
+      var chon = [], n = b.so || 3;
+      the.classList.add('hop-thoai');
+      the.innerHTML = '<p class="goi-y-chon">' + esc(thay(b.goiY)) + '</p><div class="lua-chon chon-nhieu">' + b.lua.map(function (c) {
+        return '<button type="button" class="nut-chon" data-id="' + esc(c.id) + '" aria-pressed="false">' + esc(thay(c.chu)) + '</button>';
+      }).join('') + '</div><p class="cn-dem" aria-live="polite"></p><button class="nut-do-lon" id="c-nut" type="button" disabled>' + esc(b.nut) + '</button>';
+      function dem() {
+        the.querySelector('.cn-dem').textContent = (b.dem || '').replace('{n}', chon.length).replace('{tong}', n);
+        $('c-nut').disabled = chon.length !== n;
+      }
+      the.querySelector('.chon-nhieu').addEventListener('click', function (e) {
+        var x = e.target.closest('.nut-chon');
+        if (!x || x.disabled) return;
+        e.stopPropagation();
+        var id = x.getAttribute('data-id'), k = chon.indexOf(id);
+        if (k >= 0) chon.splice(k, 1); else if (chon.length < n) chon.push(id); else return;
+        x.setAttribute('aria-pressed', String(k < 0));
+        dem();
+      });
+      $('c-nut').addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (chon.length !== n) return;
+        datDuong(b.luu, chon.slice());
+        var kieu = NepMoi.kieuChon(M.so, TrangThai.c1());
+        if (b.luuKieu) datDuong(b.luuKieu, kieu);
+        loiCho(the, null, thay(b.ket[kieu] || '') + (b.ketThem ? ' ' + thay(b.ketThem) : ''));
+      });
+      dem();
+    },
 
     // Bà giới thiệu thanh Hòa khí (Ải 0): từ đây thanh nằm ở góc trên suốt chương
     'hoa-khi': function (b, the) {
@@ -1339,10 +1471,15 @@
     },
 
     // Bà đóng Dấu cuối ải theo lựa chọn của người chơi (NepMoi.cham). Sổ Nếp ghi các dòng có nhãn phạm vi.
+    // b.so: chấm cho ải khác (Ải 2 chấm lúc bà mở túi ở đầu Ải 3), sao trên bản đồ của ải đó cập nhật theo số dấu
     'cham-dau': function (b, the) {
-      var co = NepMoi.cham(M.so, TrangThai.c1()).map(function (d) { return d.ma; });
+      var so = b.so || M.so, co = NepMoi.cham(so, TrangThai.c1()).map(function (d) { return d.ma; });
       b.dau.forEach(function (d) { if (co.indexOf(d.ma) >= 0) TrangThai.nhanDau(d.loai, d.ma); });
-      b.ghi.forEach(function (g) { TrangThai.ghiSo(thay(g.chu), g.nhan, M.so); });
+      b.ghi.forEach(function (g) { TrangThai.ghiSo(thay(g.chu), g.nhan, so); });
+      if (so !== M.so) {
+        var ma = b.dau.map(function (d) { return d.ma; }), sao = Math.max(1, Math.round(3 * ma.filter(coDau).length / ma.length));
+        T().sao[so] = Math.max(T().sao[so] || 0, sao); TrangThai.luu();
+      }
       the.innerHTML = '<div class="trang-so cham-dau"><p class="nhan-nho">' + esc(C.soNep.tieuDe) + ' · ' + esc(b.nhan) + '</p><h3>' + esc(b.tieuDe) + '</h3>' +
         '<ul class="cd-dau">' + b.dau.map(function (d) {
           var D = C.dau[d.loai], c = co.indexOf(d.ma) >= 0;
@@ -1456,7 +1593,13 @@
   var hopHen = 0;
 
   // ---------- Đồng hồ trong truyện (Ải 4: giờ ngọ) ----------
-  function gioCuaBuoc(i) { for (var k = i; k >= 0; k--) if (M.buoc[k].gio) return M.buoc[k].gio; return null; }
+  function gioCuaBuoc(i) {
+    for (var k = i; k >= 0; k--) {
+      if (M.buoc[k].gioTheo && layDuong(M.buoc[k].gioTheo)) return layDuong(M.buoc[k].gioTheo);
+      if (M.buoc[k].gio) return M.buoc[k].gio;
+    }
+    return null;
+  }
   function datGio(g) {
     var el = $('c-gio');
     if (!el || !g || el.getAttribute('data-g') === g) return;

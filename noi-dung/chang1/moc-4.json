@@ -1,47 +1,11 @@
 {
-  "trangThai": "da-duyet",
+  "trangThai": "cho-duyet",
   "so": 4,
-  "ten": "Làm lễ",
-  "thoiGian": "Trưa 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 4 theo file Hướng dẫn cách chơi Chặng 01, cách làm đã chốt: bác Cả đi vào ở sân trước (NEN-14); bảng kiểm 5 ô đúng và 2 ô bẫy lấy từ Sổ Nếp, chạm ô bẫy tính một lỗi; thắp hai nến, kéo nén hương chạm lửa cho bén, lặng một nhịp để khấn trong đầu, rồi cắm hương; cả nhà thắp theo thứ tự trong file; giờ ngọ chỉ là mốc truyện, đồng hồ nhỏ ở thanh trên chạy từ 10:30 tới 11:00; hương tàn trong khoảng 10 giây, trong lúc chờ bà kể về ông Khôi và hộp đồ cũ trên tủ lóe sáng. Bàn thờ đủ lễ là tranh NEN-15 (js/le-cung.js); ảnh thờ trong tranh chờ nhóm sửa thành ông Khôi. Câu có ghi trong ghiChuCau là câu mình viết thêm, đã duyệt 08/12.",
-  "ghiChuCau": "Câu viết thêm (đã duyệt 08/12): lời kể lúc bác Cả vào, câu của Na, chữ trong bảng kiểm và lời nhắc ô bẫy, chữ trong các trò thắp hương, ba câu bà kể về ông Khôi, thẻ báo trước Ải 5.",
+  "ten": "Thầy cúng đến muộn",
+  "thoiGian": "11 giờ trưa 23 tháng Chạp",
   "dongHo": true,
+  "ghiChu": "Bản làm lại 14/12 theo bản thiết kế Chặng 1 của nhóm (Mốc 4). Thẻ câu nói số 2 do bác Cả cầm lịch nói (chốt 14/12). Hỏi bà ở bước xếp thẻ. Đồng hồ ở thanh trên: 11:00, 11:10 thầy gọi; sau khi chốt cách làm lễ giờ theo lựa chọn (đợi thầy: 13:15), lưu ở m4.gio. Thắp hương, cắm hương, chờ hương tàn giữ cảnh bản cũ; lúc hương cháy, 3 câu khấn đã chọn hiện trước rồi tới lời bà kể về ông Khôi và hộp trên tủ. Lời thoại chính lấy nguyên văn bản thiết kế; câu Claude viết ghi ở DUYET.md mục O. Dòng trên điện thoại cô Thu diễn đạt lại ý nhà nghiên cứu Phạm Đình Hải mà bản thiết kế dẫn từ VnExpress, có link nguồn.",
   "canh": {
-    "san-truoc": {
-      "kieu": "di",
-      "anh": "anh/nen/c1-san-truoc.webp",
-      "ten": "Sân trước",
-      "dat": 84,
-      "diTu": 3,
-      "diDen": 95,
-      "amThanh": "san",
-      "khung": [
-        60,
-        62,
-        1.25
-      ],
-      "hieuUng": [
-        "la-roi",
-        "nang"
-      ],
-      "dien": {
-        "toi": {
-          "x": 62,
-          "hien": true,
-          "huong": -1
-        },
-        "bac-ca": {
-          "x": 2,
-          "hien": false,
-          "huong": 1
-        },
-        "na": {
-          "x": 2,
-          "hien": false,
-          "huong": 1
-        }
-      }
-    },
     "gian-nha-chinh": {
       "anh": "anh/nen/c1-gian-nha.webp",
       "ten": "Gian nhà chính",
@@ -63,141 +27,263 @@
   "buoc": [
     {
       "loai": "nhiem-vu",
-      "canh": "san-truoc",
-      "gio": "10:30",
+      "canh": "gian-nha-chinh",
+      "gio": "11:00",
       "nhan": "Chương 1 · Ải 4",
-      "tieuDe": "Làm lễ",
-      "chu": "Trưa 23 tháng Chạp. Thắp hương và làm lễ đúng giờ, đúng thứ tự.",
+      "tieuDe": "Thầy cúng đến muộn",
+      "chu": "11 giờ trưa 23 tháng Chạp. Mâm đã bày. Bác Cả đã đặt cọc một thầy cúng hẹn 11 giờ.",
       "nut": "Bắt đầu"
     },
     {
       "loai": "ke",
-      "dien": {
-        "bac-ca": {
-          "tu": 2,
-          "x": 27,
-          "hien": true
-        },
-        "na": {
-          "tu": 2,
-          "x": 36,
-          "chay": true,
-          "hien": true,
-          "nhay": true
-        }
-      },
-      "chu": "Cổng kẹt mở. Bác Cả Cường sang, áo sơ mi phẳng phiu, tay cầm cuốn lịch nhỏ. Na chạy trước."
+      "nguoi": "bac-ca",
+      "chu": "Bác Cả mặc sơ mi, cầm cuốn văn khấn và cuốn lịch nhỏ."
     },
     {
-      "loai": "di",
-      "den": "bac-ca",
-      "goiY": "Ra đón bác Cả"
+      "loai": "ke",
+      "gio": "11:10",
+      "nguoi": "bac-ca",
+      "chu": "11 giờ 10, điện thoại bác Cả reo. Thầy cúng gọi: “Hôm nay kín lịch, 1 giờ chiều tôi mới tới được.”"
+    },
+    {
+      "loai": "noi",
+      "ai": "me",
+      "chu": "Con phải đi lúc 12 giờ."
     },
     {
       "loai": "noi",
       "ai": "bac-ca",
-      "gio": "10:35",
-      "dien": {
-        "bac-ca": {
-          "cam": "xem-lich"
-        }
-      },
-      "chu": "Mấy giờ rồi các cháu? Nhà mình làm lễ trước giờ ngọ, còn kịp."
-    },
-    {
-      "loai": "noi",
-      "ai": "na",
-      "dien": {
-        "na": {
-          "nhay": true
-        },
-        "bac-ca": {
-          "cam": ""
-        }
-      },
-      "chu": "Bố em xem lịch từ sáng tới giờ ba lần rồi đó!"
-    },
-    {
-      "loai": "di",
-      "toi": 84,
-      "an": true,
-      "dan": "bac-ca",
-      "danCach": 7,
-      "goiY": "Vào nhà",
-      "dien": {
-        "na": {
-          "x": 92,
-          "chay": true,
-          "an": true
-        }
-      }
+      "cam": "xem-lich",
+      "chu": "Đợi thầy cho đúng."
     },
     {
       "loai": "ke",
-      "canh": "gian-nha-chinh",
-      "nguoi": "ba",
-      "gio": "10:40",
-      "chu": "Mâm đã đặt lên bàn thờ. Cả nhà tập trung dần ở gian giữa: bác Cả, bố, mẹ, cô Thu, Na. Bà ngồi ghế gần bàn thờ."
+      "nguoi": null,
+      "chu": "Cả nhà mỗi người một ý về giờ làm lễ."
     },
     {
-      "loai": "noi",
-      "ai": "ba",
-      "cam": "nghiem",
-      "chu": "Năm nay bà không cầm hương được. Cháu thắp thay bà."
-    },
-    {
-      "loai": "kiem-le",
-      "gio": "10:45",
+      "loai": "xep-o",
+      "gio": "11:12",
       "o": [
         {
-          "nhom": "mam",
-          "dung": true,
-          "chu": "Mâm 4 món: xôi gấc, gà luộc, giò, canh"
+          "id": "ca",
+          "chu": "Cả nước đều vậy"
         },
         {
-          "nhom": "ca-kho",
-          "chu": "Đĩa cá chép kho",
-          "ai": "ba",
-          "sai": "Cá để thả ao, nhà mình không nấu cá đâu cháu. Sổ Nếp có ghi đấy."
+          "id": "vung",
+          "chu": "Tùy vùng, tùy nhà"
         },
         {
-          "nhom": "qua",
-          "dung": true,
-          "chu": "Hoa quả: chuối, quýt, hồng"
-        },
-        {
-          "nhom": "mu",
-          "dung": true,
-          "chu": "Mũ và vàng mã (để chờ hóa sau lễ)"
-        },
-        {
-          "nhom": "thanh-long",
-          "chu": "Đĩa thanh long",
-          "ai": "me",
-          "sai": "Thanh long đâu có trong sổ chợ của bà, con xem lại nhé."
-        },
-        {
-          "nhom": "nuoc",
-          "dung": true,
-          "chu": "Chén nước"
-        },
-        {
-          "nhom": "huong",
-          "dung": true,
-          "chu": "Hương và nến"
+          "id": "khong",
+          "chu": "Chưa có căn cứ"
         }
       ],
+      "the": [
+        {
+          "id": "1",
+          "ai": "ba",
+          "ten": "Bà Thìn",
+          "chu": "Nhà nào cũng tiễn ông Táo vào dịp 23 tháng Chạp.",
+          "o": "ca",
+          "dung": "Đúng. Ngày thì cả nước giống nhau, cách làm mới khác.",
+          "sai": "Chưa đúng. Ngày 23 tháng Chạp là điều cả nước giống nhau."
+        },
+        {
+          "id": "2",
+          "ai": "bac-ca",
+          "ten": "Bác Cả, cầm cuốn lịch",
+          "chu": "Phải cúng xong trước 12 giờ trưa.",
+          "o": "vung",
+          "dung": "Đúng. Đây là quan niệm phổ biến ở miền Bắc, không phải nơi nào cũng vậy.",
+          "sai": "Chưa đúng. Nhiều nhà miền Bắc làm vậy, nhưng trong Nam nhiều nhà cúng buổi tối."
+        },
+        {
+          "id": "3",
+          "ai": "thu",
+          "ten": "Cô Thu, đọc báo",
+          "chu": "Báo viết không cần chọn giờ, xong trước 11 giờ đêm là được.",
+          "o": "vung",
+          "dung": "Đúng. Có nguồn viết vậy, có chuyên gia lại khuyên giờ Ngọ. Khi các nguồn vênh nhau, hỏi xem nhà mình theo cách nào.",
+          "sai": "Chưa hẳn. Có báo viết vậy thật, nhưng nguồn khác lại khuyên giờ Ngọ: các nguồn đang vênh nhau."
+        },
+        {
+          "id": "4",
+          "ai": "me",
+          "ten": "Mẹ Mai",
+          "chu": "Nhà bạn mẹ ở Sài Gòn toàn cúng buổi tối.",
+          "o": "vung",
+          "dung": "Đúng. Trong Nam nhiều nhà đợi xong việc bếp núc mới tiễn các Táo.",
+          "sai": "Chưa đúng. Đây là cách làm có thật, khác theo vùng."
+        },
+        {
+          "id": "5",
+          "ai": "na",
+          "ten": "Bé Na, giơ điện thoại",
+          "chu": "Video bảo phải thả cá ở sông lớn mới linh, ao làng không tính!",
+          "o": "khong",
+          "dung": "Đúng. Không nguồn đáng tin nào nói vậy. Chỗ thả đúng là chỗ cá sống được.",
+          "sai": "Chưa đúng. Đây là tin chưa có căn cứ, chỉ nghe trên mạng."
+        }
+      ],
+      "ba": "Nhà mình làm trước trưa, vì ông bà ngày trước làm thế, ông Táo lên đường buổi trưa. Nhà khác làm buổi tối cũng có lý do của nhà họ.",
       "chu": {
-        "tenBang": "Bảng kiểm trước khi thắp hương",
-        "goiY": "Đánh dấu những thứ đã có trên bàn thờ. Chạm ô trong bảng, hoặc chạm vào đồ lễ.",
-        "dem": "Đã kiểm {n}/{tong}",
-        "xong": "Đủ lễ rồi. Giờ thắp hương.",
-        "nutXong": "Thắp hương"
+        "goiY": "Xếp mỗi câu nói vào một ô. Hỏi bà nếu muốn, rồi chốt.",
+        "hoiBa": "Hỏi bà trước khi chốt",
+        "chot": "Chốt phần xếp",
+        "conThieu": "Còn {n} câu chưa xếp. Xếp hết rồi hãy chốt.",
+        "ket": "Xếp đúng {n}/{tong} câu.",
+        "daHoi": "Bạn đã hỏi bà trước khi chốt.",
+        "chuaHoi": "Bạn chốt mà chưa hỏi bà.",
+        "tiep": "Tiếp"
       }
     },
     {
+      "loai": "chon-moi",
+      "gio": "11:15",
+      "goiY": "11 giờ 15. Thầy 1 giờ mới tới, mẹ phải đi lúc 12 giờ. Làm lễ thế nào?",
+      "luu": "m4.cach",
+      "luuGio": "m4.gio",
+      "dienThoai": {
+        "luu": "m4.docDt",
+        "nut": "Xem điện thoại cô Thu",
+        "ung": "Trình duyệt",
+        "dong": "Đóng",
+        "bao": "VnExpress",
+        "tieuDe": "Nghi thức cúng ông Táo",
+        "ghiChu": "Diễn đạt lại ý chính, không phải nguyên văn bài báo.",
+        "doan": [
+          "Nhà nghiên cứu Phạm Đình Hải: lễ Táo quân không mời thầy, không cần sớ. Chủ nhà tự khấn bằng lời của mình, vì Táo quân là thần trong nhà."
+        ],
+        "nguon": {
+          "ten": "VnExpress",
+          "url": "https://vnexpress.net/nghi-thuc-cung-ong-tao-4707266.html"
+        }
+      },
+      "lua": [
+        {
+          "id": "doi",
+          "chu": "Đợi thầy đến 1 giờ",
+          "hk": 1,
+          "gio": "13:15",
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Lễ bắt đầu lúc 1 giờ 15. Mẹ đã phải đi. Bà ngồi lặng vì quá giờ ngọ của nhà."
+            }
+          ]
+        },
+        {
+          "id": "ba",
+          "chu": "Cúng ngay, bà khấn",
+          "hk": 1,
+          "gio": "11:20",
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Đúng giờ, đủ mẹ. Bà khấn được nửa bài thì mỏi tay."
+            },
+            {
+              "ai": "bac-ca",
+              "chu": "Việc tôi lo thì không ai cần."
+            }
+          ]
+        },
+        {
+          "id": "chau",
+          "chu": "Cúng ngay, cháu khấn bằng lời mình",
+          "hk": {
+            "neu": "m4.docDt",
+            "co": 1,
+            "khong": 2
+          },
+          "gio": "11:20",
+          "loi": {
+            "neu": "m4.docDt",
+            "co": [
+              {
+                "ai": "bac-ca",
+                "chu": "Cháu chắc không cần thầy?"
+              },
+              {
+                "ai": null,
+                "chu": "Bạn kể lại lời nhà nghiên cứu. Bác gật, nhưng vẫn tiếc vai của mình."
+              }
+            ],
+            "khong": [
+              {
+                "ai": "bac-ca",
+                "chu": "Cháu chắc không cần thầy?"
+              },
+              {
+                "ai": null,
+                "chu": "Bạn không trả lời được. Bác đứng dậy ra sân."
+              }
+            ]
+          }
+        },
+        {
+          "id": "bac",
+          "chu": "Lối thứ ba: bác Cả khấn ngay, theo sách của bác",
+          "khoa": "m4.docDt",
+          "gio": "11:20",
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Đúng giờ, đủ mẹ. Bác Cả khấn theo bài trong sách của bác, cả nhà đứng sau. Bác gọi báo thầy, cảm ơn."
+            },
+            {
+              "ai": "ba",
+              "cam": "cuoi",
+              "chu": "Năm sau cháu khấn nhé."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "loai": "chon-nhieu",
+      "gioTheo": "m4.gio",
+      "goiY": "Nhà mình muốn thưa gì với ông Táo năm nay? Chọn đúng 3 câu.",
+      "luu": "m4.khan",
+      "luuKieu": "m4.kieuKhan",
+      "so": 3,
+      "lua": [
+        {
+          "id": "k1",
+          "chu": "Xin cho nhà con năm mới làm ăn phát tài, trúng lớn"
+        },
+        {
+          "id": "k2",
+          "chu": "Xin cho con thi đỗ, đi làm được thăng chức"
+        },
+        {
+          "id": "k3",
+          "chu": "Năm qua nhà con có lúc to tiếng với nhau. Con xin nhận lỗi, năm tới sẽ sửa"
+        },
+        {
+          "id": "k4",
+          "chu": "Cảm ơn ông giữ bếp lửa nhà con ấm cả năm"
+        },
+        {
+          "id": "k5",
+          "chu": "Xin ông tâu điều tốt, cho bà con mau lành tay"
+        },
+        {
+          "id": "k6",
+          "chu": "Đọc nguyên bài văn khấn in sẵn, không thêm lời mình"
+        }
+      ],
+      "dem": "Đã chọn {n}/{tong}",
+      "nut": "Chốt lời khấn",
+      "ket": {
+        "dung": "Đúng ý nghĩa lễ Táo: nhìn lại một năm, nhận lỗi, cảm ơn, mong điều tốt.",
+        "tai": "Bạn đã chọn câu xin tài lộc. Nhiều người làm vậy, nhưng có nhà nghiên cứu cho rằng cầu phát tài là không đúng ý nghĩa lễ Táo: đây là dịp kiểm điểm cuối năm.",
+        "gan": "Gần đúng. Thiếu câu nhận lỗi hoặc câu cảm ơn, hai ý chính của lễ Táo."
+      },
+      "ketThem": "Lúc hương cháy, 3 câu bạn chọn hiện thành phụ đề."
+    },
+    {
       "loai": "thap-huong",
-      "gio": "10:50",
       "chu": {
         "nen": "Chạm vào hai ngọn nến để thắp.",
         "nenTruoc": "Thắp hai ngọn nến trước đã.",
@@ -215,16 +301,7 @@
       "chu": "Nói tên mình, nói cảm ơn. Nói bằng cái giọng mình hay nói."
     },
     {
-      "loai": "khan",
-      "chu": {
-        "chu": "Bạn cầm nén hương, chắp tay, khấn trong đầu.",
-        "phu": "Không cần nói to, không cần thuộc văn khấn.",
-        "nut": "Con khấn xong"
-      }
-    },
-    {
       "loai": "cam-huong",
-      "gio": "10:55",
       "thuTu": [
         {
           "ai": "toi",
@@ -267,7 +344,6 @@
       "ai": "ba",
       "giay": 10,
       "soNen": 6,
-      "gioXong": "11:00",
       "dangChay": "Hương đang cháy…",
       "daTan": "Hương đã tàn.",
       "hopO": [
@@ -289,87 +365,165 @@
         {
           "chu": "Cái hộp ấy, từ hôm ông đi bà chưa mở lại."
         }
+      ],
+      "khanTheo": {
+        "luu": "m4.khan",
+        "ai": "m4.cach",
+        "aiMap": {
+          "doi": null,
+          "ba": "ba",
+          "chau": "toi",
+          "bac": "bac-ca"
+        },
+        "thay": "Thầy khấn: ",
+        "lua": [
+          {
+            "id": "k1",
+            "chu": "Xin cho nhà con năm mới làm ăn phát tài, trúng lớn"
+          },
+          {
+            "id": "k2",
+            "chu": "Xin cho con thi đỗ, đi làm được thăng chức"
+          },
+          {
+            "id": "k3",
+            "chu": "Năm qua nhà con có lúc to tiếng với nhau. Con xin nhận lỗi, năm tới sẽ sửa"
+          },
+          {
+            "id": "k4",
+            "chu": "Cảm ơn ông giữ bếp lửa nhà con ấm cả năm"
+          },
+          {
+            "id": "k5",
+            "chu": "Xin ông tâu điều tốt, cho bà con mau lành tay"
+          },
+          {
+            "id": "k6",
+            "chu": "Đọc nguyên bài văn khấn in sẵn, không thêm lời mình"
+          }
+        ]
+      }
+    },
+    {
+      "loai": "na-hoi",
+      "nguoi": "na",
+      "cam": "ngac-nhien",
+      "cau": "Không có thầy thì ông Táo có nghe được không ạ?",
+      "dap": [
+        {
+          "chu": "Có. Táo quân là thần trong nhà, xưa nay chủ nhà tự khấn Nôm, không cần sớ",
+          "dung": true
+        },
+        {
+          "chu": "Không, phải có sớ thì mới lên tới thiên đình"
+        },
+        {
+          "chu": "Chỉ nghe được nếu khấn bằng chữ Hán"
+        }
+      ],
+      "giai": "Táo quân là thần trong nhà. Lễ Táo xưa nay chủ nhà tự khấn bằng lời của mình, không cần thầy, không cần sớ."
+    },
+    {
+      "loai": "lat-the",
+      "the": [
+        {
+          "ma": 8,
+          "theo": "m4.cach",
+          "chon": {
+            "doi": "Đợi thầy cúng đến 1 giờ chiều mới làm lễ.",
+            "ba": "Để bà khấn dù bà đang đau tay.",
+            "chau": "Tự khấn bằng lời của mình.",
+            "bac": "Để bác Cả khấn ngay theo sách, gọi báo thầy."
+          }
+        },
+        {
+          "ma": 9,
+          "theo": "m4.kieuKhan",
+          "chon": {
+            "tai": "Chọn câu xin phát tài, thi đỗ trong lời khấn.",
+            "dung": "Lời khấn có nhận lỗi, cảm ơn, mong điều tốt.",
+            "gan": "Lời khấn thiếu câu nhận lỗi hoặc câu cảm ơn."
+          }
+        }
       ]
     },
     {
       "loai": "noi",
       "ai": "bac-ca",
       "cam": "cuoi",
-      "chu": "Xong rồi.",
-      "gio": "11:00"
+      "chu": "Xong rồi."
     },
     {
-      "loai": "noi",
-      "ai": "ba",
-      "cam": "cuoi",
-      "chu": "Đúng rồi."
-    },
-    {
-      "loai": "dong-dau",
-      "dau": "hieu",
-      "ma": "H2",
-      "nhan": "Ải 4 · Làm lễ",
-      "tieuDe": "Bà đóng Dấu Hiểu",
-      "ghi": {
-        "nhan": "nha",
-        "chu": "Lễ nhà họ Lê làm trước giờ ngọ. Mọi người cùng thắp hương: Cháu (thay bà), bác Cả, bố, mẹ, cô Thu, Na."
-      },
-      "nut": "Tiếp"
-    },
-    {
-      "loai": "ke",
-      "nguoi": "me",
-      "chu": "Mẹ và cô Thu hạ mâm xuống. Mẹ gói vàng mã đặt vào một chiếc mâm nhỏ."
-    },
-    {
-      "loai": "noi",
-      "ai": "me",
-      "chu": "Cái này để ra sân sau lo."
-    },
-    {
-      "loai": "nhan",
-      "ai": "me",
-      "nhan": "Mẹ đưa cho bạn",
-      "vat": [
+      "loai": "cham-dau",
+      "nhan": "Ải 4 · Thầy cúng đến muộn",
+      "tieuDe": "Bà đóng Dấu",
+      "dau": [
         {
-          "id": "vang-ma",
-          "ten": "Xấp vàng mã",
-          "moTa": "Để hóa ở sân sau"
+          "loai": "hoi",
+          "ma": "Q4",
+          "co": "Tách được điều cả nước giống nhau, điều tùy vùng, tin chưa có căn cứ.",
+          "thieu": "Xếp đúng ít nhất 4 trong 5 câu nói vào đúng ô."
+        },
+        {
+          "loai": "hoi",
+          "ma": "Q5",
+          "co": "Hỏi bà trước khi chốt.",
+          "thieu": "Hỏi người nhà trước khi chốt, nhất là khi các nguồn vênh nhau."
+        },
+        {
+          "loai": "hieu",
+          "ma": "H4",
+          "co": "Lời khấn đúng ý nghĩa lễ Táo: nhận lỗi, cảm ơn, mong điều tốt.",
+          "thieu": "Lời khấn cần có nhận lỗi và cảm ơn, không xin tài lộc; trả lời đúng câu của Na."
         }
       ],
-      "nut": "Cầm lấy"
-    },
-    {
-      "loai": "noi",
-      "ai": "ba",
-      "chu": "Xong lễ rồi. Còn tiễn ông Táo nữa. Cá ra ao, vàng ở sân sau. Hỏi bố chỗ thả với chỗ hóa."
+      "ghi": [
+        {
+          "nhan": "vung",
+          "chu": "Miền Bắc thường cúng trước trưa, trong Nam nhiều nhà cúng buổi tối"
+        },
+        {
+          "nhan": "pho",
+          "chu": "Lễ Táo chủ nhà tự khấn Nôm, không cần thầy, không cần sớ"
+        },
+        {
+          "nhan": "pho",
+          "chu": "Ý chính lời khấn: kiểm điểm, cảm ơn, cầu bình an"
+        },
+        {
+          "nhan": "nha",
+          "chu": "Cúng trước giờ ngọ"
+        },
+        {
+          "nhan": "kiem",
+          "chu": "“Thả sông lớn mới linh”: chưa có căn cứ"
+        }
+      ],
+      "nut": "Tiếp"
     },
     {
       "loai": "ket-ai",
       "camNang": 7,
-      "dau": "hieu",
+      "maDau": [
+        "Q4",
+        "Q5",
+        "H4"
+      ],
       "chamSao": true,
       "xuMoiSao": 20,
       "kcBaSao": 1,
       "chuong": "Dấu nếp đầu xuân",
-      "chu": "Lễ làm trước giờ ngọ, đủ lễ, đúng thứ tự thắp hương.",
-      "daNhan": "Đã nhận dấu",
+      "chu": "Lễ đã xong. Ông Táo nghe lời của chính nhà mình.",
+      "daNhan": "Dấu của ải này",
       "baKhen": [
-        "Bà khen: Cháu làm lễ chững chạc như người lớn rồi.",
-        "Bà khen: Được rồi. Lần sau mở Sổ Nếp ra kiểm trước nhé.",
-        "Bà khen: Không sao, kiểm lại mấy lần cũng được mà."
+        "Bà khen: Biết hỏi, biết chọn, cả nhà vẫn vui. Giỏi lắm!",
+        "Bà khen: Được rồi. Thiếu dấu nào thì chơi lại ải này nhé.",
+        "Bà khen: Không sao. Hiểu thì mới giữ được, mình làm lại."
       ],
       "nutSau": "Sang Ải {n}",
       "nutVe": "Về bản đồ",
       "daNhanThuong": "Lần này chưa vượt số sao cũ, nên chưa có thêm xu.",
-      "anh": "anh/ui/ai-4.webp",
-      "sapToi": {
-        "nen": "anh/ui/sap-ai-5.webp",
-        "nv": "anh/nv/bo-cuoi.webp",
-        "nhan": "Sắp tới · Ải 5 Tiễn ông Táo",
-        "tieuDe": "Ra ao cùng bố",
-        "chu": "Chiều 23, thả ba con cá ở ao làng và hóa vàng ở sân sau. Chỗ nào thả, chỗ nào hóa, bạn tự quan sát rồi chọn."
-      }
+      "anh": "anh/ui/ai-4.webp"
     }
   ]
 }
