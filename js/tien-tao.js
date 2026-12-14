@@ -123,13 +123,13 @@
       H.goiY(goc, G.nghieng);
       nutThay(goc, G.nutNghieng, function () { nghieng(70, true); });
     }
-    var daRa = 0, goc0 = 0;
+    var daRa = 0, goc0 = 0, SO_CA = b.soCa || 3;         // b.soCa: số cá bơi ra (bản làm lại: 2 con, một con đã chết)
     function nghieng(deg, tuTu) {
       goc0 = Math.max(goc0, Math.min(70, deg));
       nut.style.setProperty('--goc', (-goc0) + 'deg');
       var can = Math.floor(goc0 / 18);                     // 18°, 36°, 54°: ba con lần lượt bơi ra
-      while (daRa < Math.min(3, can)) caRa(daRa++);
-      if (daRa >= 3 && buoc === 'nghieng') {
+      while (daRa < Math.min(SO_CA, can)) caRa(daRa++);
+      if (daRa >= SO_CA && buoc === 'nghieng') {
         buoc = 'cho';
         H.sau(tuTu ? 1400 : 1100, function () {
           am('dung');
@@ -224,6 +224,11 @@
     var khay = '<div class="tt-khay" role="group" aria-label="' + esc(G.khay) + '">' + b.mon.map(function (m, k) {
       return '<button type="button" class="tt-mon" data-k="' + k + '">' + H.anhVat(m.anh) + '<span>' + esc(m.ten) + '</span></button>';
     }).join('') + '</div>';
+    if (b.tranh && b.tranh.length) {                    // Chương 1 làm lại: đồ không phải cho ông Táo nằm khay riêng, chạm thì bố chặn lại
+      khay += '<div class="tt-khay tt-khay-rieng" role="group" aria-label="' + esc(G.khayRieng) + '"><p>' + esc(G.khayRieng) + '</p>' + b.tranh.map(function (m, k) {
+        return '<button type="button" class="tt-mon tt-rieng" data-r="' + k + '">' + H.anhVat(m.anh) + '<span>' + esc(m.ten) + '</span></button>';
+      }).join('') + '</div>';
+    }
     H.khung(goc, 'tt tt-hoa', '', H.bang(b, 'tt-ban', lua), khay);
     var oLua = goc.querySelector('.tt-lua'), xo = goc.querySelector('.tt-xo');
     H.goiY(goc, G.tha);
@@ -263,6 +268,13 @@
     }
     goc.addEventListener('click', function (e) {
       var n = e.target.closest('.tt-mon');
+      if (n && n.classList.contains('tt-rieng')) {
+        e.stopPropagation();
+        var m = b.tranh[+n.getAttribute('data-r')], s = cb.c1 ? cb.c1() : null;
+        H.noi(goc, cb, 'bo', G.chan); H.lac(n);
+        if (s && m.tranh) { s.m5 = s.m5 || {}; s.m5.thuTranh = true; cb.luu(); }
+        return;
+      }
       if (n && !n.disabled && goc.contains(n)) { e.stopPropagation(); thaMon(+n.getAttribute('data-k'), n); }
     });
     xo.addEventListener('click', function (e) {

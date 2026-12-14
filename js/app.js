@@ -440,6 +440,11 @@
     T.bai.forEach(function (b) { bai[b.id] = b; });
     T.chuong.forEach(function (c) { c.bai.forEach(function (id) { chuongCua[id] = c; }); });
     el.onclick = null;
+    if (phu && bai[phu] && bai[phu].loai === 'so-tay' && window.SoTay) {      // Sổ tay Nếp: #thu-vien/so-tay-1
+      SoTay.trang(el, '<div class="chi-dt">' + dauKhu(T.nhanThuPhong, '#thu-vien') + '</div>',
+        '<p class="tvt-keo"><a href="#thu-vien">' + esc(T.nhanThuPhong) + '</a> <span aria-hidden="true">/</span> ' + esc(chuongCua[phu] ? chuongCua[phu].ten : '') + '</p>');
+      return;
+    }
     if (phu && bai[phu] && bai[phu].loai === 'cam-nang' && window.CamNang) { CamNang.ve(el, bai[phu], T, chuongCua[phu], +trang || 1, dauKhu); return; }   // cuốn cẩm nang: #thu-vien/<cuốn>/<trang>
     if (phu && bai[phu]) { veBaiDoc(T, bai[phu], chuongCua[phu], el); return; }
     el.innerHTML = '<div class="chi-dt">' + dauKhu(T.nhan) + '</div><div class="tvt-dem">' +
@@ -449,11 +454,11 @@
       T.chuong.map(function (c) {
         return '<section class="tv-chuong"><h2>' + esc(T.tenChuong.replace('{so}', c.so).replace('{ten}', c.ten)) + '</h2><div class="tv-cuon-ds">' +
           c.bai.map(function (id) {
-            var b = bai[id], co = b && (b.loai === 'cam-nang' || (b.doan && b.doan.length));
+            var b = bai[id], co = b && (b.loai === 'cam-nang' || b.loai === 'so-tay' || (b.doan && b.doan.length));
             if (!b) return '';
             var moi = c.so === 1 && b.ai != null && xong.indexOf(b.ai) >= 0 && daDoc.indexOf(b.id) < 0;   // qua ải liên quan mà chưa mở bài
             return '<a class="cuon' + (moi ? ' moi' : '') + '" href="#thu-vien/' + esc(b.id) + '"><img src="' + esc(b.anhNho || b.anh) + '" alt="" loading="lazy">' +
-              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(b.loai === 'cam-nang' ? T.camNang.nhanCuon : co ? T.moCuon : T.nhanDangViet) + '</em></span>' +
+              '<span><b>' + esc(b.ten) + '</b><em' + (co ? '' : ' class="dang-viet"') + '>' + esc(b.loai === 'cam-nang' || b.loai === 'so-tay' ? T.camNang.nhanCuon : co ? T.moCuon : T.nhanDangViet) + '</em></span>' +
               (moi ? '<i class="cuon-moi">' + esc(T.nhanMoi) + '</i>' : '') + '</a>';
           }).join('') + '</div></section>';
       }).join('') + '</div>';

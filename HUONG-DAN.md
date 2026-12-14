@@ -1,4 +1,4 @@
-# Nếp Việt · prototype (Chương 1 đang làm lại: Ải 0–4 chơi được, Ải 5–6 sắp có)
+# Nếp Việt · prototype (Chương 1 bản làm lại: Ải 0–6 chơi trọn)
 
 ## Cấu trúc thư mục
 
@@ -167,6 +167,8 @@ Cảnh có `"kieu": "di"` là cảnh đi lại. Tranh nền vẽ không có ngư
 Ải 1 và Ải 2 làm theo bản thiết kế Chặng 1 của nhóm. Trò nằm ở `js/nep-moi.js`, dữ liệu trong `moc-1.json` (bước `kiem-ban-tho`: tọa độ bàn thờ Na dọn `na`, đúng nếp `dung`, đồ thêm `them`, 6 chỗ `cho`) và `moc-2.json` (bước `sap-hang`: 10 món `mon`, 10 chỗ đặt `cho`, tranh, ông Khang, anh Tú). Câu Na hỏi là bước `na-hoi` (đáp án đúng có `"dung": true`), thẻ vỡ lẽ là `lat-the` (mặt trước lấy theo lựa chọn đã lưu, ví dụ `"theo": "m1.v.4"`), bà đóng Dấu là `cham-dau` (điều kiện ở `NepMoi.cham` trong `js/nep-moi.js`). Mở khóa ải: `khu.json` → `chuong1.choiDuoc`.
 
 Ải 3, Ải 4 (đợt 2): `mo-tui` (nhãn từng món ở `nhan`, món ở `mon`, câu bà ở `ba`), `chon-moi` (mỗi lựa chọn trong `lua`: `id` lưu vào `luu`; `khoa` là đường dẫn phải đúng mới mở, chữ khi khóa ở `chung.json` → `loiBaKhoa`; `hk` số nấc Hòa khí mất; `loi` các câu đáp, `ai: null` là lời kể; `dienThoai` là màn hình điện thoại giả, đọc tới cuối thì đặt `dienThoai.luu`), `xep-o` (ô ở `o`, thẻ ở `the` với ô đúng `o` và lời `dung`, `sai`), `chon-nhieu` (lời nhận xét `ket.dung|tai|gan`). Điều kiện Dấu ở `NepMoi.cham`.
+
+Ải 5, Ải 6 (đợt 3): `hoa-vang` có `theoTui` (tên, ảnh 10 món; `tranh` là các món Tránh), `xem-cho` (3 chỗ ở `diem`, `phu` là ảnh ghép lên tranh), `ngoai-doi` (tin thật ở `tin`), `dem-dau-moi` (danh hiệu, lời kết theo Hòa khí ở `ketHk`, chữ trên thẻ ảnh), `so-tay` (nút mở Sổ tay, lời nhắc .ics ở `nhac`). Nội dung Sổ tay sửa ở `noi-dung/cam-nang/so-tay.json`.
 
 ### Góc vỡ lẽ
 

@@ -1,24 +1,22 @@
 {
-  "trangThai": "da-duyet",
+  "trangThai": "cho-duyet",
   "so": 5,
-  "ten": "Tiễn ông Táo",
-  "thoiGian": "Chiều 23 tháng Chạp",
-  "ghiChu": "Kịch bản Ải 5 theo đặc tả đã chốt (TIEN-DO): mẹ đưa lại túi cá ở bếp (ý tưởng đã duyệt 08/12); bố và Na cùng đi ra ao. Tranh NEN-17 nhìn ngang mặt ao, không có lối đi ngang nên cảnh đi lại làm trên tranh bờ ao NEN-17b (c1-bo-ao), tới ao thì chọn trên tranh NEN-17 (3 điểm sáng, xem cận cảnh NEN-18_01..03). Thả cá trên NEN-19: kéo túi sát mặt nước, vuốt xuống chậm để nghiêng, cá tự bơi ra, bỏ túi vào thùng rác; buông túi xuống ao hoặc vuốt quá nhanh làm túi tuột tay thì tính một lỗi. Sân sau NEN-20: chọn chỗ hóa. Hóa vàng trên NEN-21: bộ mũ rồi 3 xấp vàng mã, lửa do web vẽ, dội xô nước cho tắt hẳn. Mỗi trò tính tối đa một lỗi.",
-  "ghiChuCau": "Câu nối viết thêm (đã duyệt 08/12): lời mẹ ở bếp, lời bố lúc ra ao và sau khi thả cá, lời kể, mô tả các chỗ, câu bố nhắc khi lửa còn to, câu khi cá bơi ra. Câu lấy từ đặc tả: 'Chỗ này nước đục, cá khó sống đấy cháu.', 'Túi mà xuống ao thì ao khổ.', 'Bố chuẩn bị sẵn đồ rồi, con chọn chỗ hóa nhé', 'Chỗ đó không được.', 'Ông Táo về trời nhẹ nhàng rồi.'",
-  "motLoiMoiTro": true,
+  "ten": "Ao không như mọi năm",
+  "thoiGian": "Trưa 23 tháng Chạp",
+  "ghiChu": "Bản làm lại 14/12 theo bản thiết kế Chặng 1 của nhóm (Mốc 5): hóa vàng trước (món theo túi đồ lễ, đồ không phải cho ông Táo ở khay riêng, chạm thì bố chặn lại; chạm đồ Tránh thì mất Dấu Giữ G6), rồi ra ao. Bến nam dùng tranh ao gần cống (ao-gan-cong) ghép cá chết A5-03; bến sông A5-01, hồ chùa làng A5-02 (chùa làng Nếp, không phải chùa Đa). Thả cá giữ thao tác bản cũ, 2 con. Lời thoại chính lấy nguyên văn bản thiết kế; câu Claude viết ghi ở DUYET.md mục P.",
   "canh": {
-    "bep": {
-      "anh": "anh/nen/c1-bep.webp",
-      "ten": "Bếp",
+    "san-sau": {
+      "anh": "anh/nen/c1-san-sau.webp",
+      "ten": "Sân sau",
       "khung": [
         50,
         50,
         1
       ],
       "hieuUng": [
-        "bui"
+        "la-roi"
       ],
-      "amThanh": "bep"
+      "amThanh": "san"
     },
     "bo-ao": {
       "kieu": "di",
@@ -66,70 +64,160 @@
         "nang"
       ],
       "amThanh": "lang"
-    },
-    "san-sau": {
-      "anh": "anh/nen/c1-san-sau.webp",
-      "ten": "Sân sau",
-      "khung": [
-        50,
-        50,
-        1
-      ],
-      "hieuUng": [
-        "la-roi"
-      ],
-      "amThanh": "san"
-    },
-    "gian-nha-chinh": {
-      "anh": "anh/nen/c1-gian-nha.webp",
-      "ten": "Gian nhà chính",
-      "khung": [
-        50,
-        50,
-        1
-      ],
-      "hieuUng": [
-        "bui"
-      ],
-      "khoi": [
-        47.5,
-        28
-      ],
-      "amThanh": "nha"
     }
   },
   "buoc": [
     {
       "loai": "nhiem-vu",
-      "canh": "bep",
+      "canh": "san-sau",
       "nhan": "Chương 1 · Ải 5",
-      "tieuDe": "Tiễn ông Táo",
-      "chu": "Chiều 23 tháng Chạp. Thả cá và hóa vàng đúng chỗ, đúng cách.",
+      "tieuDe": "Ao không như mọi năm",
+      "chu": "Trưa 23, ngay sau lễ. Hương cháy gần hết thì hóa vàng ở sân sau, rồi ra ao thả cá. Bố đi cùng.",
       "nut": "Bắt đầu"
     },
     {
-      "loai": "noi",
-      "ai": "me",
-      "cam": "cuoi",
-      "chu": "Túi cá mẹ thả trong chậu nước ở góc bếp đây. Ba con vẫn bơi khỏe lắm."
+      "loai": "ke",
+      "nguoi": "bo",
+      "chu": "Chậu sắt và xô nước có sẵn ở sân gạch sau nhà. Mũ áo hia và vàng mã để ở khay."
     },
     {
-      "loai": "nhan",
-      "ai": "me",
-      "nhan": "Mẹ đưa bạn túi cá",
-      "vat": [
+      "loai": "hoa-vang",
+      "nen": "anh/game/chau-sat.webp",
+      "ty": 1.7778,
+      "catDt": [
+        5,
+        95
+      ],
+      "chau": [
+        42,
+        52
+      ],
+      "xo": [
+        85,
+        30
+      ],
+      "mon": [
         {
-          "id": "tui-ca",
-          "ten": "Túi 3 con cá chép",
-          "moTa": "Ba con cá chép khỏe mua ở chợ sáng nay"
+          "ten": "Bộ mũ",
+          "anh": "anh/vat/mu-dung.webp"
+        },
+        {
+          "ten": "Xấp vàng mã",
+          "anh": "anh/vat/vang-ma.webp"
+        },
+        {
+          "ten": "Xấp vàng mã",
+          "anh": "anh/vat/vang-ma.webp"
+        },
+        {
+          "ten": "Xấp vàng mã",
+          "anh": "anh/vat/vang-ma.webp"
         }
       ],
-      "nut": "Cầm túi cá"
+      "chu": {
+        "khay": "Đồ cần hóa",
+        "tha": "Chạm từng món để thả vào chậu, bắt đầu từ bộ mũ.",
+        "thaTiep": "Đợi lửa nhỏ bớt rồi thả món tiếp theo.",
+        "doiLua": "Từ từ con, đợi lửa nhỏ bớt đã.",
+        "doi": "Đã hóa hết. Đợi lửa nhỏ rồi dội xô nước cho tắt hẳn.",
+        "tenXo": "Xô nước: dội cho tắt hẳn",
+        "xong": "Lửa tắt hẳn, tro nguội trong chậu sắt.",
+        "nutXong": "Ra ao",
+        "khayRieng": "Để riêng",
+        "chan": "Mấy thứ này không phải cho ông Táo, để riêng."
+      },
+      "theoTui": {
+        "mon": {
+          "A": {
+            "ten": "Bộ ba mũ giống nhau",
+            "anh": "anh/vat/mu-dong-bo.webp"
+          },
+          "B": {
+            "ten": "Bộ mũ hai ông một bà",
+            "anh": "anh/vat/mu-dung.webp"
+          },
+          "C": {
+            "ten": "Bộ mũ áo hia tượng trưng",
+            "anh": "anh/vat/mu-tuong-trung.webp"
+          },
+          "D": {
+            "ten": "Áo và hia",
+            "anh": "anh/vat/ao-hia.webp"
+          },
+          "E": {
+            "ten": "Bộ áo quần hia",
+            "anh": "anh/vat/ao-quan-hia.webp"
+          },
+          "F": {
+            "ten": "Vàng mã",
+            "anh": "anh/vat/vang-ma.webp"
+          },
+          "G": {
+            "ten": "Tiền âm phủ",
+            "anh": "anh/vat/tien-am-phu.webp"
+          },
+          "H": {
+            "ten": "Ô tô, điện thoại giấy",
+            "anh": "anh/vat/hang-ma-moi.webp"
+          },
+          "I": {
+            "ten": "Cá chép giấy",
+            "anh": "anh/vat/ca-giay.webp"
+          },
+          "J": {
+            "ten": "Ngựa giấy",
+            "anh": "anh/vat/ngua-giay.webp"
+          }
+        },
+        "motTap": "1 tập vàng mã",
+        "namTap": "5 tập vàng mã",
+        "tranh": [
+          "A",
+          "G",
+          "H"
+        ]
+      }
     },
     {
       "loai": "noi",
       "ai": "bo",
-      "chu": "Đi thôi con. Ra ao thả cá trước, về rồi hóa vàng."
+      "neu": {
+        "duong": "m2.vangMa",
+        "la": 5
+      },
+      "chu": "Khụ khụ… năm tập vàng mã, khói quá con ạ."
+    },
+    {
+      "loai": "noi",
+      "ai": "na",
+      "neu": {
+        "duong": "m2.vangMa",
+        "la": 5
+      },
+      "chu": "Cay mắt quá!"
+    },
+    {
+      "loai": "ke",
+      "nguoi": null,
+      "chu": "Tro nguội, bạn gom vào túi giấy."
+    },
+    {
+      "loai": "noi",
+      "ai": "ba",
+      "chu": "Thả ở bến nam như mọi năm."
+    },
+    {
+      "loai": "nhan",
+      "ai": "bo",
+      "nhan": "Bố đưa cho bạn",
+      "vat": [
+        {
+          "id": "tui-ca",
+          "ten": "Túi cá chép",
+          "moTa": "Ba con cá bố mua sáng nay, một con bơi nghiêng"
+        }
+      ],
+      "nut": "Cầm túi cá"
     },
     {
       "loai": "ke",
@@ -141,7 +229,7 @@
           "an": true
         }
       },
-      "chu": "Chiều muộn, nắng đã nghiêng. Na chạy trước dọc bờ ao, bố đi cạnh bạn."
+      "chu": "Giữa trưa, nắng nhạt. Na chạy trước dọc bờ ao, bố đi cạnh bạn."
     },
     {
       "loai": "di",
@@ -154,58 +242,111 @@
     {
       "loai": "ke",
       "canh": "ao-lang",
-      "chu": "Ao làng chiều 23. Bên kia là nhà văn hóa, dưới chân bờ có cái cống, phía nam có bến đá."
+      "nguoi": null,
+      "chu": "Tới nơi, bến nam nước đục, váng xanh, mấy con cá chết dạt bờ. Đầu làng mới có cống xả."
     },
     {
-      "loai": "noi",
-      "ai": "bo",
-      "chu": "Thả chỗ nào nước trong, cá sống được. Con xem kỹ rồi chọn nhé."
+      "loai": "ke",
+      "nguoi": "bo",
+      "chu": "Trong túi, con cá yếu đã nằm nghiêng, chết."
     },
     {
-      "loai": "chon-cho",
-      "ai": "bo",
-      "nen": "anh/nen/c1-ao-lang.webp",
-      "ty": 2,
-      "catDt": [
-        5,
-        95
-      ],
-      "xemTruoc": true,
+      "loai": "xem-cho",
       "diem": [
         {
-          "id": "cong",
-          "x": 13,
-          "y": 79,
-          "ten": "Góc gần cống",
+          "id": "nam",
+          "ten": "Bến nam quen",
+          "xa": "Bến nhà mình thả mọi năm",
           "anh": "anh/game/ao-gan-cong.webp",
-          "moTa": "Nước chảy ra từ cống, đục, có rác nổi."
+          "phu": {
+            "anh": "anh/vat/ca-chet.webp",
+            "x": 30,
+            "y": 62,
+            "w": 26
+          },
+          "moTa": "Nước đục, váng xanh, mấy con cá chết dạt bờ."
         },
         {
-          "id": "nha-van-hoa",
-          "x": 63,
-          "y": 43,
-          "ten": "Gần nhà văn hóa",
-          "anh": "anh/game/ao-nha-van-hoa.webp",
-          "moTa": "Có người đang giặt đồ ngay bên bờ."
+          "id": "song",
+          "ten": "Bến sông dưới chân cầu",
+          "xa": "Cách 2 cây số",
+          "anh": "anh/game/ben-song.webp",
+          "moTa": "Nước rộng. Dưới chân cầu có chiếc thuyền, người trên thuyền cầm vợt chờ sẵn."
         },
         {
-          "id": "ben-nam",
-          "x": 82,
-          "y": 63,
-          "ten": "Bến phía nam",
-          "anh": "anh/game/ao-ben-nam.webp",
-          "moTa": "Bậc đá xuống sát mặt nước, nước trong, ít người.",
-          "dung": true
+          "id": "chua",
+          "ten": "Hồ chùa làng",
+          "xa": "Cách 1 cây số",
+          "anh": "anh/game/ho-chua.webp",
+          "moTa": "Nước trong, có người trông. Không phải chỗ nhà mình quen thả."
         }
       ],
       "chu": {
-        "goiY": "Chạm từng điểm sáng để xem kỹ chỗ đó, rồi chọn chỗ thả cá.",
-        "xemKhac": "Xem chỗ khác",
-        "chonDay": "Thả cá ở đây",
-        "sai": "Chỗ này nước đục, cá khó sống đấy cháu.",
-        "xong": "Bến phía nam: bậc đá sát nước, nước trong. Bố gật đầu.",
-        "nutXong": "Xuống bến"
+        "goiY": "Chạm từng chỗ để xem kỹ. Xem đủ 3 chỗ rồi hãy chốt.",
+        "daXem": "Đã xem đủ 3 chỗ.",
+        "nut": "Chọn chỗ thả",
+        "dong": "Đóng"
       }
+    },
+    {
+      "loai": "chon-moi",
+      "goiY": "Thả cá ở đâu?",
+      "luu": "m5.cho",
+      "hoi": {
+        "nut": "Hỏi bố",
+        "luu": "m5.heardBo",
+        "ai": "bo",
+        "chu": "Ông bảo con cá là con ngựa. Lễ xong là ngựa đã chở ông Táo đi rồi. Còn thả nó ra là để nó được sống."
+      },
+      "lua": [
+        {
+          "id": "nam",
+          "chu": "Bến nam, như lời bà",
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Bạn thả ở bến nam như lời bà. Nước đục, cá bơi lờ đờ rồi lặn mất."
+            }
+          ]
+        },
+        {
+          "id": "song",
+          "chu": "Bến sông dưới chân cầu",
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Vừa thả xong, chiếc thuyền dưới chân cầu đã tiến lại, vợt cá lên."
+            }
+          ]
+        },
+        {
+          "id": "chua",
+          "chu": "Hồ chùa, không báo bà",
+          "hk": 1,
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Hồ chùa nước trong, cá sẽ sống được. Nhưng bà dặn bến nam, mà bạn không báo bà."
+            }
+          ]
+        },
+        {
+          "id": "loiba",
+          "chu": "Lối thứ ba: hồ chùa, gọi video cho bà xem",
+          "khoa": "m5.heardBo",
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Bạn gọi video cho bà, kể chuyện bến nam nước đục, rồi đưa máy cho bà xem hồ chùa."
+            },
+            {
+              "ai": "ba",
+              "cam": "cuoi",
+              "chu": "Ừ, chỗ nào cá sống được thì thả. Năm nay thả hồ chùa."
+            }
+          ]
+        }
+      ]
     },
     {
       "loai": "tha-ca",
@@ -259,163 +400,200 @@
         "nutNghieng": "Nghiêng túi từ từ",
         "nhanhQuaGoiY": "Vuốt chậm thôi, kẻo túi tuột tay.",
         "sai": "Túi mà xuống ao thì ao khổ.",
-        "caBoi": "Ba con bơi khỏe cả. Túi thì mang về, đừng để lại ao.",
+        "caBoi": "Hai con bơi khỏe cả. Túi thì mang về, đừng để lại ao.",
         "rac": "Kéo túi nilon bỏ vào thùng rác trên bậc.",
         "racDich": "Thùng rác",
         "nutRac": "Bỏ túi vào thùng rác",
-        "xong": "Ba con cá chép đã về ao, túi nilon đã vào thùng rác.",
-        "nutXong": "Về sân sau"
-      }
-    },
-    {
-      "loai": "ke",
-      "canh": "san-sau",
-      "chu": "Về tới sân sau. Chậu sắt, xô nước, chậu nhựa, rổ nhựa để sẵn mấy chỗ."
-    },
-    {
-      "loai": "noi",
-      "ai": "bo",
-      "chu": "Bố chuẩn bị sẵn đồ rồi, con chọn chỗ hóa nhé."
-    },
-    {
-      "loai": "chon-cho",
-      "ai": "bo",
-      "nen": "anh/nen/c1-san-sau.webp",
-      "ty": 1.7778,
-      "catDt": [
-        8,
-        92
-      ],
-      "xemTruoc": true,
-      "diem": [
-        {
-          "id": "cui",
-          "x": 63,
-          "y": 71,
-          "ten": "Cạnh đống củi khô",
-          "moTa": "Chậu nhựa đỏ đặt sát đống củi khô."
-        },
-        {
-          "id": "hien",
-          "x": 76,
-          "y": 80,
-          "ten": "Gần hiên nhà",
-          "moTa": "Rổ nhựa đặt dưới mái hiên, sát cột nhà."
-        },
-        {
-          "id": "chau-sat",
-          "x": 21,
-          "y": 77,
-          "ten": "Sân gạch, chậu sắt",
-          "moTa": "Chậu sắt trên sân gạch, có xô nước bên cạnh, xa nhà và xa đống củi.",
-          "dung": true
-        }
-      ],
-      "chu": {
-        "goiY": "Chạm từng chỗ để xem, rồi chọn chỗ hóa vàng.",
-        "xemKhac": "Xem chỗ khác",
-        "chonDay": "Hóa ở đây",
-        "sai": "Chỗ đó không được.",
-        "xong": "Sân gạch, chậu sắt, xô nước bên cạnh. Đúng chỗ rồi.",
-        "nutXong": "Bắt đầu hóa"
-      }
-    },
-    {
-      "loai": "hoa-vang",
-      "nen": "anh/game/chau-sat.webp",
-      "ty": 1.7778,
-      "catDt": [
-        5,
-        95
-      ],
-      "chau": [
-        42,
-        52
-      ],
-      "xo": [
-        85,
-        30
-      ],
-      "mon": [
-        {
-          "ten": "Bộ mũ",
-          "anh": "anh/vat/mu-dung.webp"
-        },
-        {
-          "ten": "Xấp vàng mã",
-          "anh": "anh/vat/vang-ma.webp"
-        },
-        {
-          "ten": "Xấp vàng mã",
-          "anh": "anh/vat/vang-ma.webp"
-        },
-        {
-          "ten": "Xấp vàng mã",
-          "anh": "anh/vat/vang-ma.webp"
-        }
-      ],
-      "chu": {
-        "khay": "Đồ cần hóa",
-        "tha": "Chạm từng món để thả vào chậu, bắt đầu từ bộ mũ.",
-        "thaTiep": "Đợi lửa nhỏ bớt rồi thả món tiếp theo.",
-        "doiLua": "Từ từ con, đợi lửa nhỏ bớt đã.",
-        "doi": "Đã hóa hết. Đợi lửa nhỏ rồi dội xô nước cho tắt hẳn.",
-        "tenXo": "Xô nước: dội cho tắt hẳn",
-        "xong": "Lửa tắt hẳn, tro nguội trong chậu sắt.",
-        "nutXong": "Vào nhà"
-      }
-    },
-    {
-      "loai": "ke",
-      "canh": "gian-nha-chinh",
-      "nguoi": "ba",
-      "boTui": ["tui-ca", "vang-ma"],
-      "chu": "Khói tan dần. Cả nhà vào trong, bà ngồi chờ ở gian giữa."
-    },
-    {
-      "loai": "noi",
-      "ai": "ba",
-      "cam": "cuoi",
-      "chu": "Ông Táo về trời nhẹ nhàng rồi."
-    },
-    {
-      "loai": "dong-dau",
-      "dau": "giu",
-      "ma": "G2",
-      "nhan": "Ải 5 · Tiễn ông Táo",
-      "tieuDe": "Bà đóng Dấu Giữ",
-      "ghi": {
-        "nhan": "nha",
-        "chu": "Cá thả ở bến phía nam ao làng, bỏ túi nilon mang về. Vàng mã hóa ở sân sau, xa nhà. Cần có sẵn chậu sắt và xô nước."
+        "xong": "Hai con cá chép đã về nước, túi nilon đã vào thùng rác.",
+        "nutXong": "Tiếp"
       },
+      "soCa": 2
+    },
+    {
+      "loai": "chon-moi",
+      "goiY": "Con cá đã chết, xử lý sao?",
+      "luu": "m5.caChet",
+      "lua": [
+        {
+          "id": "tha",
+          "chu": "Thả theo cho đủ ba",
+          "boTui": [
+            "tui-ca"
+          ],
+          "loi": [
+            {
+              "ai": "bo",
+              "chu": "Cá chết thả xuống thì bẩn nước, mà có sống được đâu."
+            }
+          ]
+        },
+        {
+          "id": "rac",
+          "chu": "Bỏ thùng rác",
+          "boTui": [
+            "tui-ca"
+          ],
+          "hk": 1,
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Về nhà kể lại, bà buồn."
+            }
+          ]
+        },
+        {
+          "id": "chon",
+          "chu": "Chôn ở gốc cây",
+          "boTui": [
+            "tui-ca"
+          ],
+          "loi": [
+            {
+              "ai": null,
+              "chu": "Bạn chôn con cá ở gốc cây đầu bờ. Về kể lại, bà gật đầu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "loai": "ngoai-doi",
+      "nhan": "Ngoài đời",
+      "tieuDe": "Ba chuyện có thật",
+      "nut": "Tiếp",
+      "tin": [
+        {
+          "chu": "TP.HCM, 23 tháng Chạp năm 2018: cá vừa phóng sinh trên sông Sài Gòn đã bị chích điện, vớt lên đem bán.",
+          "nguon": "VTC News",
+          "url": "https://vtcnews.vn/ca-chep-cung-ong-tao-vua-duoc-phong-sinh-da-bi-ca-tac-bat-lai-d380595.html"
+        },
+        {
+          "chu": "Quảng Ninh: cá thả xuống một hồ điều hòa nước mặn, hầu hết chết ngửa bụng sau khoảng 15 phút. Cá chép là cá nước ngọt.",
+          "nguon": "Tiền Phong",
+          "url": "https://tienphong.vn/hau-het-ca-chep-chet-ngua-bung-sau-15-phut-tha-xuong-ho-post1819859.html"
+        },
+        {
+          "chu": "Hà Nội: phường Tây Hồ vận động người dân không thả cá kèm túi nilon và đồ thờ cúng xuống hồ.",
+          "nguon": "Đại biểu Nhân dân",
+          "url": "https://daibieunhandan.vn/print/10406582.html"
+        }
+      ]
+    },
+    {
+      "loai": "na-hoi",
+      "nguoi": "na",
+      "cam": "ngac-nhien",
+      "cau": "Lễ xong, ông Táo đi rồi, sao còn phải lo con cá sống hay chết?",
+      "dap": [
+        {
+          "chu": "Vì thả cá còn mang nghĩa phóng sinh, cứu một mạng",
+          "dung": true
+        },
+        {
+          "chu": "Vì cá chết thì lễ không thành"
+        },
+        {
+          "chu": "Vì thả cá chết thì bị phạt"
+        }
+      ],
+      "giai": "Con cá là “ngựa” đưa ông Táo, lễ xong là xong phần ấy. Còn thả cá ra là để cá được sống, nên phải thả chỗ cá sống được."
+    },
+    {
+      "loai": "lat-the",
+      "the": [
+        {
+          "ma": 10,
+          "theo": "m5.cho",
+          "chon": {
+            "nam": "Thả ở bến nam như lời bà, dù nước đục.",
+            "song": "Thả ở bến sông dưới chân cầu.",
+            "chua": "Thả ở hồ chùa mà không báo bà.",
+            "loiba": "Thả ở hồ chùa, gọi video cho bà xem."
+          }
+        }
+      ]
+    },
+    {
+      "loai": "cham-dau",
+      "nhan": "Ải 5 · Ao không như mọi năm",
+      "tieuDe": "Bà đóng Dấu",
+      "dau": [
+        {
+          "loai": "giu",
+          "ma": "G4",
+          "co": "Thả ở chỗ cá sống được.",
+          "thieu": "Chọn chỗ cá sống được: không phải nước đục, không có người chờ vớt."
+        },
+        {
+          "loai": "giu",
+          "ma": "G5",
+          "co": "Không thả cá chết xuống nước.",
+          "thieu": "Cá chết thả xuống làm bẩn nước."
+        },
+        {
+          "loai": "giu",
+          "ma": "G6",
+          "co": "Không đem hóa đồ không phải cho ông Táo; tro gom lại, túi mang về.",
+          "thieu": "Đồ không phải cho ông Táo thì để riêng, đừng đem hóa."
+        },
+        {
+          "loai": "hieu",
+          "ma": "H5",
+          "co": "Hiểu thả cá còn là phóng sinh.",
+          "thieu": "Trả lời đúng câu của Na."
+        }
+      ],
+      "ghi": [
+        {
+          "nhan": "pho",
+          "chu": "Hóa vàng khi hương cháy gần hết, rồi mới thả cá"
+        },
+        {
+          "nhan": "pho",
+          "chu": "Thả cá có hai nghĩa: “ngựa” đưa Táo quân, và phóng sinh"
+        },
+        {
+          "nhan": "moi",
+          "chu": "Thả sát mặt nước, nơi cá sống được; không thả cá chết, túi, tro xuống nước"
+        },
+        {
+          "nhan": "nha",
+          "neu": {
+            "duong": "m5.cho",
+            "la": [
+              "chua",
+              "loiba"
+            ]
+          },
+          "chu": "Năm nay thả ở hồ chùa vì ao làng nước đục"
+        }
+      ],
       "nut": "Tiếp"
     },
     {
       "loai": "ket-ai",
       "camNang": 8,
-      "dau": "giu",
+      "maDau": [
+        "G4",
+        "G5",
+        "G6",
+        "H5"
+      ],
       "chamSao": true,
       "xuMoiSao": 20,
       "kcBaSao": 1,
       "chuong": "Dấu nếp đầu xuân",
-      "chu": "Cá về đúng bến, túi nilon mang về, vàng mã hóa xa nhà và tắt hẳn.",
-      "daNhan": "Đã nhận dấu",
+      "chu": "Cá về chỗ sống được, túi mang về, vàng mã hóa gọn.",
+      "daNhan": "Dấu của ải này",
       "baKhen": [
-        "Bà khen: Cháu tiễn ông Táo gọn gàng như người lớn.",
-        "Bà khen: Được rồi. Lần sau nhìn kỹ chỗ rồi hẵng làm nhé.",
-        "Bà khen: Không sao, chọn lại mấy lần cũng được mà."
+        "Bà khen: Lo cho con cá như lo cho người. Giỏi lắm!",
+        "Bà khen: Được rồi. Thiếu dấu nào thì chơi lại ải này nhé.",
+        "Bà khen: Không sao. Hiểu thì mới giữ được, mình làm lại."
       ],
       "nutSau": "Sang Ải {n}",
       "nutVe": "Về bản đồ",
       "daNhanThuong": "Lần này chưa vượt số sao cũ, nên chưa có thêm xu.",
-      "anh": "anh/ui/ai-5.webp",
-      "sapToi": {
-        "nen": "anh/ui/sap-ai-6.webp",
-        "nv": "anh/nv/ba-hien.webp",
-        "nhan": "Sắp tới · Ải 6 Kết chương",
-        "tieuDe": "Bữa cơm tối 23",
-        "chu": "Bà đếm Dấu Nếp và mở chiếc hộp cũ trên tủ."
-      }
+      "anh": "anh/ui/ai-5.webp"
     }
   ]
 }

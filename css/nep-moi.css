@@ -268,3 +268,99 @@
   .hk-cham i { width: 8px; height: 8px; }
   .choi-ten b { font-size: 15px; }
 }
+
+/* ---------- Ải 5: khay để riêng khi hóa vàng, xem 3 chỗ thả, thẻ Ngoài đời ---------- */
+.tt-khay-rieng { border-top: 2px dashed rgba(251, 240, 222, .5); padding-top: 6px; }
+.tt-khay-rieng > p { width: 100%; margin: 0 0 4px; color: #ffd8a8; font-size: 12.5px; font-weight: 800; text-align: center; }
+.tt-rieng { opacity: .78; }
+.nm-cho-ds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(980px, 100%); margin: auto; padding: 6px; }
+.nm-cho { display: grid; gap: 4px; padding: 8px; border: 0; border-radius: 16px; background: #fdf6ea; color: #3d1f0c; text-align: left; cursor: pointer;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6); }
+.nm-cho.da { box-shadow: inset 0 0 0 2px #2f7a5f, 0 8px 18px -10px rgba(0, 0, 0, .6); }
+.nm-cho b { font-family: "Lora", Georgia, serif; font-size: 16px; }
+.nm-cho small { color: #8a6a52; font-size: 12.5px; font-weight: 600; }
+.nm-cho-anh { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: #2a1c10; }
+.nm-cho-anh > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nm-cho-anh .nm-cho-phu { position: absolute; height: auto; object-fit: contain; }
+.nm-cho-to .nm-cho-anh { width: min(560px, 100%); margin: 0 auto; }
+@media (max-width: 700px) { .nm-cho-ds { grid-template-columns: 1fr; } .nm-cho { grid-template-columns: 120px 1fr; align-items: center; } .nm-cho .nm-cho-anh { grid-row: span 2; } }
+.nm-xem-cho .tg-giua { overflow-y: auto; align-items: start; }
+.ngoai-doi .nd-ds { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; text-align: left; }
+.ngoai-doi .nd-ds li { padding: 10px 12px; border-radius: 12px; background: #fff; animation: nd-vao .5s ease both; }
+@keyframes nd-vao { from { transform: translateY(16px); opacity: 0; } }
+.ngoai-doi .nd-ds p { margin: 0 0 4px; font-size: 14.5px; line-height: 1.45; }
+.ngoai-doi .nd-ds a { font-size: 13px; color: #2a5d84; }
+
+/* ---------- Ải 6: bà đếm Dấu theo 3 loại, Sổ tay ---------- */
+.ddm-cot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.ddm-o { display: grid; gap: 6px; align-content: start; padding: 8px; border-radius: 14px; background: #fff; }
+.ddm-o > b { font-size: 14px; }
+.ddm-dau { display: flex; flex-wrap: wrap; gap: 3px; min-height: 36px; }
+.ddm-dau span { animation: dd-dong .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ddm-dau .con-dau { width: 32px; height: 32px; font-size: 9px; }
+.ddm-thanh { height: 8px; border-radius: 999px; background: #e8dcc6; overflow: hidden; }
+.ddm-thanh i { display: block; height: 100%; border-radius: 999px; }
+.ddm-danh { margin: 6px 0 2px; font-size: 15px; }
+.ddm-danh b { font-family: "Lora", Georgia, serif; font-size: 20px; }
+.ddm-vl { margin: 0; font-size: 14px; color: #6b5040; }
+.ddm-ket { margin: 8px 0 0; padding: 8px 10px; border-radius: 12px; background: #f6e9cf; font-family: "Lora", Georgia, serif; font-size: 15.5px; }
+.ddm-ket .ten-nv { position: static; display: inline-block; transform: none; margin-right: 6px; font-family: system-ui, sans-serif; }
+.the-so-tay .st-hang { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.the-so-tay .st-hang .nut-phu { display: inline-flex; align-items: center; gap: 6px; }
+.the-so-tay .st-hang svg { width: 18px; height: 18px; }
+.st-phu { position: absolute; inset: 0; z-index: 70; display: grid; place-items: center; padding: 10px; background: rgba(20, 10, 4, .65); }
+.st-khung { display: grid; grid-template-rows: auto 1fr; width: min(820px, 100%); height: min(92%, 860px); border-radius: 20px; background: #fdf6ea; color: #3d1f0c; overflow: hidden; }
+.st-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #ead9bb; }
+.st-dau h3 { margin: 0; font-family: "Lora", Georgia, serif; font-size: 19px; color: #7d1608; }
+.st-dau .nut-phu { border-color: #b58a5a; color: #6b3a14; }
+.st-than { overflow-y: auto; padding: 0 14px 16px; }
+.st-trang { max-width: 900px; margin: 0 auto; }
+.st-trang .st-than { overflow: visible; padding: 0; }
+.st-mo-ta { margin: 0 0 12px; color: #6b5040; }
+.st-tab { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; background: #fdf6ea; }
+.st-tab-nut { flex: none; min-height: 40px; padding: 4px 14px; border: 1.5px solid #d8c09a; border-radius: 999px; background: #fff; color: #3d1f0c; font-weight: 700; font-size: 14px; cursor: pointer; }
+.st-tab-nut[aria-selected="true"] { border-color: #aa2605; background: #aa2605; color: #fff; }
+.st-noi { display: grid; gap: 10px; }
+.st-dem { margin: 4px 0; color: #6b5040; font-size: 14px; }
+.st-the-ds { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.st-the { display: grid; gap: 4px; }
+.st-the.khoa { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 120px; border: 1.5px dashed #d8c09a; border-radius: 14px; color: #a08a74; font-size: 13.5px; }
+.st-the.khoa svg { width: 16px; height: 16px; }
+.st-lat { display: grid; min-height: 150px; padding: 12px; border: 2px solid #d9a441; border-radius: 14px; background: #fff; color: #3d1f0c; text-align: left; cursor: pointer; }
+.st-lat > span { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 4px; }
+.st-lat small { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #8a6a52; }
+.st-lat i { font-style: normal; color: #6b5040; font-size: 14px; text-decoration: line-through; text-decoration-color: rgba(170, 38, 5, .5); }
+.st-lat b { font-family: "Lora", Georgia, serif; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+.st-lat em { margin-top: auto; font-style: normal; font-size: 12px; color: #a08a74; }
+.st-lat .st-sau { display: none; }
+.st-lat .st-sau small { color: #aa2605; }
+.st-lat[aria-pressed="true"] { border-color: #aa2605; }
+.st-lat[aria-pressed="true"] .st-truoc { display: none; }
+.st-lat[aria-pressed="true"] .st-sau { display: flex; animation: lat-vao .4s ease; }
+.st-nguon { margin: 0; font-size: 12.5px; color: #6b5040; }
+.st-nguon a { color: #2a5d84; }
+.st-loc { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-loc-nut { min-height: 36px; padding: 2px 12px; border: 1.5px solid #d8c09a; border-radius: 999px; background: #fff; color: #3d1f0c; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.st-loc-nut[aria-pressed="true"] { border-color: #2a5d84; background: #e4eef6; }
+.st-bay-ds { display: grid; gap: 8px; }
+.st-bay { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 10px; border-radius: 14px; background: #fff; font-size: 14px; line-height: 1.45; }
+.st-bay.nham { box-shadow: inset 3px 0 0 #aa2605; }
+.st-bay p { margin: 0 0 4px; }
+.st-bay small { font-weight: 700; color: #8a6a52; }
+.st-bay-anh { display: grid; place-items: center; height: 60px; border-radius: 10px; background: #f3e3c4; }
+.st-bay-anh img { max-width: 64px; max-height: 52px; object-fit: contain; }
+.st-bay-ten b { font-family: "Lora", Georgia, serif; font-size: 15px; }
+.st-nhan { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--mau); color: #fff; font-size: 11.5px; font-weight: 800; vertical-align: 1px; }
+.st-ban { color: #2a5d84; font-weight: 700; }
+.st-bay.nham .st-ban { color: #aa2605; }
+.st-tong { margin: 4px 0 0; font-weight: 800; color: #7d1608; }
+.st-nhom { margin: 8px 0 2px; }
+.st-nha-ban { display: grid; gap: 6px; margin-top: 8px; }
+.st-nha-ban textarea { width: 100%; padding: 10px; border: 1.5px solid #d8c09a; border-radius: 12px; font: inherit; font-size: 15px; background: #fff; color: #3d1f0c; resize: vertical; }
+.st-luu { display: flex; align-items: center; gap: 10px; margin: 0; }
+.st-luu .nut-phu { border-color: #b58a5a; color: #6b3a14; }
+.st-luu small { color: #8a6a52; }
+.st-them { padding: 10px 12px; border-radius: 12px; background: #fff; }
+.st-them summary { cursor: pointer; font-weight: 700; font-family: "Lora", Georgia, serif; font-size: 15.5px; }
+.st-them p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; }
+.ns-moi { color: #2f7a5f; }

@@ -1,4 +1,4 @@
-# (Cốt truyện cũ: Ải 1–2 đã làm lại 14/12 nên kiểm tra này không còn chạy. Dùng tests/kiem_tra_c1_moi.py.)
+# (Cốt truyện cũ: Chương 1 đã làm lại trọn 14/12 nên kiểm tra này không còn chạy. Dùng tests/kiem_tra_c1_moi.py.)
 # Kiểm tra cả Chương 1: chơi trọn Ải 0 → Ải 6 (Ải 4–6 và Góc vỡ lẽ thêm sau).
 # Phần đầu (M3b): Ải 0 → Ải 3 (mỗi trò có một lần chọn sai), sổ chợ, phong bì, điểm sáng ảnh mâm, bốn trò nấu, bày mâm, thẻ báo Ải 4.
 # Chạy: python3 tests/kiem_tra_m3b.py [laptop|dt]

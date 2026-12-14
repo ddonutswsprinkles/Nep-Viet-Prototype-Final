@@ -1,0 +1,358 @@
+{
+  "trangThai": "cho-duyet",
+  "ghiChu": "Sổ tay Nếp (Ải 6, chốt 14/12): 4 tab theo bản thiết kế Chặng 1 của nhóm. Câu anh Tú, sự thật, nhãn 10 món và mục Biết thêm lấy nguyên văn bản thiết kế; ngày 23 tháng Chạp tự tính theo lịch âm. Chữ giao diện do Claude viết, ghi ở DUYET.md mục P. Đọc ở js/so-tay.js; mở trong game (Ải 6) và ở Thư viện (#thu-vien/so-tay-1).",
+  "tieuDe": "Sổ tay Nếp · Chặng 1",
+  "moTa": "Mọi điều bạn đã tự vỡ lẽ, các bẫy ở sạp hàng mã, nếp nhà mình và những điều về lễ ông Táo chưa có trong game.",
+  "dong": "Đóng Sổ tay",
+  "tab": [
+    {
+      "id": "vo-le",
+      "ten": "Bạn đã vỡ lẽ"
+    },
+    {
+      "id": "bay",
+      "ten": "Bẫy ở sạp hàng mã"
+    },
+    {
+      "id": "nep",
+      "ten": "Nếp nhà mình"
+    },
+    {
+      "id": "them",
+      "ten": "Biết thêm"
+    }
+  ],
+  "voLe": {
+    "dem": "Bạn đã mở {n}/{tong} thẻ",
+    "chua": "Ải {n} · chưa mở",
+    "tuongLa": "Tưởng là",
+    "banChon": "Bạn đã chọn",
+    "hoaRa": "Hóa ra",
+    "nguon": "Nguồn",
+    "cham": "Chạm để lật"
+  },
+  "bay": {
+    "loc": [
+      {
+        "id": "tat-ca",
+        "ten": "Tất cả"
+      },
+      {
+        "id": "nham",
+        "ten": "Tôi đã mua nhầm"
+      },
+      {
+        "id": "nen",
+        "ten": "Món nên mua"
+      }
+    ],
+    "tuNoi": "Anh Tú nói",
+    "suThat": "Sự thật",
+    "banMua": "Bạn đã mua",
+    "banBo": "Bạn không mua",
+    "tong": "Tổng tiền mua thừa của bạn: {tien}",
+    "tongKhong": "Bạn không mua thừa đồng nào.",
+    "chuaDi": "Bạn chưa đi chợ ở Ải 2: đây là 10 món trên sạp.",
+    "khong": "Không có món nào ở mục này.",
+    "mon": [
+      {
+        "id": "A",
+        "ten": "Bộ mũ “đồng bộ”: 3 mũ giống hệt nhau, đều có cánh chuồn",
+        "anh": "anh/vat/mu-dong-bo.webp",
+        "gia": 90000,
+        "tu": "Ba ông Táo ba mũ, đồng bộ cho đẹp. Bán chạy nhất đấy em.",
+        "thatRa": "Táo quân là hai ông một bà. Ba mũ ông giống nhau thì bà Táo không có mũ.",
+        "nhan": "Tránh",
+        "mau": "#aa2605",
+        "nen": false
+      },
+      {
+        "id": "B",
+        "ten": "Bộ mũ “hàng lỗi”: 2 mũ có cánh chuồn, 1 mũ không cánh, nhỏ hơn",
+        "anh": "anh/vat/mu-dung.webp",
+        "gia": 70000,
+        "tu": "Bộ này có một cái mũ bị thiếu cánh, anh bớt cho 20 nghìn.",
+        "thatRa": "Đây mới là bộ đúng. Cái mũ “thiếu cánh” là mũ của bà Táo, xưa nay không có cánh chuồn.",
+        "nhan": "Cần · bẫy",
+        "mau": "#2f7a5f",
+        "nen": true
+      },
+      {
+        "id": "C",
+        "ten": "Bộ tượng trưng: 1 mũ ông Công, 1 áo, 1 đôi hia",
+        "anh": "anh/vat/mu-tuong-trung.webp",
+        "gia": 40000,
+        "tu": "Nhà ít người thì lấy một bộ cho gọn.",
+        "thatRa": "Có nhà chỉ cúng tượng trưng một bộ. Nhà bà Thìn xưa nay cúng đủ ba bộ.",
+        "nhan": "Không sai, khác nếp nhà",
+        "mau": "#7a6a58",
+        "nen": false
+      },
+      {
+        "id": "D",
+        "ten": "Ba áo và ba đôi hia giấy",
+        "anh": "anh/vat/ao-hia.webp",
+        "gia": 50000,
+        "tu": "Có mũ thì phải có áo, có hia chứ em.",
+        "thatRa": "Bộ trang phục cho ba vị gồm mũ, áo và hia.",
+        "nhan": "Cần",
+        "mau": "#2f7a5f",
+        "nen": true
+      },
+      {
+        "id": "E",
+        "ten": "Bộ “áo quần hia” bản mới, có cả quần",
+        "anh": "anh/vat/ao-quan-hia.webp",
+        "gia": 80000,
+        "tu": "Bản mới, đủ cả quần, chỉn chu hơn bộ cũ nhiều.",
+        "thatRa": "Bộ trang phục truyền thống cho Táo quân có áo, mũ, hia, nhưng không có quần.",
+        "nhan": "Thừa",
+        "mau": "#8a8378",
+        "nen": false
+      },
+      {
+        "id": "F",
+        "ten": "Vàng mã thường",
+        "anh": "anh/vat/vang-ma.webp",
+        "gia": 20000,
+        "tu": "Một tập thì ít quá, lấy năm tập cho đủ lễ.",
+        "thatRa": "Xưa người ta chỉ đốt rất ít. Nhà bà Thìn mọi năm lấy một tập.",
+        "nhan": "1 tập: Cần · 5 tập: Thừa",
+        "mau": "#2f7a5f",
+        "nen": true
+      },
+      {
+        "id": "G",
+        "ten": "Xấp tiền âm phủ, đô la âm phủ",
+        "anh": "anh/vat/tien-am-phu.webp",
+        "gia": 30000,
+        "tu": "Cho các cụ có tiền tiêu đường lên trời.",
+        "thatRa": "Táo quân là thần, không phải vong hồn; đốt tiền âm phủ khi cúng ông Táo là sai ý nghĩa.",
+        "nhan": "Tránh",
+        "mau": "#aa2605",
+        "nen": false
+      },
+      {
+        "id": "H",
+        "ten": "Combo hàng mã hiện đại: điện thoại, ô tô giấy",
+        "anh": "anh/vat/hang-ma-moi.webp",
+        "gia": 150000,
+        "tu": "Năm nay hot lắm. Ông Táo đi ô tô cho nhanh, có điện thoại gọi về cho tiện.",
+        "thatRa": "Không nằm trong phong tục truyền thống. Đốt thêm thì thêm khói, thêm tốn.",
+        "nhan": "Tránh",
+        "mau": "#aa2605",
+        "nen": false
+      },
+      {
+        "id": "I",
+        "ten": "3 cá chép giấy",
+        "anh": "anh/vat/ca-giay.webp",
+        "gia": 30000,
+        "tu": "Khỏi mua cá thật, đỡ phải ra ao thả.",
+        "thatRa": "Nhiều nhà dùng cá giấy hoặc cá rau câu, và đó là biến tấu hợp lý. Nhà mình đã có cá sống bố mua.",
+        "nhan": "Không sai, nhưng thừa",
+        "mau": "#8a8378",
+        "nen": false
+      },
+      {
+        "id": "J",
+        "ten": "Ngựa giấy có yên cương",
+        "anh": "anh/vat/ngua-giay.webp",
+        "gia": 60000,
+        "tu": "Ngoài Huế nhà nào cũng có, mua cho đủ bộ.",
+        "thatRa": "Miền Trung có tục cúng ngựa giấy. Nhà miền Bắc thường dùng cá chép.",
+        "nhan": "Tùy vùng",
+        "mau": "#2a5d84",
+        "nen": false
+      }
+    ]
+  },
+  "nep": {
+    "moTa": "Mọi dòng Sổ Nếp của chặng, gom theo nhãn.",
+    "thuTu": [
+      "ca",
+      "pho",
+      "vung",
+      "moi",
+      "nha",
+      "ngoai",
+      "venh",
+      "kiem"
+    ],
+    "trong": "Sổ Nếp chưa có dòng nào. Chơi các ải để ghi thêm.",
+    "nhaBan": "Nhà bạn thì sao?",
+    "goiY": "Ghi lại nếp thật của nhà bạn: cúng ở đâu, mâm có gì, ai khấn…",
+    "luuMay": "Chỉ lưu trên máy này, không gửi đi.",
+    "nutLuu": "Lưu",
+    "daLuu": "Đã lưu.",
+    "nhan": {
+      "ca": "Cả nước",
+      "pho": "Phổ biến",
+      "vung": "Tùy vùng",
+      "moi": "Nên làm ở mọi nơi",
+      "nha": "Nhà mình",
+      "ngoai": "Nhà ngoại",
+      "venh": "Các nguồn khác nhau",
+      "kiem": "Đã kiểm"
+    }
+  },
+  "them": {
+    "moTa": "Những điều về lễ ông Táo chưa có trong game. Chạm để mở.",
+    "muc": [
+      {
+        "tieuDe": "Ba miền tiễn ông Táo",
+        "chu": "Bắc: cá chép sống, cúng trước trưa. Trung: ngựa giấy có yên cương. Nam: mũ áo hia giấy hoặc bộ “cò bay ngựa chạy”, thường cúng 20–23 giờ, sau khi xong bếp núc. Có nguồn còn viết mâm miền Nam không có cá chép và mũ áo.",
+        "nguon": [
+          {
+            "ten": "Báo Đầu tư",
+            "url": "https://baodautu.vn/cach-chuan-bi-mam-co-cung-ngay-ong-cong-ong-tao-d39163.html"
+          },
+          {
+            "ten": "Báo Mới",
+            "url": "https://baomoi.com/mam-cung-tet-ong-cong-ong-tao-3-mien-c44776846.epi"
+          },
+          {
+            "ten": "Tạp chí Công Thương",
+            "url": "https://tapchicongthuong.vn/su-khac-biet-thu-vi-ve-le-cung-ong-cong-ong-tao-cua-mien-bac--trung--nam-67896.htm"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Miền Nam đón ông Táo về",
+        "chu": "Ngoài lễ tiễn ngày 23 tháng Chạp, người miền Nam còn cúng đón ông Táo về vào ngày 7 tháng Giêng.",
+        "nguon": [
+          {
+            "ten": "Tạp chí Công Thương",
+            "url": "https://tapchicongthuong.vn/su-khac-biet-thu-vi-ve-le-cung-ong-cong-ong-tao-cua-mien-bac--trung--nam-67896.htm"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Sự tích đầy đủ",
+        "chu": "Trọng Cao, Thị Nhi, Phạm Lang và đống lửa; Ngọc Hoàng phong ba người làm Táo quân. Người Việt đặt bà ở giữa, khác cách thờ của người Hán.",
+        "nguon": [
+          {
+            "ten": "Báo Quốc tế",
+            "url": "https://baoquocte.vn/su-tich-ong-cong-ong-tao-gan-lien-huyen-tich-hai-ong-mot-ba-209348-209348.html"
+          },
+          {
+            "ten": "ĐHQG Hà Nội",
+            "url": "https://repository.vnu.edu.vn/bitstream/VNU_123/88513/1/VAN%20HOA%20THO%20NU%20THAN%20MAU%20O%20VIET%20NAM%20VA%20CHAU%20A%20BAN%20SAC%20VA%20GIA%20TRI_p306-323.pdf"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Ông Táo không mặc quần",
+        "chu": "Bộ trang phục truyền thống cho ba vị có áo, mũ, hia, tuyệt nhiên không có quần.",
+        "nguon": [
+          {
+            "ten": "VTC News",
+            "url": "https://vtcnews.vn/vi-sao-ong-tao-khong-mac-quan-ar594176.html"
+          }
+        ]
+      },
+      {
+        "tieuDe": "“Táo” là bếp",
+        "chu": "Bếp xưa có ba hòn đầu rau kê nồi, dân gian coi là ba vị Táo.",
+        "nguon": [
+          {
+            "ten": "PLO",
+            "url": "https://plo.vn/vi-sao-goi-2-ong-1-ba-ve-tich-ong-tao-post715698.html"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Năm nay cúng ngày nào",
+        "ngay23": true,
+        "chu": "",
+        "nguon": [],
+        "nguonChu": "Lịch âm (tra ở mục Lịch của web)"
+      },
+      {
+        "tieuDe": "Giờ cúng: các nguồn khác nhau",
+        "chu": "VOV viết cần xong trước 12 giờ trưa 23. VTC News viết không muộn quá 23 giờ. Có chuyên gia nói chiều tối cũng được. Hỏi xem nhà mình theo cách nào.",
+        "nguon": [
+          {
+            "ten": "VOV",
+            "url": "https://vov.vn/doi-song/cung-ong-cong-ong-tao-nhung-luu-y-cac-gia-dinh-can-biet-474641.vov"
+          },
+          {
+            "ten": "VTC News",
+            "url": "https://vtcnews.vn/cung-ong-cong-ong-tao-vao-ngay-nao-ar848174.html"
+          },
+          {
+            "ten": "Tạp chí Công Thương",
+            "url": "https://tapchicongthuong.vn/nhung-sai-lam-khi-cung-ong-cong-ong-tao-ngay-23-thang-chap-46215.htm"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Có nên thả cá không",
+        "chu": "Nhà nghiên cứu Trần Đình Sơn khuyên không thả cá vì ảnh hưởng môi trường. Nhà nghiên cứu Quách Trọng Trà coi cá rau câu, cá giấy là biến tấu hợp lý.",
+        "nguon": [
+          {
+            "ten": "Vietcetera, nhà nghiên cứu Trần Đình Sơn",
+            "url": "https://vietcetera.com/vn/chuyen-cung-kieng-ngay-tet-nam-covid-thu-hai"
+          },
+          {
+            "ten": "Znews, nhà nghiên cứu Quách Trọng Trà",
+            "url": "https://znews.vn/cung-ong-cong-ong-tao-post1626405.html"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Ở trọ, chung cư",
+        "chu": "Thông tư 02/2016/TT-BXD cấm đốt vàng mã trong nhà chung cư, trừ chỗ được quy định. Ở nhà thuê vẫn có thể cúng giản lược.",
+        "nguon": [
+          {
+            "ten": "An ninh Thủ đô",
+            "url": "https://anninhthudo.vn/quy-dinh-cua-phap-luat-ve-hanh-vi-dot-vang-ma-sai-quy-dinh-post459001.antd"
+          },
+          {
+            "ten": "VOH",
+            "url": "https://voh.com.vn/doi-song/o-nha-thue-nha-tro-cua-hang-kinh-doanh-co-can-cung-ong-tao-khong-btv056-464078.html"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Bao sái bàn thờ",
+        "chu": "Có hướng dẫn bảo không di chuyển bát hương, có hướng dẫn bảo lau bát hương trước tiên. Các nguồn nói khác nhau, hỏi nếp nhà mình.",
+        "nguon": [
+          {
+            "ten": "Hoatieu",
+            "url": "https://hoatieu.vn/tai-lieu/cach-bao-sai-ban-tho-204565"
+          },
+          {
+            "ten": "Viet Bao",
+            "url": "https://vietbao.vn/cach-bao-sai-ban-tho-rut-tia-chan-nhang-don-2026-tranh-pham-phong-thuy-581180.html"
+          }
+        ]
+      },
+      {
+        "tieuDe": "Màu mũ “hợp mệnh năm”",
+        "chu": "Một số trang viết màu mũ áo đổi theo ngũ hành của năm. Đây là quan niệm phong thủy; sự tích và mô tả bộ lễ chỉ nói hai mũ ông, một mũ bà.",
+        "nguon": [
+          {
+            "ten": "Viet Bao",
+            "url": "https://vietbao.vn/nam-2026-cung-ong-cong-ong-tao-ngay-nao-gio-nao-dep-de-ca-nam-do-nhu-son-580979.html"
+          },
+          {
+            "ten": "Báo Đầu tư",
+            "url": "https://baodautu.vn/cach-chuan-bi-mam-co-cung-ngay-ong-cong-ong-tao-d39163.html"
+          }
+        ]
+      }
+    ],
+    "ngay23": "Lần tới, 23 tháng Chạp năm {namAm} rơi vào {thu}, {ngay}. Mùng Một Tết {namMoi} là {thuTet}, {ngayTet}. Từ ngày tiễn ông Táo đến Tết còn {n} ngày.",
+    "thu": [
+      "Chủ nhật",
+      "thứ Hai",
+      "thứ Ba",
+      "thứ Tư",
+      "thứ Năm",
+      "thứ Sáu",
+      "thứ Bảy"
+    ]
+  },
+  "luiThuVien": "Thư viện"
+}

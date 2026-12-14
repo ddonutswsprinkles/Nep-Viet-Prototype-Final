@@ -648,6 +648,7 @@
         "ten": "Dấu nếp đầu xuân",
         "bai": [
           "cam-nang-1",
+          "so-tay-1",
           "ca-chep",
           "ngay-gio"
         ]
@@ -679,6 +680,15 @@
         "anh": "anh/nen/c1-bep.webp",
         "anhNho": "anh/thu-vien/cam-nang-1-nho.webp",
         "moTaAnh": "Gian bếp nhà bà ở làng Nếp."
+      },
+      {
+        "id": "so-tay-1",
+        "loai": "so-tay",
+        "ten": "Sổ tay Nếp · Chặng 1",
+        "tieuDe": "Sổ tay Nếp · Chặng 1",
+        "anh": "anh/nen/c1-gian-nha-toi.webp",
+        "anhNho": "anh/thu-vien/cam-nang-1-nho.webp",
+        "moTaAnh": "Gian nhà bà buổi tối 23 tháng Chạp."
       },
       {
         "id": "ca-chep",
@@ -1025,7 +1035,9 @@
       1,
       2,
       3,
-      4
+      4,
+      5,
+      6
     ],
     "dangLam": "Ải {n} đang làm lại, có ở bản sau.",
     "chuaToi": "Qua Ải {n} trước đã nhé.",
